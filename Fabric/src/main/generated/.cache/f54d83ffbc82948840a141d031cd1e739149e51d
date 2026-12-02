@@ -1,4 +1,4 @@
-// 1.21.1	2026-11-08T11:27:30.3482004	Skniro's Industrial Elixir/industrial_elixir
+// 1.21.1	2026-12-02T19:49:28.1871713	Skniro's Industrial Elixir/industrial_elixir
 f6518a8afb2c4037ed388fd0f8ccbed31601bc3c data\industrial_elixir\worldgen\configured_feature\patch_coffee.json
 95490a9af8bfbef572b8a311cea2b3a52bcf13a4 data\industrial_elixir\worldgen\placed_feature\tin_ore_placed.json
 929c251116b4ac6cbd6f412163298400fb482cb9 data\industrial_elixir\damage_type\electric_shock.json
@@ -15,6 +15,6 @@ e97f4fdd1af344229e0ef0b878ba71e6aaebfedd data\industrial_elixir\worldgen\configu
 6131fa989bbbabb759d0a74efcfd91e457d44d7b data\industrial_elixir\worldgen\configured_feature\lead_ore.json
 21c7dfbbc8582caa6a73399b08d33e68e5ce0bc6 data\industrial_elixir\worldgen\placed_feature\sacred_ore_placed.json
 36183f3a5a49631498a20cd8c96f5f8d2cebfa74 data\industrial_elixir\worldgen\configured_feature\deepslate_sacred_ore.json
-2193c4c885bcf9033d06896a94997d60117e3cc7 data\industrial_elixir\worldgen\placed_feature\rubber_tree_placed.json
 612f459844b0da4d3f149496dba35fe9c78aa36f data\industrial_elixir\worldgen\placed_feature\patch_coffee_rare.json
+2193c4c885bcf9033d06896a94997d60117e3cc7 data\industrial_elixir\worldgen\placed_feature\rubber_tree_placed.json
 f7ca604331db6fb215b0803a0a4bb2e0337e781b data\industrial_elixir\worldgen\placed_feature\deepslate_lead_ore_placed.json

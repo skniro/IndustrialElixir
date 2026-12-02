@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "E": {
+      "item": "industrial_elixir:circuit"
+    },
+    "G": {
+      "item": "industrial_elixir:coolant_cell_60k"
+    },
+    "S": {
+      "item": "industrial_elixir:insulated_copper_cable"
+    }
+  },
+  "pattern": [
+    "   ",
+    "GGG",
+    "SES"
+  ],
+  "result": {
+    "count": 12,
+    "id": "industrial_elixir:overclocker"
+  }
+}

@@ -6,7 +6,7 @@
       "item": "industrial_elixir:circuit"
     },
     "G": {
-      "item": "minecraft:lapis_block"
+      "item": "industrial_elixir:coolant_cell_30k"
     },
     "S": {
       "item": "industrial_elixir:insulated_copper_cable"

@@ -95,6 +95,10 @@ public class ModRecipeGenerator {
         RecipeProvider.oreSmelting(this.output, ingredients, category, result, experience, cookingTime, group);
     }
 
+    public void oreBlasting(List<ItemLike> ingredients, RecipeCategory category, CookingBookCategory bookCategory, ItemLike result, float experience, int cookingTime, String group) {
+        RecipeProvider.oreBlasting(this.output, ingredients, category, result, experience, cookingTime, group);
+    }
+
     public <T extends AbstractCookingRecipe> void simpleCookingRecipe(String source, RecipeSerializer<T> serializer, AbstractCookingRecipe.Factory<T> factory, int cookingTime, ItemLike base, ItemLike result, float experience) {
         RecipeProvider.simpleCookingRecipe(this.output, source, serializer, factory, cookingTime, base, result, experience);
     }
