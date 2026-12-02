@@ -49,17 +49,20 @@ public class CableUpgradeRecipeGenerator extends FabricRecipeProvider {
                         .pattern("GGG").pattern("ESE").pattern("GGG")
                         .unlockedBy("has_item", this.has(GrowableOresItems.ENERGIUM_DUST)).save(this.output);
 
-                //临时配方
                 shaped(RecipeCategory.MISC, GrowableOresItems.OVERCLOCKER)
-                        .define('G', Items.LAPIS_LAZULI).define('E', GrowableOresItems.Circuit).define('S',GrowableOresBlocks.INSULATED_COPPER_CABLE)
+                        .define('G', GrowableOresItems.COOLANT_CELL_10K).define('E', GrowableOresItems.Circuit).define('S',GrowableOresBlocks.INSULATED_COPPER_CABLE)
                         .pattern("   ").pattern("GGG").pattern("SES")
                         .unlockedBy("has_item", this.has(GrowableOresItems.Circuit)).save(this.output);
 
-                //临时配方
                 shaped(RecipeCategory.MISC, GrowableOresItems.OVERCLOCKER, 6)
-                        .define('G', Items.LAPIS_BLOCK).define('E', GrowableOresItems.Circuit).define('S',GrowableOresBlocks.INSULATED_COPPER_CABLE)
+                        .define('G', GrowableOresItems.COOLANT_CELL_30K).define('E', GrowableOresItems.Circuit).define('S',GrowableOresBlocks.INSULATED_COPPER_CABLE)
                         .pattern("   ").pattern("GGG").pattern("SES")
                         .unlockedBy("has_item", this.has(GrowableOresItems.Circuit)).save(this.output,"get_more_overclocker");
+
+                shaped(RecipeCategory.MISC, GrowableOresItems.OVERCLOCKER, 12)
+                        .define('G', GrowableOresItems.COOLANT_CELL_60K).define('E', GrowableOresItems.Circuit).define('S',GrowableOresBlocks.INSULATED_COPPER_CABLE)
+                        .pattern("   ").pattern("GGG").pattern("SES")
+                        .unlockedBy("has_item", this.has(GrowableOresItems.Circuit)).save(this.output,"get_12_overclocker");
 
                 shaped(RecipeCategory.MISC, GrowableOresItems.ENERGY_STORAGE)
                         .define('G', Items.GLASS).define('E', GrowableOresItems.Circuit).define('S',GrowableOresBlocks.INSULATED_GOLD_CABLE).define('M',GrowableOresBlocks.MV_TRANSFORMER)
