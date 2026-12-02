@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "b": "industrial_elixir:tin_casing",
+    "i": "minecraft:glass_pane"
+  },
+  "pattern": [
+    " b ",
+    "bib",
+    " b "
+  ],
+  "result": {
+    "count": 6,
+    "id": "industrial_elixir:empty_cell"
+  }
+}

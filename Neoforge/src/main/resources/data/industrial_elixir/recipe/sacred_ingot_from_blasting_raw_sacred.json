@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 150,
+  "experience": 0.45,
+  "group": "sacred_ingot",
+  "ingredient": "industrial_elixir:raw_sacred",
+  "result": {
+    "id": "industrial_elixir:sacred_ingot"
+  }
+}

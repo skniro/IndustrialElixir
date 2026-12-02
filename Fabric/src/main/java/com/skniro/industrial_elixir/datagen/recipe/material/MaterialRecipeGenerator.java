@@ -212,9 +212,12 @@ public class MaterialRecipeGenerator extends FabricRecipeProvider {
 
                 oreSmelting(List.of(GrowableOresItems.CRUSHED_COPPER, GrowableOresItems.PURIFIED_COPPER, GrowableOresItems.COPPER_DUST), RecipeCategory.MISC, CookingBookCategory.MISC, Items.COPPER_INGOT, 0.45F, 300, "copper_ingot");
                 oreSmelting(List.of(GrowableOresItems.BRONZE_DUST), RecipeCategory.MISC, CookingBookCategory.MISC, GrowableOresItems.BRONZE_INGOT, 0.45F, 300, "bronze_ingot");
-                oreSmelting(List.of(GeneralBlocks.SACRED_Ore, GeneralBlocks.Deepslate_SACRED_Ore, GrowableOresItems.CRUSHED_SACRED, GrowableOresItems.PURIFIED_SACRED), RecipeCategory.MISC, CookingBookCategory.MISC, GrowableOresItems.SACRED_INGOT, 0.45F, 300, "sacred_ingot");
-                oreSmelting(List.of(GrowableOresItems.TIN_DUST, GeneralBlocks.Tin_Ore, GeneralBlocks.Deepslate_Tin_Ore, GrowableOresItems.CRUSHED_TIN, GrowableOresItems.PURIFIED_TIN), RecipeCategory.MISC, CookingBookCategory.MISC, GrowableOresItems.TIN_INGOT, 0.45F, 300, "tin_ingot");
-                oreSmelting(List.of(GrowableOresItems.LEAD_DUST, GeneralBlocks.Lead_Ore, GeneralBlocks.Deepslate_Lead_Ore, GrowableOresItems.CRUSHED_LEAD, GrowableOresItems.PURIFIED_LEAD), RecipeCategory.MISC, CookingBookCategory.MISC, GrowableOresItems.LEAD_INGOT, 0.45F, 300, "lead_ingot");
+                oreSmelting(List.of(GeneralBlocks.SACRED_Ore, GeneralBlocks.Deepslate_SACRED_Ore, GrowableOresItems.CRUSHED_SACRED, GrowableOresItems.PURIFIED_SACRED, GrowableOresItems.Raw_SACRED), RecipeCategory.MISC, CookingBookCategory.MISC, GrowableOresItems.SACRED_INGOT, 0.45F, 300, "sacred_ingot");
+                oreSmelting(List.of(GrowableOresItems.TIN_DUST, GeneralBlocks.Tin_Ore, GeneralBlocks.Deepslate_Tin_Ore, GrowableOresItems.CRUSHED_TIN, GrowableOresItems.PURIFIED_TIN, GrowableOresItems.Raw_Tin), RecipeCategory.MISC, CookingBookCategory.MISC, GrowableOresItems.TIN_INGOT, 0.45F, 300, "tin_ingot");
+                oreSmelting(List.of(GrowableOresItems.LEAD_DUST, GeneralBlocks.Lead_Ore, GeneralBlocks.Deepslate_Lead_Ore, GrowableOresItems.CRUSHED_LEAD, GrowableOresItems.PURIFIED_LEAD, GrowableOresItems.Raw_Lead), RecipeCategory.MISC, CookingBookCategory.MISC, GrowableOresItems.LEAD_INGOT, 0.45F, 300, "lead_ingot");
+                oreBlasting(List.of(GrowableOresItems.Raw_SACRED), RecipeCategory.MISC, CookingBookCategory.MISC, GrowableOresItems.SACRED_INGOT, 0.45F, 150, "sacred_ingot");
+                oreBlasting(List.of(GrowableOresItems.Raw_Tin), RecipeCategory.MISC, CookingBookCategory.MISC, GrowableOresItems.TIN_INGOT, 0.45F, 150, "tin_ingot");
+                oreBlasting(List.of(GrowableOresItems.Raw_Lead), RecipeCategory.MISC, CookingBookCategory.MISC, GrowableOresItems.LEAD_INGOT, 0.45F, 150, "lead_ingot");
                 oreSmelting(List.of(GrowableOresItems.CRUSHED_SILVER, GrowableOresItems.PURIFIED_SILVER, GrowableOresItems.SILVER_DUST), RecipeCategory.MISC, CookingBookCategory.MISC, GrowableOresItems.SILVER_INGOT, 0.45F, 300, "silver_ingot");
                 oreSmelting(List.of(GrowableOresItems.CRUSHED_IRON, GrowableOresItems.PURIFIED_IRON, GrowableOresItems.IRON_DUST), RecipeCategory.MISC, CookingBookCategory.MISC, Items.IRON_INGOT, 0.45F, 300, "iron_ingot");
                 oreSmelting(List.of(GrowableOresItems.CRUSHED_GOLD, GrowableOresItems.PURIFIED_GOLD, GrowableOresItems.GOLD_DUST), RecipeCategory.MISC, CookingBookCategory.MISC, Items.GOLD_INGOT, 0.45F, 300, "gold_ingot");
@@ -455,6 +458,16 @@ public class MaterialRecipeGenerator extends FabricRecipeProvider {
                         .define('i', Items.BLUE_DYE)
                         .unlockedBy(getHasName(Items.BLUE_DYE),
                                 has(Items.BLUE_DYE))
+                        .save(output);
+
+                shaped(RecipeCategory.MISC ,GrowableOresItems.EMPTY_CELL,6)
+                        .pattern(" b ")
+                        .pattern("bib")
+                        .pattern(" b ")
+                        .define('b', GrowableOresItems.TIN_CASING)
+                        .define('i', Items.GLASS_PANE)
+                        .unlockedBy(getHasName(Items.GLASS_PANE),
+                                has(Items.GLASS_PANE))
                         .save(output);
 
             }
