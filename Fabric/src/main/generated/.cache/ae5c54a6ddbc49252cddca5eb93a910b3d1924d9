@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-02T19:49:28.176135	Skniro's Industrial Elixir/Block Loot Tables
+// 1.21.1	2026-12-05T13:36:34.0445334	Skniro's Industrial Elixir/Block Loot Tables
 564975cb4ae8384ff13642b9de3142e4e54f9bc7 data\industrial_elixir\loot_table\blocks\rubber_fence_gate.json
 c1e00695fd90ea525b70414c844d19e603457e14 data\industrial_elixir\loot_table\blocks\super_machine.json
 04204c7019f3065f56ad9de3014316b21c1ccc32 data\industrial_elixir\loot_table\blocks\rubber_leaves.json
@@ -18,7 +18,6 @@ bbd4f1f873d5d1397f95d9969ce498c243133972 data\industrial_elixir\loot_table\block
 31078b2925ec753073cc7734b88a60a15296af8e data\industrial_elixir\loot_table\blocks\rubber_slab.json
 fd029d2a478d75e3b7a6de119b3fb601fc9ee312 data\industrial_elixir\loot_table\blocks\insulated_tin_cable.json
 502eb9bdc738abc252827d0a9216105de189b63a data\industrial_elixir\loot_table\blocks\chunk_loader.json
-71832bb17d8c2c2922ab63dd26278d26c984c4f2 data\industrial_elixir\loot_table\blocks\pipe_stone_item.json
 f376b376c3eb3d76a20f2f18ba09137c5bb457bc data\industrial_elixir\loot_table\blocks\growableores_block.json
 d62c3d777576540ddf946b45a74affaa81a33986 data\industrial_elixir\loot_table\blocks\cutting_block.json
 5cf40ec407397299dfdca794bf13c970a015335d data\industrial_elixir\loot_table\blocks\brown_plaster.json
@@ -35,7 +34,6 @@ b8d8af2ec8cac8eb402b8f13d77abced7c87f7f0 data\industrial_elixir\loot_table\block
 0ef0296f365f39a53aafe47eb2a021512e92e931 data\industrial_elixir\loot_table\blocks\macerator.json
 68f46e08cfe95829ff414ea59ca47b5739766ae4 data\industrial_elixir\loot_table\blocks\recycler_block.json
 07c1b8c76edb6eba4aee5dae76deb92c3349bb75 data\industrial_elixir\loot_table\blocks\crop_farm.json
-b142398f790ceafa5bd29fd8551dae72022c1f1e data\industrial_elixir\loot_table\blocks\pipe_wooden_item.json
 74f45a906703b3227e0b6ec6b38afc2bb70665ec data\industrial_elixir\loot_table\blocks\energy_box.json
 1069f45d4596476cf855fb801cd18ba0ae8d8bd1 data\industrial_elixir\loot_table\blocks\charge_pad_mfsu.json
 3b09e93ed290a7d6a959310b902ad42a7aa89353 data\industrial_elixir\loot_table\blocks\charge_pad_mfe.json

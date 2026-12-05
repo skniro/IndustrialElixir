@@ -131,8 +131,8 @@ public class IndustrialElixirLootTableGenerator extends FabricBlockLootTableProv
 
         dropSelf(GrowableOresBlocks.Iron_Furnace_Block);
 
-        dropSelf(GrowableOresBlocks.Pipe_Wooden_Iten_Block);
-        dropSelf(GrowableOresBlocks.Pipe_Stone_Item_Block);
+/*        dropSelf(GrowableOresBlocks.Pipe_Wooden_Iten_Block);
+        dropSelf(GrowableOresBlocks.Pipe_Stone_Item_Block);*/
         dropSelf(GrowableOresBlocks.Pipe_Wooden_Fluid_Block);
         dropSelf(GrowableOresBlocks.Pipe_Stone_Fluid_Block);
         dropSelf(GrowableOresBlocks.FLUID_TANK_BLOCK);
