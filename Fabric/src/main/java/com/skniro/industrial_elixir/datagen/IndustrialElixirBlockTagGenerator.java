@@ -98,8 +98,8 @@ public class IndustrialElixirBlockTagGenerator extends FabricTagsProvider.BlockT
                       GrowableOresBlocks.HEAT_CENTRIFUGE.builtInRegistryHolder().key(),
                       GrowableOresBlocks.PATTERN_STORAGE.builtInRegistryHolder().key(),
 
-                      GrowableOresBlocks.Pipe_Wooden_Iten_Block.builtInRegistryHolder().key(),
-                      GrowableOresBlocks.Pipe_Stone_Item_Block.builtInRegistryHolder().key(),
+/*                      GrowableOresBlocks.Pipe_Wooden_Iten_Block.builtInRegistryHolder().key(),
+                      GrowableOresBlocks.Pipe_Stone_Item_Block.builtInRegistryHolder().key(),*/
                       GrowableOresBlocks.Pipe_Wooden_Fluid_Block.builtInRegistryHolder().key(),
                       GrowableOresBlocks.Pipe_Stone_Fluid_Block.builtInRegistryHolder().key(),
 
@@ -181,8 +181,8 @@ public class IndustrialElixirBlockTagGenerator extends FabricTagsProvider.BlockT
                       GrowableOresBlocks.HEAT_CENTRIFUGE.builtInRegistryHolder().key(),
                       GrowableOresBlocks.PATTERN_STORAGE.builtInRegistryHolder().key(),
 
-                      GrowableOresBlocks.Pipe_Wooden_Iten_Block.builtInRegistryHolder().key(),
-                      GrowableOresBlocks.Pipe_Stone_Item_Block.builtInRegistryHolder().key(),
+                   /*   GrowableOresBlocks.Pipe_Wooden_Iten_Block.builtInRegistryHolder().key(),
+                      GrowableOresBlocks.Pipe_Stone_Item_Block.builtInRegistryHolder().key(),*/
                       GrowableOresBlocks.Pipe_Wooden_Fluid_Block.builtInRegistryHolder().key(),
                       GrowableOresBlocks.Pipe_Stone_Fluid_Block.builtInRegistryHolder().key(),
 
