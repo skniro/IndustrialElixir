@@ -96,8 +96,8 @@ public class IndustrialElixirBlockTagGenerator extends FabricTagsProvider.BlockT
                       GrowableOresBlocks.HEAT_CENTRIFUGE,
                       GrowableOresBlocks.PATTERN_STORAGE,
 
-                      GrowableOresBlocks.Pipe_Wooden_Iten_Block,
-                      GrowableOresBlocks.Pipe_Stone_Item_Block,
+/*                      GrowableOresBlocks.Pipe_Wooden_Iten_Block,
+                      GrowableOresBlocks.Pipe_Stone_Item_Block,*/
                       GrowableOresBlocks.Pipe_Wooden_Fluid_Block,
                       GrowableOresBlocks.Pipe_Stone_Fluid_Block,
 
@@ -179,8 +179,8 @@ public class IndustrialElixirBlockTagGenerator extends FabricTagsProvider.BlockT
                       GrowableOresBlocks.HEAT_CENTRIFUGE,
                       GrowableOresBlocks.PATTERN_STORAGE,
 
-                      GrowableOresBlocks.Pipe_Wooden_Iten_Block,
-                      GrowableOresBlocks.Pipe_Stone_Item_Block,
+/*                      GrowableOresBlocks.Pipe_Wooden_Iten_Block,
+                      GrowableOresBlocks.Pipe_Stone_Item_Block,*/
                       GrowableOresBlocks.Pipe_Wooden_Fluid_Block,
                       GrowableOresBlocks.Pipe_Stone_Fluid_Block,
 
