@@ -28,6 +28,7 @@ import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.TintedParticleLeavesBlock;
 import net.minecraft.world.level.block.TrapDoorBlock;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
@@ -89,13 +90,13 @@ public class GeneralBlocks {
     public static final Supplier<Block> Rubber_STAIRS = registerBlock("rubber_stairs",
             (settings)-> new ModStairBlock(Blocks.OAK_PLANKS.defaultBlockState(), settings), BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_STAIRS));
     public static final Supplier<Block> Rubber_SLAB = registerBlock("rubber_slab",
-            SlabBlock::new, (BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BROWN).strength(2.0F, 3.0F).sound(SoundType.WOOD)));
+            SlabBlock::new, (BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BROWN).strength(2.0F, 3.0F).sound(BlockSoundSets.WOOD)));
     public static final Supplier<Block> Rubber_FENCE_GATE = registerBlockDeferred("rubber_fence_gate",
             (settings)-> new FenceGateBlock(MapleSignTypes.Rubber, settings),  () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).strength(2.0F, 3.0F));
     public static final Supplier<Block> Rubber_FENCE = registerBlockDeferred("rubber_fence",
-            FenceBlock::new, () -> (BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).strength(2.0F, 3.0F).sound(SoundType.WOOD)));
+            FenceBlock::new, () -> (BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).strength(2.0F, 3.0F).sound(BlockSoundSets.WOOD)));
     public static final Supplier<Block> Rubber_DOOR = registerBlockDeferred("rubber_door",
-            (settings)-> new DoorBlock(BlockSetType.CHERRY, settings), () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).strength(3.0f).sound(SoundType.WOOD).noOcclusion());
+            (settings)-> new DoorBlock(BlockSetType.CHERRY, settings), () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).strength(3.0f).sound(BlockSoundSets.WOOD).noOcclusion());
     public static final Supplier<Block> Rubber_TRAPDOOR = registerBlock("rubber_trapdoor",
             (settings)-> new TrapDoorBlock(MapleBlockSetType.Rubber, settings),BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BROWN).strength(3.0F).noOcclusion());
     public static final Supplier<Block> Rubber_PRESSURE_PLATE = registerBlockDeferred("rubber_pressure_plate",
@@ -103,7 +104,7 @@ public class GeneralBlocks {
                     .noCollision().strength(0.5F).ignitedByLava().instrument(NoteBlockInstrument.BASS).pushReaction(PushReaction.POPPED));
 
     public static final Supplier<Block> Rubber_SHELF = registerBlock("rubber_shelf",
-            ShelfBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).sound(SoundType.SHELF).ignitedByLava().strength(2.0F, 3.0F));
+            ShelfBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).sound(BlockSoundSets.SHELF).ignitedByLava().strength(2.0F, 3.0F));
 
     public static final Supplier<Block> Reinforced_Stone = registerBlock("reinforced_stone",
             Block::new, (BlockBehaviour.Properties.ofFullCopy(Blocks.STONE)).mapColor(MapColor.TERRACOTTA_GRAY).strength(100.0F, 1000.0F));
