@@ -39,9 +39,9 @@ public abstract class StateButtonWidget extends Button {
     protected abstract ItemStack getButtonIcon();
 
     @Override
-    protected final void extractContents(GuiGraphicsExtractor context, int mouseX, int mouseY, float partialTicks){
+    protected final void extractContents(GuiGraphicsExtractor context){
         if (visible) {
-            context.blitSprite(GuiPipeline.TEXTURED, SPRITES.get(this.active, this.isHoveredOrFocused()), this.getX(), this.getY(), this.getWidth(), this.getHeight(), ARGB.white(this.alpha));
+            context.blitSprite(GuiPipeline.TEXTURED, SPRITES.get(this.active, this.isHovered() || this.isFocused()), this.getX(), this.getY(), this.getWidth(), this.getHeight(), ARGB.white(this.alpha));
             context.item(this.getButtonIcon(),getX() + 2, getY() + 2);
             if (this.isHovered) {
                 context.setTooltipForNextFrame(this.getFont(), narrationMessage,getX() + 14, getY() + 18);

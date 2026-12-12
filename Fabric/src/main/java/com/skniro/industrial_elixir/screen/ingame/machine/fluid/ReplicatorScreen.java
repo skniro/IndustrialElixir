@@ -107,8 +107,12 @@ public class ReplicatorScreen extends AbstractContainerScreen<ReplicatorScreenHa
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor graphics, int xm, int ym) {
-        super.extractLabels(graphics, xm, ym);
+    protected void extractLabels(GuiGraphicsExtractor graphics) {
+
+        int xm = graphics.mouseX();
+
+        int ym = graphics.mouseY();
+        super.extractLabels(graphics);
         int x = (width - imageWidth) / 2;
         int y = (height - imageHeight) / 2;
 
@@ -127,8 +131,14 @@ public class ReplicatorScreen extends AbstractContainerScreen<ReplicatorScreenHa
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        super.extractBackground(graphics, mouseX, mouseY, a);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+
+        int mouseX = graphics.mouseX();
+
+        int mouseY = graphics.mouseY();
+
+        float a = graphics.partialTicks();
+        super.extractBackground(graphics);
         int x = (width - imageWidth) / 2;
         int y = (height - imageHeight) / 2;
 
@@ -146,9 +156,14 @@ public class ReplicatorScreen extends AbstractContainerScreen<ReplicatorScreenHa
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
-        super.extractRenderState(context, mouseX, mouseY, delta);
-        extractTooltip(context, mouseX, mouseY);
+    public void extractRenderState(GuiGraphicsExtractor context) {
+
+        int mouseX = context.mouseX();
+
+        int mouseY = context.mouseY();
+
+        float delta = context.partialTicks();
+        super.extractRenderState(context);
     }
 
     public static boolean isMouseAboveArea(int pMouseX, int pMouseY, int x, int y, int offsetX, int offsetY, GuiFluidTankRenderer renderer) {

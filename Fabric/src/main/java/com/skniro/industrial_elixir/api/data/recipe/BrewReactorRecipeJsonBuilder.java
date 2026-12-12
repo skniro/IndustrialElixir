@@ -88,7 +88,7 @@ public class BrewReactorRecipeJsonBuilder implements RecipeBuilder {
     }
 
     /**
-     * Convenience overload to accept a vanilla Fluid instance (eg. Fluids.WATER.getSource()).
+     * Convenience overload to accept a vanilla Fluid instance (eg. Fluids.WATER).
      * The fluid's registry id will be used as the recipe's fluid identifier.
      */
     public BrewReactorRecipeJsonBuilder fluid(Fluid fluid, int amount) {

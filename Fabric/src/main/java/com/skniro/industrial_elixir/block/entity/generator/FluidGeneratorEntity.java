@@ -139,7 +139,7 @@ public class FluidGeneratorEntity extends AbstractFluidMachineEntity {
                 }
             }
 
-            if (!working && !fluid.isBlank() && fluid.getFluid() == IndustrialElixirFluids.STILL_Hot_Spring) {
+            if (!working && !fluid.isBlank() && fluid.getFluid() == IndustrialElixirFluids.Hot_Spring) {
                 if (fluidContainer.getAmount() >= WATER_CONSUME_PER_TICK) {
                     try (Transaction tx = Transaction.openOuter()) {
                         long extracted = fluidContainer.extract(fluid, WATER_CONSUME_PER_TICK, tx);

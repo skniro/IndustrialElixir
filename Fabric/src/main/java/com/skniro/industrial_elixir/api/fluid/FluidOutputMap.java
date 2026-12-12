@@ -39,7 +39,7 @@ public class FluidOutputMap {
                     )
             ),
 
-            IndustrialElixirFluids.STILL_Fluid_UU,
+            IndustrialElixirFluids.Fluid_UU,
             List.of(
                     new ContainerInfo(
                             Items.BUCKET,
@@ -51,7 +51,7 @@ public class FluidOutputMap {
                     )
             ),
 
-            IndustrialElixirFluids.STILL_Fluid_AIR,
+            IndustrialElixirFluids.Fluid_AIR,
             List.of(
                     new ContainerInfo(
                             Items.BUCKET,
@@ -63,7 +63,7 @@ public class FluidOutputMap {
                     )
             ),
 
-            IndustrialElixirFluids.STILL_Hot_Spring,
+            IndustrialElixirFluids.Hot_Spring,
             List.of(
                     new ContainerInfo(
                             Items.BUCKET,

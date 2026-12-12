@@ -33,7 +33,11 @@ public class NuclearReactorScreen extends AbstractContainerScreen<NuclearReactor
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor graphics) {
+
+        int mouseX = graphics.mouseX();
+
+        int mouseY = graphics.mouseY();
         graphics.text(this.font, this.title, this.titleLabelX, this.titleLabelY, -12566464, false);
         graphics.text(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, -12566464, false);
 
@@ -52,7 +56,13 @@ public class NuclearReactorScreen extends AbstractContainerScreen<NuclearReactor
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+
+        int mouseX = graphics.mouseX();
+
+        int mouseY = graphics.mouseY();
+
+        float partialTicks = graphics.partialTicks();
         graphics.blit(GuiPipeline.TEXTURED, TEXTURE, leftPos, topPos, 0, 0, imageWidth, imageHeight, 256, 256);
 
         int heatWidth = menu.getScaledHeatWidth();

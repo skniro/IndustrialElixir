@@ -36,7 +36,11 @@ public class SolidFuelHeaterScreen extends AbstractContainerScreen<SolidFuelHeat
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor context, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor context) {
+
+        int mouseX = context.mouseX();
+
+        int mouseY = context.mouseY();
         int x = (width - imageWidth) / 2;
         int y = (height - imageHeight) / 2;
 
@@ -46,7 +50,13 @@ public class SolidFuelHeaterScreen extends AbstractContainerScreen<SolidFuelHeat
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+
+        int mouseX = graphics.mouseX();
+
+        int mouseY = graphics.mouseY();
+
+        float partialTicks = graphics.partialTicks();
         int x = (width - imageWidth) / 2;
         int y = (height - imageHeight) / 2;
 

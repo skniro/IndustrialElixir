@@ -21,11 +21,11 @@ import java.util.Optional;
 
 public interface SimpleHotsSpringLoggedBlock extends BucketPickup, LiquidBlockContainer {
     default boolean canPlaceLiquid(final @Nullable LivingEntity user, final BlockGetter level, final BlockPos pos, final BlockState state, final Fluid type) {
-        return type == IndustrialElixirFluids.STILL_Hot_Spring;
+        return type == IndustrialElixirFluids.Hot_Spring;
     }
 
     default boolean placeLiquid(final LevelAccessor level, final BlockPos pos, final BlockState state, final FluidState fluidState) {
-        if (!(Boolean)state.getValue(ModBooleanPropertys.HOT_SPRING_LOGGED) && fluidState.is(IndustrialElixirFluids.STILL_Hot_Spring)) {
+        if (!(Boolean)state.getValue(ModBooleanPropertys.HOT_SPRING_LOGGED) && fluidState.is(IndustrialElixirFluids.Hot_Spring)) {
             if (!level.isClientSide()) {
                 level.setBlock(pos, (BlockState)state.setValue(ModBooleanPropertys.HOT_SPRING_LOGGED, true), 3);
                 level.scheduleTick(pos, fluidState.getType(), fluidState.getType().getTickDelay(level));
@@ -51,6 +51,6 @@ public interface SimpleHotsSpringLoggedBlock extends BucketPickup, LiquidBlockCo
     }
 
     default Optional<SoundEvent> getPickupSound() {
-        return IndustrialElixirFluids.STILL_Fluid_UU.getPickupSound();
+        return IndustrialElixirFluids.Fluid_UU.getPickupSound();
     }
 }

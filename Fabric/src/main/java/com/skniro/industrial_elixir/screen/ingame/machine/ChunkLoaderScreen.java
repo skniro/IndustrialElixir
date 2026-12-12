@@ -52,6 +52,8 @@ public class ChunkLoaderScreen extends AbstractContainerScreen<ChunkLoaderScreen
 
     @Override
     protected void extractLabels(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
         int x = (width - imageWidth) / 2;
         int y = (height - imageHeight) / 2;
 

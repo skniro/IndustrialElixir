@@ -182,10 +182,10 @@ public class FluidTankRenderer implements BlockEntityRenderer<FluidTankBlockEnti
 
         Fluid fluid = variant.getFluid();
         // 回退到硬编码的颜色
-        if (fluid == Fluids.LAVA || fluid == Fluids.FLOWING_LAVA) {
+        if (fluid == Fluids.LAVA) {
             return 0xFFFFA000;
         }
-        if (fluid == Fluids.WATER || fluid == Fluids.FLOWING_WATER) {
+        if (fluid == Fluids.WATER) {
             return 0xFF3F76E4;
         }
         return 0xFFFFFFFF;

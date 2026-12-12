@@ -44,7 +44,7 @@ public class ModStairBlock extends StairBlock implements SimpleHotsSpringLoggedB
         Direction clickedFace = context.getClickedFace();
         BlockPos pos = context.getClickedPos();
         FluidState replacedFluidState = context.getLevel().getFluidState(pos);
-        BlockState state = (BlockState)((BlockState)((BlockState)this.defaultBlockState().setValue(FACING, context.getHorizontalDirection())).setValue(HALF, clickedFace != Direction.DOWN && (clickedFace == Direction.UP || !(context.getClickLocation().y - (double)pos.getY() > (double)0.5F)) ? Half.BOTTOM : Half.TOP)).setValue(WATERLOGGED, replacedFluidState.is(Fluids.WATER)).setValue(HOT_SPRING_LOGGED, replacedFluidState.is(IndustrialElixirFluids.STILL_Hot_Spring));
+        BlockState state = (BlockState)((BlockState)((BlockState)this.defaultBlockState().setValue(FACING, context.getHorizontalDirection())).setValue(HALF, clickedFace != Direction.DOWN && (clickedFace == Direction.UP || !(context.getClickLocation().y - (double)pos.getY() > (double)0.5F)) ? Half.BOTTOM : Half.TOP)).setValue(WATERLOGGED, replacedFluidState.is(Fluids.WATER)).setValue(HOT_SPRING_LOGGED, replacedFluidState.is(IndustrialElixirFluids.Hot_Spring));
         return (BlockState)state.setValue(SHAPE, getStairsShape(state, context.getLevel(), pos));
     }
 
@@ -89,7 +89,7 @@ public class ModStairBlock extends StairBlock implements SimpleHotsSpringLoggedB
         }
 
         if (state.getValue(ModBooleanPropertys.HOT_SPRING_LOGGED)) {
-            ticks.scheduleTick(pos, IndustrialElixirFluids.STILL_Hot_Spring, IndustrialElixirFluids.STILL_Hot_Spring.getTickDelay(level));
+            ticks.scheduleTick(pos, IndustrialElixirFluids.Hot_Spring, IndustrialElixirFluids.Hot_Spring.getTickDelay(level));
         }
 
         return directionToNeighbour.getAxis().isHorizontal() ? state.setValue(SHAPE, getStairsShape(state, level, pos)) : super.updateShape(state, level, ticks, pos, directionToNeighbour, neighbourPos, neighbourState, random);
@@ -98,9 +98,9 @@ public class ModStairBlock extends StairBlock implements SimpleHotsSpringLoggedB
     @Override
     public FluidState getFluidState(BlockState state) {
         if (state.getValue(ModBooleanPropertys.HOT_SPRING_LOGGED)) {
-            return IndustrialElixirFluids.STILL_Hot_Spring.getSource(false);
+            return IndustrialElixirFluids.Hot_Spring.getSource();
         }
-        return state.getValue(BlockStateProperties.WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+        return state.getValue(BlockStateProperties.WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
     }
 
     @Override
@@ -110,7 +110,7 @@ public class ModStairBlock extends StairBlock implements SimpleHotsSpringLoggedB
 
     @Override
     public boolean canPlaceLiquid(@Nullable LivingEntity user, BlockGetter level, BlockPos pos, BlockState state, Fluid type) {
-        if (type == Fluids.WATER || type == IndustrialElixirFluids.STILL_Hot_Spring) {
+        if (type == Fluids.WATER || type == IndustrialElixirFluids.Hot_Spring) {
             return !state.getValue(BlockStateProperties.WATERLOGGED) && !state.getValue(ModBooleanPropertys.HOT_SPRING_LOGGED);
         }
         return false;
@@ -132,7 +132,7 @@ public class ModStairBlock extends StairBlock implements SimpleHotsSpringLoggedB
             return true;
         }
 
-        if (fluid == IndustrialElixirFluids.STILL_Hot_Spring) {
+        if (fluid == IndustrialElixirFluids.Hot_Spring) {
             if (!level.isClientSide()) {
                 level.setBlock(pos, state.setValue(ModBooleanPropertys.HOT_SPRING_LOGGED, true), 3);
                 level.scheduleTick(pos, fluid, fluid.getTickDelay(level));
@@ -166,7 +166,7 @@ public class ModStairBlock extends StairBlock implements SimpleHotsSpringLoggedB
 
     @Override
     public Optional<SoundEvent> getPickupSound() {
-        return IndustrialElixirFluids.STILL_Hot_Spring.getPickupSound();
+        return IndustrialElixirFluids.Hot_Spring.getPickupSound();
     }
 
 

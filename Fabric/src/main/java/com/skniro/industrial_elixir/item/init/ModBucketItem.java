@@ -74,7 +74,7 @@ public class ModBucketItem extends Item implements DispensibleContainerItem {
                     return InteractionResult.FAIL;
                 } else {
                     BlockState clicked = level.getBlockState(pos);
-                    BlockPos placePos = clicked.getBlock() instanceof ModStairBlock && this.content == IndustrialElixirFluids.STILL_Hot_Spring ? pos : directionOffsetPos;
+                    BlockPos placePos = clicked.getBlock() instanceof ModStairBlock && this.content == IndustrialElixirFluids.Hot_Spring ? pos : directionOffsetPos;
                     if (this.emptyContents(player, level, placePos, hitResult)) {
                         this.checkExtraContent(player, level, itemStack, placePos);
                         if (player instanceof ServerPlayer) {
@@ -136,7 +136,7 @@ public class ModBucketItem extends Item implements DispensibleContainerItem {
             boolean canPlaceFluidInsideBlock = blockState.isAir() || placeLiquid && (!shiftKeyDown || hitResult == null);
             if (!canPlaceFluidInsideBlock) {
                 return hitResult != null && this.emptyContents(user, level, hitResult.getBlockPos().relative(hitResult.getDirection()), (BlockHitResult)null);
-            } else if ((Boolean)level.environmentAttributes().getValue(EnvironmentAttributes.WATER_EVAPORATES, pos) && this.content.is(FluidTags.WATER)) {
+            } else if ((Boolean)level.environmentAttributes().getValue(EnvironmentAttributes.WATER_EVAPORATES, pos) && this.content == Fluids.WATER) {
                 int x = pos.getX();
                 int y = pos.getY();
                 int z = pos.getZ();
@@ -151,8 +151,8 @@ public class ModBucketItem extends Item implements DispensibleContainerItem {
             } else {
                 if (block instanceof ModStairBlock) {
                     ModStairBlock container = (ModStairBlock)block;
-                    if (this.content == IndustrialElixirFluids.STILL_Hot_Spring) {
-                        container.placeLiquid(level, pos, blockState, flowingFluid.getSource(false));
+                    if (this.content == IndustrialElixirFluids.Hot_Spring) {
+                        container.placeLiquid(level, pos, blockState, flowingFluid.getSource());
                         this.playEmptySound(user, level, pos);
                         return true;
                     }
@@ -173,7 +173,7 @@ public class ModBucketItem extends Item implements DispensibleContainerItem {
     }
 
     protected void playEmptySound(final @Nullable LivingEntity user, final LevelAccessor level, final BlockPos pos) {
-        SoundEvent soundEvent = this.content.is(FluidTags.LAVA) ? SoundEvents.BUCKET_EMPTY_LAVA : SoundEvents.BUCKET_EMPTY;
+        SoundEvent soundEvent = this.content == Fluids.LAVA ? SoundEvents.BUCKET_EMPTY_LAVA : SoundEvents.BUCKET_EMPTY;
         level.playSound(user, pos, soundEvent, SoundSource.BLOCKS, 1.0F, 1.0F);
         level.gameEvent(user, GameEvent.FLUID_PLACE, pos);
     }

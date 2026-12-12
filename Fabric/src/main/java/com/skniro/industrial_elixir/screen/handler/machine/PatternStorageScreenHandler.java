@@ -39,7 +39,7 @@ public class PatternStorageScreenHandler extends AbstractContainerMenu {
         this.propertyDelegate = delegate;
 
         // Slot 1: Crystal input (left side - blank crystal goes here)
-        this.addSlot(new Slot(inventory, 1, 74, 34) {
+        this.addSlot(new Slot(inventory, 1, 74, 34, Slot.Section.CONTAINER) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return stack.is(GrowableOresItems.PATTERN_STORAGE_CRYSTAL);
@@ -47,7 +47,7 @@ public class PatternStorageScreenHandler extends AbstractContainerMenu {
         });
 
         // Slot 9: Item to scan (center)
-        this.addSlot(new Slot(inventory, 9, 23, 34) {
+        this.addSlot(new Slot(inventory, 9, 23, 34, Slot.Section.CONTAINER) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return !stack.is(GrowableOresItems.PATTERN_STORAGE_CRYSTAL);
@@ -58,7 +58,7 @@ public class PatternStorageScreenHandler extends AbstractContainerMenu {
         this.addSlot(new BatteryFuelSlot(inventory, 3, 131, 63, this.blockEntity.getEnergyTier()));
 
         // Slot 10: Copy target crystal (right side, for copying patterns)
-        this.addSlot(new Slot(inventory, 10, 111, 34) {
+        this.addSlot(new Slot(inventory, 10, 111, 34, Slot.Section.CONTAINER) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return stack.is(GrowableOresItems.PATTERN_STORAGE_CRYSTAL)
@@ -146,14 +146,14 @@ public class PatternStorageScreenHandler extends AbstractContainerMenu {
     private void addPlayerInventory(Inventory playerInventory) {
         for (int i = 0; i < 3; ++i) {
             for (int l = 0; l < 9; ++l) {
-                this.addSlot(new Slot(playerInventory, l + i * 9 + 9, 8 + l * 18, 84 + i * 18));
+                this.addSlot(new Slot(playerInventory, l + i * 9 + 9, 8 + l * 18, 84 + i * 18, Slot.Section.INVENTORY));
             }
         }
     }
 
     private void addPlayerHotbar(Inventory playerInventory) {
         for (int i = 0; i < 9; ++i) {
-            this.addSlot(new Slot(playerInventory, i, 8 + i * 18, 142));
+            this.addSlot(new Slot(playerInventory, i, 8 + i * 18, 142, Slot.Section.HOTBAR));
         }
     }
 }

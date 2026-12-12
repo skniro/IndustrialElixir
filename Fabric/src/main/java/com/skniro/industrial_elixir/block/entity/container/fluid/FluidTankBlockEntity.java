@@ -169,7 +169,7 @@ public class FluidTankBlockEntity extends BlockEntity implements ExtendedMenuPro
 
         // Drain tank to empty bucket
         if (stack.is(Items.BUCKET) && fluidContainer.amount >= BUCKET_VOLUME_MB && !fluidContainer.variant.isBlank()) {
-            ItemStack filled = new ItemStack(fluidContainer.variant.getFluid().getBucket());
+            ItemStack filled = new ItemStack(BuiltInRegistries.ITEM.getValueOrThrow(fluidContainer.variant.getFluid().getBucket()));
             if (filled.isEmpty()) {
                 return InteractionResult.PASS;
             }

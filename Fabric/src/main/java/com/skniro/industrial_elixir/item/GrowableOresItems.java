@@ -31,9 +31,9 @@ public class GrowableOresItems {
     public static final Item Rubber = registerItem("rubber", Item::new, new Item.Properties());
 
 
-    public static final Item RUBBER_BOAT = registerItem("rubber_boat", (settings) -> new BoatItem(MapleEntityType.RUBBER_BOAT, settings), new Item.Properties().stacksTo(1));
+    public static final Item RUBBER_BOAT = registerItem("rubber_boat", BoatItem::new, new Item.Properties().stacksTo(1).spawns(MapleEntityType.RUBBER_BOAT));
 
-    public static final Item RUBBER_CHEST_BOAT = registerItem("rubber_chest_boat", (settings) -> new BoatItem(MapleEntityType.RUBBER_CHEST_BOAT, settings), new Item.Properties().stacksTo(1));
+    public static final Item RUBBER_CHEST_BOAT = registerItem("rubber_chest_boat", BoatItem::new, new Item.Properties().stacksTo(1).spawns(MapleEntityType.RUBBER_CHEST_BOAT));
 
     public static final Item OVERCLOCKER = registerItem("overclocker", (settings) -> new ItemUpgradeModule(settings, ItemUpgradeModule.UpgradeType.OVERCLOCKER), new Item.Properties());
     public static final Item ENERGY_STORAGE = registerItem("energy_storage", (settings) -> new ItemUpgradeModule(settings, ItemUpgradeModule.UpgradeType.ENERGY_STORAGE), new Item.Properties());

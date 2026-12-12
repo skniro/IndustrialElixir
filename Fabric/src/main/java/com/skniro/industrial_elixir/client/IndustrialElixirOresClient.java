@@ -44,7 +44,6 @@ import net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry;
 import net.fabricmc.fabric.api.client.recipe.v1.sync.ClientRecipeSynchronizedEvent;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderingRegistry;
-import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.minecraft.client.DeltaTracker;
@@ -58,9 +57,11 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import net.minecraft.client.renderer.entity.BoatRenderer;
+import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.client.renderer.item.properties.select.SelectItemModelProperties;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.core.WritableRegistry;
+import net.minecraft.core.Registry;
 import net.minecraft.resources.Identifier;
 
 @Environment(EnvType.CLIENT)
@@ -69,7 +70,7 @@ public class IndustrialElixirOresClient implements ClientModInitializer {
     public void onInitializeClient() {
         ModKeyMappings.registerKeys();
         ClientTickEvents.END_CLIENT_TICK.register(ModClientEvents::onEndTick);
-        SelectItemModelProperties.ID_MAPPER.put(BatteryLevelProperty.ID, BatteryLevelProperty.TYPE);
+        Registry.register(BuiltInClientRegistries.SELECT_ITEM_MODEL_PROPERTY_TYPE, BatteryLevelProperty.ID, BatteryLevelProperty.TYPE);
 
         ChunkSectionLayer renderLayer2 = ChunkSectionLayer.CUTOUT;
         ModItemBlockRenderTypes.setRenderLayer(GeneralBlocks.Rubber_SAPLING, renderLayer2);
@@ -83,12 +84,9 @@ public class IndustrialElixirOresClient implements ClientModInitializer {
 
         ChunkSectionLayer renderLayer3 = ChunkSectionLayer.TRANSLUCENT;
         ModItemBlockRenderTypes.setRenderLayer(GrowableOresBlocks.FLUID_TANK_BLOCK, renderLayer3);
-        ModItemBlockRenderTypes.setRenderLayer(IndustrialElixirFluids.FLOWING_Hot_Spring, renderLayer3);
-        ModItemBlockRenderTypes.setRenderLayer(IndustrialElixirFluids.STILL_Hot_Spring, renderLayer3);
-        ModItemBlockRenderTypes.setRenderLayer(IndustrialElixirFluids.FLOWING_Fluid_AIR, renderLayer3);
-        ModItemBlockRenderTypes.setRenderLayer(IndustrialElixirFluids.STILL_Fluid_AIR, renderLayer3);
-        ModItemBlockRenderTypes.setRenderLayer(IndustrialElixirFluids.FLOWING_Fluid_UU, renderLayer3);
-        ModItemBlockRenderTypes.setRenderLayer(IndustrialElixirFluids.STILL_Fluid_UU, renderLayer3);
+        ModItemBlockRenderTypes.setRenderLayer(IndustrialElixirFluids.Hot_Spring, renderLayer3);
+        ModItemBlockRenderTypes.setRenderLayer(IndustrialElixirFluids.Fluid_AIR, renderLayer3);
+        ModItemBlockRenderTypes.setRenderLayer(IndustrialElixirFluids.Fluid_UU, renderLayer3);
 
         MenuScreens.register((WritableRegistry<MenuScreens.ScreenConstructor<?,?>>) BuiltInClientRegistries.MENU_SCREEN, AlchemyScreenHandlerType.ALCHEMY, AlchemyBlockScreen::new);
         MenuScreens.register((WritableRegistry<MenuScreens.ScreenConstructor<?,?>>) BuiltInClientRegistries.MENU_SCREEN, AlchemyScreenHandlerType.COAL_GENERATOR_SCREEN_HANDLER, CoalGeneratorScreen::new);
@@ -146,7 +144,7 @@ public class IndustrialElixirOresClient implements ClientModInitializer {
             }
         });
 
-        FluidRenderingRegistry.register(IndustrialElixirFluids.STILL_Hot_Spring, IndustrialElixirFluids.FLOWING_Hot_Spring,
+        FluidRenderingRegistry.register(IndustrialElixirFluids.Hot_Spring,
                 new FluidModel.Unbaked(
                         new Material(Identifier.parse("industrial_elixir:block/spring_still")),
                         new Material(Identifier.parse("industrial_elixir:block/spring_flow")),
@@ -167,11 +165,11 @@ public class IndustrialElixirOresClient implements ClientModInitializer {
 
         ParticleProviderRegistry.getInstance().register(MapleParticleTypes.HOT_SPRING, MapleCampfireSmokeParticle.CosySmokeFactory::new);
 
-        FluidRenderingRegistry.register(IndustrialElixirFluids.STILL_Fluid_UU, IndustrialElixirFluids.FLOWING_Fluid_UU, Fluid_UU_MODEL);
-        FluidRenderingRegistry.register(IndustrialElixirFluids.STILL_Fluid_AIR, IndustrialElixirFluids.FLOWING_Fluid_AIR, Fluid_AIR_MODEL);
+        FluidRenderingRegistry.register(IndustrialElixirFluids.Fluid_UU, Fluid_UU_MODEL);
+        FluidRenderingRegistry.register(IndustrialElixirFluids.Fluid_AIR, Fluid_AIR_MODEL);
     }
 
-    private void renderHud(GuiGraphicsExtractor context, DeltaTracker tickCounter) {
+    private void renderHud(GuiGraphicsExtractor context) {
         //WindowsWatermarkRenderer.render(context);
     }
 
@@ -180,10 +178,10 @@ public class IndustrialElixirOresClient implements ClientModInitializer {
 
         var rubber_boat = new ModelLayerLocation(Identifier.fromNamespaceAndPath(IndustrialElixir.MOD_ID, "boat/rubber"), "main");
         ModelLayerRegistry.registerModelLayer(rubber_boat, BoatModel::createBoatModel);
-        EntityRendererRegistry.register(MapleEntityType.RUBBER_BOAT, (dispatcher) -> new BoatRenderer(dispatcher, rubber_boat));
+        EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, MapleEntityType.RUBBER_BOAT, (dispatcher) -> new BoatRenderer(dispatcher, rubber_boat));
 
         var rubber_chest_boat = new ModelLayerLocation(Identifier.fromNamespaceAndPath(IndustrialElixir.MOD_ID, "chest_boat/rubber"), "main");
         ModelLayerRegistry.registerModelLayer(rubber_chest_boat, BoatModel::createChestBoatModel);
-        EntityRendererRegistry.register(MapleEntityType.RUBBER_CHEST_BOAT, (dispatcher) -> new BoatRenderer(dispatcher, rubber_chest_boat));
+        EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, MapleEntityType.RUBBER_CHEST_BOAT, (dispatcher) -> new BoatRenderer(dispatcher, rubber_chest_boat));
     }
 }

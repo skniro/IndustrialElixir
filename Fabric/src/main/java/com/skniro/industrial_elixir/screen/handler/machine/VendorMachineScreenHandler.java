@@ -52,8 +52,8 @@ public class VendorMachineScreenHandler extends AbstractContainerMenu {
         this.trader = merchant;
         this.tradeContainer = new MerchantContainer(merchant);
         this.blockEntity = (VendorMachineBlockEntity) blockEntity;
-        this.addSlot(new Slot(this.tradeContainer, 0, 136, 37));
-        this.addSlot(new Slot(this.tradeContainer, 1, 162, 37));
+        this.addSlot(new Slot(this.tradeContainer, 0, 136, 37, Slot.Section.CONTAINER));
+        this.addSlot(new Slot(this.tradeContainer, 1, 162, 37, Slot.Section.CONTAINER));
         this.addSlot(new MerchantResultSlot(inventory.player, merchant, this.tradeContainer, 2, 220, 37));
         this.addStandardInventorySlots(inventory, 108, 84);
     }

@@ -159,7 +159,7 @@ public class ReplicatorBlockEntity extends AbstractFluidMachineEntity {
                 int toExtract = Math.min(needed, 5);
                 try (Transaction tx = Transaction.openOuter()) {
                     long extracted = fluidContainer.extract(
-                            FluidVariant.of(IndustrialElixirFluids.STILL_Fluid_UU), toExtract, tx);
+                            FluidVariant.of(IndustrialElixirFluids.Fluid_UU), toExtract, tx);
                     if (extracted > 0) {
                         tx.commit();
                         fluidProgress += (int) extracted;

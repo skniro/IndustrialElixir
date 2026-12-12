@@ -69,7 +69,7 @@ public class MatterGeneratorEntity extends AbstractFluidMachineEntity {
 	}
 
 	private boolean generateMatter() {
-		FluidVariant variant = FluidVariant.of(IndustrialElixirFluids.STILL_Fluid_UU);
+		FluidVariant variant = FluidVariant.of(IndustrialElixirFluids.Fluid_UU);
 		try (Transaction tx = Transaction.openOuter()) {
 			long inserted = fluidContainer.insert(variant, MB_UNIT, tx);
 			if (inserted == MB_UNIT) {

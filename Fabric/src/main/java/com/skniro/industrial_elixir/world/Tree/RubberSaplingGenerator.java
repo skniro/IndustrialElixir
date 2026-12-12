@@ -8,7 +8,7 @@ import net.minecraft.world.level.block.grower.TreeGrower;
 
 public class RubberSaplingGenerator {
     public static final TreeGrower RubberSapling =
-            new TreeGrower("rubber_sapling",
+            new TreeGrower(
                     WeightedList.of(AgreeTreeConfiguredFeatures.Rubber_TREE),
                     WeightedList.of(),
                     WeightedList.of(),

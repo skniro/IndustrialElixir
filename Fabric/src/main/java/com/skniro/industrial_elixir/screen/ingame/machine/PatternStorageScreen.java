@@ -89,7 +89,11 @@ public class PatternStorageScreen extends AbstractContainerScreen<PatternStorage
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor context, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor context) {
+
+        int mouseX = context.mouseX();
+
+        int mouseY = context.mouseY();
         int x = (width - imageWidth) / 2;
         int y = (height - imageHeight) / 2;
 
@@ -148,7 +152,13 @@ public class PatternStorageScreen extends AbstractContainerScreen<PatternStorage
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor context, int mouseX, int mouseY, float partialTicks) {
+    public void extractBackground(GuiGraphicsExtractor context) {
+
+        int mouseX = context.mouseX();
+
+        int mouseY = context.mouseY();
+
+        float partialTicks = context.partialTicks();
         int x = (width - imageWidth) / 2;
         int y = (height - imageHeight) / 2;
 
@@ -172,8 +182,13 @@ public class PatternStorageScreen extends AbstractContainerScreen<PatternStorage
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
-        super.extractRenderState(context, mouseX, mouseY, delta);
-        extractTooltip(context, mouseX, mouseY);
+    public void extractRenderState(GuiGraphicsExtractor context) {
+
+        int mouseX = context.mouseX();
+
+        int mouseY = context.mouseY();
+
+        float delta = context.partialTicks();
+        super.extractRenderState(context);
     }
 }

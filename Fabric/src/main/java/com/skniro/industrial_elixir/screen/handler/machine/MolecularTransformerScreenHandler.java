@@ -32,7 +32,7 @@ public class MolecularTransformerScreenHandler extends AbstractContainerMenu {
         inventory.startOpen(playerInventory.player);
         this.propertyDelegate = delegate;
         this.blockEntity = (MolecularTransformerBlockEntity) blockEntity;
-        this.addSlot(new Slot(inventory, 1, 52, 33));
+        this.addSlot(new Slot(inventory, 1, 52, 33, Slot.Section.CONTAINER));
         this.addSlot(new FurnaceResultSlot(playerInventory.player, inventory, 2, 100, 34));
 
         addBasic(inventory, playerInventory, delegate);

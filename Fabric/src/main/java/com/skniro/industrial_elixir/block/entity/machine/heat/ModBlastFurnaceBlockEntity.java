@@ -343,7 +343,7 @@ public class ModBlastFurnaceBlockEntity extends AbstractHeatMachineEntity {
         Fluid currentFluid = this.fluidContainer.getResource().getFluid();
         Optional<Fluid> requiredFluid = BuiltInRegistries.FLUID.getOptional(washingRecipe.requiredFluid());
         return requiredFluid.isPresent()
-                && requiredFluid.get().isSame(currentFluid)
+                && requiredFluid.get() == currentFluid
                 && this.fluidContainer.getAmount() >= washingRecipe.requiredFluidAmount();
     }
 

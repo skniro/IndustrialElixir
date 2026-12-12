@@ -45,8 +45,12 @@ public class HeatCentrifugeBlockScreen extends AbstractContainerScreen<HeatCentr
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor context, int xm, int ym) {
-        super.extractLabels(context, xm, ym);
+    protected void extractLabels(GuiGraphicsExtractor context) {
+
+        int xm = context.mouseX();
+
+        int ym = context.mouseY();
+        super.extractLabels(context);
         int x = (width - imageWidth) / 2;
         int y = (height - imageHeight) / 2;
         renderHeatAreaTooltips(context);
@@ -56,8 +60,14 @@ public class HeatCentrifugeBlockScreen extends AbstractContainerScreen<HeatCentr
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor context, int mouseX, int mouseY, float a) {
-        super.extractBackground(context, mouseX, mouseY, a);
+    public void extractBackground(GuiGraphicsExtractor context) {
+
+        int mouseX = context.mouseX();
+
+        int mouseY = context.mouseY();
+
+        float a = context.partialTicks();
+        super.extractBackground(context);
         int x = (width - imageWidth) / 2;
         int y = (height - imageHeight) / 2;
 

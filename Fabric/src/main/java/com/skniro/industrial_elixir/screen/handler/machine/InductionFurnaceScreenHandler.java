@@ -33,8 +33,8 @@ public class InductionFurnaceScreenHandler extends AbstractContainerMenu {
         this.blockEntity = (InductionFurnaceEntity) blockEntity;
         this.propertyDelegate = delegate;
 
-        this.addSlot(new Slot(inventory, InductionFurnaceEntity.INPUT_SLOT_A, 37, 34));
-        this.addSlot(new Slot(inventory, InductionFurnaceEntity.INPUT_SLOT_B, 55, 34));
+        this.addSlot(new Slot(inventory, InductionFurnaceEntity.INPUT_SLOT_A, 37, 34, Slot.Section.CONTAINER));
+        this.addSlot(new Slot(inventory, InductionFurnaceEntity.INPUT_SLOT_B, 55, 34, Slot.Section.CONTAINER));
         this.addSlot(new FurnaceResultSlot(playerInventory.player, inventory, InductionFurnaceEntity.OUTPUT_SLOT, 104, 35));
         this.addSlot(new BatteryFuelSlot(inventory, InductionFurnaceEntity.ENERGY_SLOT, 15, 52, blockEntity instanceof InductionFurnaceEntity ? this.blockEntity.getEnergyTier() : EnergyTier.TIER2));
 
@@ -106,14 +106,14 @@ public class InductionFurnaceScreenHandler extends AbstractContainerMenu {
     private void addPlayerInventory(Inventory playerInventory) {
         for (int i = 0; i < 3; ++i) {
             for (int l = 0; l < 9; ++l) {
-                this.addSlot(new Slot(playerInventory, l + i * 9 + 9, 8 + l * 18, 84 + i * 18));
+                this.addSlot(new Slot(playerInventory, l + i * 9 + 9, 8 + l * 18, 84 + i * 18, Slot.Section.INVENTORY));
             }
         }
     }
 
     private void addPlayerHotbar(Inventory playerInventory) {
         for (int i = 0; i < 9; ++i) {
-            this.addSlot(new Slot(playerInventory, i, 8 + i * 18, 142));
+            this.addSlot(new Slot(playerInventory, i, 8 + i * 18, 142, Slot.Section.HOTBAR));
         }
     }
 }
