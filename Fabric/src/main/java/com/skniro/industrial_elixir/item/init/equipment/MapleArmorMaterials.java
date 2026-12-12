@@ -18,7 +18,7 @@ public interface MapleArmorMaterials
                 map.put(ArmorType.CHESTPLATE, 10);
                 map.put(ArmorType.HELMET, 4);
                 map.put(ArmorType.BODY, 15);
-            }), 25, SoundEvents.ARMOR_EQUIP_NETHERITE, 5.0F, 0.1F,null, MapleEquipmentAssetKeys.QUANTUM
+            }), 25, SoundEvents.ARMOR_EQUIP_NETHERITE, 5.0F, 0.1F, ModItemTags.NEVER_REPAIR, MapleEquipmentAssetKeys.QUANTUM
     );
 
     ArmorMaterial BRONZE = new ArmorMaterial(15, createDefenseMap(2, 5, 6, 2, 5), 9, SoundEvents.ARMOR_EQUIP_IRON, 0.0F, 0.0F, ModItemTags.REPAIRS_BRONZE_ARMOR, MapleEquipmentAssetKeys.BRONZE);
@@ -26,7 +26,7 @@ public interface MapleArmorMaterials
     ArmorMaterial ELECTRIC_JETPACK = new ArmorMaterial(
             12, Util.make(new EnumMap<>(ArmorType.class), map -> {
                 map.put(ArmorType.CHESTPLATE, 4);
-            }), 25, SoundEvents.ARMOR_EQUIP_IRON, 0.0F, 0.0F, null, MapleEquipmentAssetKeys.ELECTRIC_JETPACK
+            }), 25, SoundEvents.ARMOR_EQUIP_IRON, 0.0F, 0.0F, ModItemTags.NEVER_REPAIR, MapleEquipmentAssetKeys.ELECTRIC_JETPACK
     );
 
     private static Map<ArmorType, Integer> createDefenseMap(int bootsDefense, int leggingsDefense, int chestplateDefense, int helmetDefense, int bodyDefense) {
