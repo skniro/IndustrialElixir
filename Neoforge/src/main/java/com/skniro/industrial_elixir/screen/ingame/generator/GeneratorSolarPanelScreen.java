@@ -6,7 +6,7 @@ import com.skniro.industrial_elixir.screen.handler.generator.GeneratorSolarPanel
 import com.skniro.industrial_elixir.util.MouseUtil;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -38,7 +38,7 @@ public class GeneratorSolarPanelScreen extends AbstractContainerScreen<Generator
             case IDLE -> 0;
             case GENERATING -> 16;
         };
-        context.blit(RenderPipelines.GUI_TEXTURED, GUI_TEXTURE, leftPos + 85, topPos + 60, 176, statey, 14, 13,256,256);
+        context.blit(GuiPipeline.TEXTURED, GUI_TEXTURE, leftPos + 85, topPos + 60, 176, statey, 14, 13,256,256);
     }
 
     private void renderEnergyAreaTooltips(GuiGraphicsExtractor context, int pMouseX, int pMouseY, int x, int y) {
@@ -49,7 +49,7 @@ public class GeneratorSolarPanelScreen extends AbstractContainerScreen<Generator
     }
 
     private void renderEnergyArea(GuiGraphicsExtractor context, int x, int y) {
-        context.blit(RenderPipelines.GUI_TEXTURED, GUI_TEXTURE, x + 76, y + 33, 190, 0, getScaledEnergyHeight(), 16,256,256);
+        context.blit(GuiPipeline.TEXTURED, GUI_TEXTURE, x + 76, y + 33, 190, 0, getScaledEnergyHeight(), 16,256,256);
     }
 
     public int getScaledEnergyHeight() {
@@ -72,7 +72,7 @@ public class GeneratorSolarPanelScreen extends AbstractContainerScreen<Generator
         int x = (width - imageWidth) / 2;
         int y = (height - imageHeight) / 2;
 
-        context.blit(RenderPipelines.GUI_TEXTURED, GUI_TEXTURE, x, y, 0, 0, imageWidth, imageHeight,256,256);
+        context.blit(GuiPipeline.TEXTURED, GUI_TEXTURE, x, y, 0, 0, imageWidth, imageHeight,256,256);
         drawState(context);
         renderEnergyArea(context, x, y);
     }

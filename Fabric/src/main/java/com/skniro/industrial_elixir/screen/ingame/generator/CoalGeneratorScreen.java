@@ -6,7 +6,7 @@ import com.skniro.industrial_elixir.util.MouseUtil;
 import net.fabricmc.fabric.api.client.screen.v1.Screens;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
@@ -42,7 +42,7 @@ public class CoalGeneratorScreen extends AbstractContainerScreen<CoalGeneratorSc
     }
 
     private void renderEnergyArea(GuiGraphicsExtractor context, int x, int y) {
-        context.blit(RenderPipelines.GUI_TEXTURED, GUI_TEXTURE, x + 76, y + 34, 176, 14, getScaledEnergyHeight(), 16,256,256);
+        context.blit(GuiPipeline.TEXTURED, GUI_TEXTURE, x + 76, y + 34, 176, 14, getScaledEnergyHeight(), 16,256,256);
     }
 
     public int getScaledEnergyHeight() {
@@ -65,7 +65,7 @@ public class CoalGeneratorScreen extends AbstractContainerScreen<CoalGeneratorSc
         int x = (width - imageWidth) / 2;
         int y = (height - imageHeight) / 2;
 
-        context.blit(RenderPipelines.GUI_TEXTURED, GUI_TEXTURE, x, y, 0, 0, imageWidth, imageHeight,256,256);
+        context.blit(GuiPipeline.TEXTURED, GUI_TEXTURE, x, y, 0, 0, imageWidth, imageHeight,256,256);
 
         renderBurnProgress(context, x, y);
         renderEnergyArea(context, x, y);
@@ -74,7 +74,7 @@ public class CoalGeneratorScreen extends AbstractContainerScreen<CoalGeneratorSc
     private void renderBurnProgress(GuiGraphicsExtractor context, int x, int y) {
         if(menu.isBurning()) {
             int l = Mth.ceil(this.menu.getFuelProgress() * 13.0f) + 1;
-            context.blitSprite(RenderPipelines.GUI_TEXTURED, LIT_PROGRESS_TEXTURE, 14, 14, 0, 14 - l, x + 80, y + 18 + 14 - l, 14, l);
+            context.blitSprite(GuiPipeline.TEXTURED, LIT_PROGRESS_TEXTURE, 14, 14, 0, 14 - l, x + 80, y + 18 + 14 - l, 14, l);
         }
     }
 

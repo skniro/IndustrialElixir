@@ -8,7 +8,7 @@ import net.fabricmc.api.Environment;
 import net.fabricmc.fabric.api.client.screen.v1.Screens;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -41,7 +41,7 @@ public class AlchemyBlockScreen extends AbstractContainerScreen<AlchemyBlockScre
     }
 
     private void renderEnergyArea(GuiGraphicsExtractor context, int x, int y) {
-            context.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, x + 15, y + 33, 176, 0, 13, menu.getScaledEnergyHeight(),256,256);
+            context.blit(GuiPipeline.TEXTURED, TEXTURE, x + 15, y + 33, 176, 0, 13, menu.getScaledEnergyHeight(),256,256);
     }
 
     @Override
@@ -59,14 +59,14 @@ public class AlchemyBlockScreen extends AbstractContainerScreen<AlchemyBlockScre
        public void extractBackground(GuiGraphicsExtractor context, int mouseX, int mouseY, float partialTicks) {
         int x = (width - imageWidth) / 2;
         int y = (height - imageHeight) / 2;
-        context.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, x, y, 0, 0, imageWidth, imageHeight,256,256);
+        context.blit(GuiPipeline.TEXTURED, TEXTURE, x, y, 0, 0, imageWidth, imageHeight,256,256);
         renderProgressArrow(context, x, y);
         renderEnergyArea(context, x, y);
     }
 
     private void renderProgressArrow(GuiGraphicsExtractor context, int x, int y) {
         if(menu.isCrafting()) {
-            context.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, x + 73, y + 34, 190, 0, menu.getScaledProgress(),45,256,256);
+            context.blit(GuiPipeline.TEXTURED, TEXTURE, x + 73, y + 34, 190, 0, menu.getScaledProgress(),45,256,256);
         }
     }
 

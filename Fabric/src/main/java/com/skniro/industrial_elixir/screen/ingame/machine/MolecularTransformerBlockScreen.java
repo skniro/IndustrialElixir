@@ -9,7 +9,7 @@ import net.fabricmc.api.Environment;
 import net.fabricmc.fabric.api.client.screen.v1.Screens;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -54,14 +54,14 @@ public class MolecularTransformerBlockScreen extends AbstractContainerScreen<Mol
        public void extractBackground(GuiGraphicsExtractor context, int mouseX, int mouseY, float partialTicks) {
         int x = (width - imageWidth) / 2;
         int y = (height - imageHeight) / 2;
-        context.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, x, y, 0, 0, imageWidth, imageHeight,256,256);
+        context.blit(GuiPipeline.TEXTURED, TEXTURE, x, y, 0, 0, imageWidth, imageHeight,256,256);
         renderProgressArrow(context, x, y);
     }
 
     private void renderProgressArrow(GuiGraphicsExtractor context, int x, int y) {
         int progress = menu.getScaledProgress();
         if (progress > 0) {
-            context.blit(RenderPipelines.GUI_TEXTURED, TEXTURE,
+            context.blit(GuiPipeline.TEXTURED, TEXTURE,
                     x + 74, y + 37, 194, 2, progress, 9,
                     256, 256);
         }

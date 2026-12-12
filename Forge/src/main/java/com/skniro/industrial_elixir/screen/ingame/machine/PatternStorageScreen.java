@@ -7,7 +7,7 @@ import com.skniro.industrial_elixir.util.MouseUtil;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -82,7 +82,7 @@ public class PatternStorageScreen extends AbstractContainerScreen<PatternStorage
     }
 
     private void renderEnergyArea(GuiGraphicsExtractor context, int x, int y) {
-        context.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, x + 130, y + 44, 176, 0, 13, menu.getScaledEnergyHeight(), 256, 256);
+        context.blit(GuiPipeline.TEXTURED, TEXTURE, x + 130, y + 44, 176, 0, 13, menu.getScaledEnergyHeight(), 256, 256);
     }
 
     @Override
@@ -149,7 +149,7 @@ public class PatternStorageScreen extends AbstractContainerScreen<PatternStorage
         int x = (width - imageWidth) / 2;
         int y = (height - imageHeight) / 2;
 
-        context.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, x, y, 0, 0, imageWidth, imageHeight, 256, 256);
+        context.blit(GuiPipeline.TEXTURED, TEXTURE, x, y, 0, 0, imageWidth, imageHeight, 256, 256);
         renderProgressArrow(context, x, y);
         renderEnergyArea(context, x, y);
         renderScanResultArea(context, x, y);
@@ -157,14 +157,14 @@ public class PatternStorageScreen extends AbstractContainerScreen<PatternStorage
 
     private void renderProgressArrow(GuiGraphicsExtractor context, int x, int y) {
         if (menu.isCrafting()) {
-            context.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, x + 45, y + 35, 190, 0, menu.getScaledProgress(), 15, 256, 256);
+            context.blit(GuiPipeline.TEXTURED, TEXTURE, x + 45, y + 35, 190, 0, menu.getScaledProgress(), 15, 256, 256);
         }
     }
 
     private void renderScanResultArea(GuiGraphicsExtractor context, int x, int y) {
         PatternStorageBlockEntity be = this.menu.blockEntity;
         if (be.getScannedItemId() != null) {
-            context.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, x + 98, y + 29, 176, 28, 26, 26, 256, 256);
+            context.blit(GuiPipeline.TEXTURED, TEXTURE, x + 98, y + 29, 176, 28, 26, 26, 256, 256);
         }
     }
 

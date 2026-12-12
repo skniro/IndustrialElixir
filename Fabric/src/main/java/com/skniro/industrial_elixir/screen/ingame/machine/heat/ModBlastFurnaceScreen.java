@@ -8,7 +8,7 @@ import com.skniro.industrial_elixir.util.MouseUtil;
 import net.fabricmc.fabric.api.client.screen.v1.Screens;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -67,7 +67,7 @@ public class ModBlastFurnaceScreen extends AbstractContainerScreen<ModBlastFurna
         int x = (width - imageWidth) / 2;
         int y = (height - imageHeight) / 2;
 
-        context.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, x, y, 0, 0,
+        context.blit(GuiPipeline.TEXTURED, TEXTURE, x, y, 0, 0,
                 imageWidth, imageHeight, 256, 256);
 
         fluidRenderer.render(context, x + 8, y + 5, menu.blockEntity.fluidContainer);
@@ -77,7 +77,7 @@ public class ModBlastFurnaceScreen extends AbstractContainerScreen<ModBlastFurna
 
     private void renderProgressArrow(GuiGraphicsExtractor context, int x, int y) {
         if(menu.isCrafting()) {
-            context.blit(RenderPipelines.GUI_TEXTURED, TEXTURE,x + 73, y + 34,
+            context.blit(GuiPipeline.TEXTURED, TEXTURE,x + 73, y + 34,
                     189, 0, menu.getScaledProgress(), 16, 256, 256);
         }
     }

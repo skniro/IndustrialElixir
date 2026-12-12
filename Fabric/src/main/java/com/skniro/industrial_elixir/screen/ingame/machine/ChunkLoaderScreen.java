@@ -9,9 +9,9 @@ import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.fabricmc.fabric.api.client.screen.v1.Screens;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -51,7 +51,7 @@ public class ChunkLoaderScreen extends AbstractContainerScreen<ChunkLoaderScreen
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor graphics) {
         int x = (width - imageWidth) / 2;
         int y = (height - imageHeight) / 2;
 
@@ -81,7 +81,7 @@ public class ChunkLoaderScreen extends AbstractContainerScreen<ChunkLoaderScreen
             int cx = x + GRID_X + col * CELL_STRIDE;
             int cy = y + GRID_Y + row * CELL_STRIDE;
 
-            if (MouseUtil.isMouseOver(mouseX, mouseY, cx, cy, CELL_SIZE, CELL_SIZE)) {
+            if (MouseUtil.isMouseOver(graphics.mouseX(), graphics.mouseY(), cx, cy, CELL_SIZE, CELL_SIZE)) {
                 int chunkOffX = col - 2;
                 int chunkOffZ = row - 2;
                 boolean loaded = (mask & (1 << i)) != 0 || i == 12;
@@ -89,24 +89,24 @@ public class ChunkLoaderScreen extends AbstractContainerScreen<ChunkLoaderScreen
                 if (i == 12) status = "\u00a7aAlways Loaded";
                 graphics.setTooltipForNextFrame(Screens.getFont(this),
                         List.of(Component.literal("Chunk (" + chunkOffX + ", " + chunkOffZ + ") " + status)),
-                        Optional.empty(), mouseX - x, mouseY - y);
+                        Optional.empty(), graphics.mouseX() - x, graphics.mouseY() - y);
                 break;
             }
         }
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+    public void extractBackground(GuiGraphicsExtractor graphics) {
         int x = (width - imageWidth) / 2;
         int y = (height - imageHeight) / 2;
 
         // Background texture
-        graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, x, y, 0, 0, imageWidth, imageHeight, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, TEXTURE, x, y, 0, 0, imageWidth, imageHeight, 256, 256);
 
         // Energy bar
         int energyHeight = menu.getScaledEnergyHeight();
         if (energyHeight > 0) {
-            graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE,
+            graphics.blit(GuiPipeline.TEXTURED, TEXTURE,
                     x + ENERGY_BAR_X, y + ENERGY_BAR_Y + (ENERGY_BAR_H - energyHeight),
                     176, ENERGY_BAR_H - energyHeight, ENERGY_BAR_W, energyHeight, 256, 256);
         }
@@ -123,8 +123,8 @@ public class ChunkLoaderScreen extends AbstractContainerScreen<ChunkLoaderScreen
                 x + GRID_X,
                 y + GRID_Y,
                 menu.blockEntity.getSelectedChunks(),
-                mouseX,
-                mouseY
+                graphics.mouseX(),
+                graphics.mouseY()
         );
     }
 

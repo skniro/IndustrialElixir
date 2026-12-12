@@ -10,7 +10,7 @@ import com.skniro.industrial_elixir.screen.handler.generator.GeneratorWindMillSc
 import net.fabricmc.fabric.api.transfer.v1.transaction.Transaction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -276,7 +276,7 @@ public class GeneratorWindMillBlockEntity extends NewBaseGeneratorBlockEntity {
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registryLookup) {
+    public CompoundTag getUpdateTag(HolderGetter.Provider registryLookup) {
         return saveWithoutMetadata(registryLookup);
     }
 

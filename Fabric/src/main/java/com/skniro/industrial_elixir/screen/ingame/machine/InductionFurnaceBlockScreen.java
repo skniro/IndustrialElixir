@@ -8,7 +8,7 @@ import net.fabricmc.api.Environment;
 import net.fabricmc.fabric.api.client.screen.v1.Screens;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -43,7 +43,7 @@ public class InductionFurnaceBlockScreen extends AbstractContainerScreen<Inducti
     }
 
     private void renderEnergyArea(GuiGraphicsExtractor context, int x, int y) {
-        context.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, x + 15, y + 32, 176, 0, 13, menu.getScaledEnergyHeight(),256,256);
+        context.blit(GuiPipeline.TEXTURED, TEXTURE, x + 15, y + 32, 176, 0, 13, menu.getScaledEnergyHeight(),256,256);
     }
 
     @Override
@@ -61,11 +61,11 @@ public class InductionFurnaceBlockScreen extends AbstractContainerScreen<Inducti
     public void extractBackground(GuiGraphicsExtractor context, int mouseX, int mouseY, float partialTicks) {
         int x = (width - imageWidth) / 2;
         int y = (height - imageHeight) / 2;
-        context.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, x, y, 0, 0, imageWidth, imageHeight, 256, 256);
+        context.blit(GuiPipeline.TEXTURED, TEXTURE, x, y, 0, 0, imageWidth, imageHeight, 256, 256);
 
         if (menu.isCrafting()) {
             int progress = menu.getScaledProgress();
-            context.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, x + 73, y + 34, 190, 0, progress, 15, 256, 256);
+            context.blit(GuiPipeline.TEXTURED, TEXTURE, x + 73, y + 34, 190, 0, progress, 15, 256, 256);
         }
 
         renderEnergyArea(context, x, y);

@@ -14,7 +14,7 @@ import me.shedaniel.rei.api.common.category.CategoryIdentifier;
 import me.shedaniel.rei.api.common.util.EntryStacks;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
@@ -70,7 +70,7 @@ public class CropFarmCategory implements DisplayCategory<CropFarmDisplay> {
         widgets.add(Widgets.createDrawableWidget((context, mouseX, mouseY, delta) -> {
             long tick = System.currentTimeMillis() / 50;
             int progress = (int) ((tick % 72) * 24 / 72);
-            context.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, startPoint.x + 70, startPoint.y + 34, 189, 0, progress, 16, 256, 256);
+            context.blit(GuiPipeline.TEXTURED, TEXTURE, startPoint.x + 70, startPoint.y + 34, 189, 0, progress, 16, 256, 256);
 
             int count = display.getCount();
             if (count > 1) {

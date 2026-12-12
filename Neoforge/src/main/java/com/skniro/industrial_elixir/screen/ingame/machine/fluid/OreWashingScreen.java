@@ -6,7 +6,7 @@ import com.skniro.industrial_elixir.screen.handler.machine.fluid.OreWashingScree
 import com.skniro.industrial_elixir.util.MouseUtil;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -37,7 +37,7 @@ public class OreWashingScreen extends AbstractContainerScreen<OreWashingScreenHa
     }
 
     private void renderEnergyArea(GuiGraphicsExtractor context, int x, int y) {
-        context.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, x + 129, y + 45, 176, 0, 13, menu.getScaledEnergyHeight(), 256, 256);
+        context.blit(GuiPipeline.TEXTURED, TEXTURE, x + 129, y + 45, 176, 0, 13, menu.getScaledEnergyHeight(), 256, 256);
     }
 
     @Override
@@ -60,7 +60,7 @@ public class OreWashingScreen extends AbstractContainerScreen<OreWashingScreenHa
         int x = (width - imageWidth) / 2;
         int y = (height - imageHeight) / 2;
 
-        graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, x, y, 0, 0, imageWidth, imageHeight, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, TEXTURE, x, y, 0, 0, imageWidth, imageHeight, 256, 256);
         renderEnergyArea(graphics, x, y);
         fluidRenderer.render(graphics, x + 8, y + 5, menu.blockEntity.fluidContainer);
         renderProgressArrow(graphics, x, y);
@@ -68,7 +68,7 @@ public class OreWashingScreen extends AbstractContainerScreen<OreWashingScreenHa
 
     private void renderProgressArrow(GuiGraphicsExtractor guiGraphics, int x, int y) {
         if (menu.isCrafting()) {
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, x + 79, y + 32, 189, 0, menu.getScaledProgress(), 16, 256, 256);
+            guiGraphics.blit(GuiPipeline.TEXTURED, TEXTURE, x + 79, y + 32, 189, 0, menu.getScaledProgress(), 16, 256, 256);
         }
     }
 }

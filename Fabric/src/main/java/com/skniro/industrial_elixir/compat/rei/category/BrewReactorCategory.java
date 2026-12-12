@@ -18,7 +18,7 @@ import net.fabricmc.fabric.api.transfer.v1.storage.base.SingleVariantStorage;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
@@ -92,7 +92,7 @@ public class BrewReactorCategory implements DisplayCategory<BrewReactorDisplay> 
         widgets.add(Widgets.createDrawableWidget((context, mouseX, mouseY, delta) -> {
         long tick = System.currentTimeMillis() / 50;
         int progress = (int) ((tick % 72) * 11 / 72);
-        context.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, startPoint.x + 79, startPoint.y + 32, 189, 0, progress, 16, 256, 256);
+        context.blit(GuiPipeline.TEXTURED, TEXTURE, startPoint.x + 79, startPoint.y + 32, 189, 0, progress, 16, 256, 256);
         var storage = getFluid(display);
         fluidRenderer.render(context, startPoint.x + 8, startPoint.y + 5, storage);
         }));

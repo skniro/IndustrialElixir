@@ -8,7 +8,7 @@ import com.skniro.industrial_elixir.energy.api.base.SimpleSidedEnergyContainer;
 import net.fabricmc.fabric.api.lookup.v1.block.BlockApiCache;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerLevel;
@@ -169,7 +169,7 @@ public class CableBlockEntity extends BlockEntity implements BlockEntityTicker<C
         }
     }
 
-    public CompoundTag getUpdateTag(HolderLookup.Provider registryLookup) {
+    public CompoundTag getUpdateTag(HolderGetter.Provider registryLookup) {
         return this.saveWithoutMetadata(registryLookup);
     }
 

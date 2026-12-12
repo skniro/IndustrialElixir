@@ -6,7 +6,7 @@ import com.skniro.industrial_elixir.screen.handler.container.fluid.FluidTankScre
 import com.skniro.industrial_elixir.util.MouseUtil;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -53,7 +53,7 @@ public class FluidTankScreen extends AbstractContainerScreen<FluidTankScreenHand
         int x = (width - imageWidth) / 2;
         int y = (height - imageHeight) / 2;
 
-        graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, x, y, 0, 0,
+        graphics.blit(GuiPipeline.TEXTURED, TEXTURE, x, y, 0, 0,
                 imageWidth, imageHeight, 256, 256);
 
         fluidRenderer.render(graphics, x + 79, y + 14, menu.blockEntity.fluidContainer);

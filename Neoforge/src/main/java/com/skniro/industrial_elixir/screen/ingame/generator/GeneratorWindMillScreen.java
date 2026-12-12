@@ -5,7 +5,7 @@ import com.skniro.industrial_elixir.block.entity.generator.GeneratorWindMillBloc
 import com.skniro.industrial_elixir.screen.handler.generator.GeneratorWindMillScreenHandler;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -32,7 +32,7 @@ public class GeneratorWindMillScreen extends AbstractContainerScreen<GeneratorWi
             case GENERATING -> 13;
             case DANGER -> 26;
         };
-        context.blit(RenderPipelines.GUI_TEXTURED, GUI_TEXTURE, leftPos + 80, topPos + 65, 176, statey, 13, 15,256,256);
+        context.blit(GuiPipeline.TEXTURED, GUI_TEXTURE, leftPos + 80, topPos + 65, 176, statey, 13, 15,256,256);
     }
 
     @Override
@@ -40,7 +40,7 @@ public class GeneratorWindMillScreen extends AbstractContainerScreen<GeneratorWi
         int x = (width - imageWidth) / 2;
         int y = (height - imageHeight) / 2;
 
-        context.blit(RenderPipelines.GUI_TEXTURED, GUI_TEXTURE, x, y, 0, 0, imageWidth, imageHeight,256,256);
+        context.blit(GuiPipeline.TEXTURED, GUI_TEXTURE, x, y, 0, 0, imageWidth, imageHeight,256,256);
         drawState(context);
     }
 

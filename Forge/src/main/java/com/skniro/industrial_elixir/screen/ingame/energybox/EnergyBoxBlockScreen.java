@@ -5,7 +5,7 @@ import com.skniro.industrial_elixir.screen.handler.energybox.EnergyBoxScreenHand
 import com.skniro.industrial_elixir.util.MouseUtil;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -39,7 +39,7 @@ public class EnergyBoxBlockScreen extends AbstractContainerScreen<EnergyBoxScree
     }
 
     private void renderEnergyArea(GuiGraphicsExtractor context, int x, int y) {
-        context.blit(RenderPipelines.GUI_TEXTURED, GUI_TEXTURE, x + 72, y + 30, 176, 14, getScaledEnergyHeight(), 16,256,256);
+        context.blit(GuiPipeline.TEXTURED, GUI_TEXTURE, x + 72, y + 30, 176, 14, getScaledEnergyHeight(), 16,256,256);
     }
 
     public int getScaledEnergyHeight() {
@@ -62,7 +62,7 @@ public class EnergyBoxBlockScreen extends AbstractContainerScreen<EnergyBoxScree
         int x = (width - imageWidth) / 2;
         int y = (height - imageHeight) / 2;
 
-        context.blit(RenderPipelines.GUI_TEXTURED, GUI_TEXTURE, x, y, 0, 0, imageWidth, imageHeight,256,256);
+        context.blit(GuiPipeline.TEXTURED, GUI_TEXTURE, x, y, 0, 0, imageWidth, imageHeight,256,256);
 
         renderEnergyArea(context, x, y);
     }

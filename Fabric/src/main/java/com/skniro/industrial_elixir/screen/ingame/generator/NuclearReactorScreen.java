@@ -6,7 +6,7 @@ import com.skniro.industrial_elixir.util.MouseUtil;
 import net.fabricmc.fabric.api.client.screen.v1.Screens;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -53,16 +53,16 @@ public class NuclearReactorScreen extends AbstractContainerScreen<NuclearReactor
 
     @Override
     public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-        graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, leftPos, topPos, 0, 0, imageWidth, imageHeight, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, TEXTURE, leftPos, topPos, 0, 0, imageWidth, imageHeight, 256, 256);
 
         int heatWidth = menu.getScaledHeatWidth();
         if (heatWidth > 0) {
-            graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, leftPos + HEAT_BAR_X, topPos + STATUS_BAR_Y, 176, 0, heatWidth, 8, 256, 256);
+            graphics.blit(GuiPipeline.TEXTURED, TEXTURE, leftPos + HEAT_BAR_X, topPos + STATUS_BAR_Y, 176, 0, heatWidth, 8, 256, 256);
         }
 
         int outputWidth = Math.min(106, menu.getGeneration() * 106 / 420);
         if (outputWidth > 0) {
-            graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, leftPos + OUTPUT_BAR_X, topPos + STATUS_BAR_Y, 176, 8, outputWidth, 8, 256, 256);
+            graphics.blit(GuiPipeline.TEXTURED, TEXTURE, leftPos + OUTPUT_BAR_X, topPos + STATUS_BAR_Y, 176, 8, outputWidth, 8, 256, 256);
         }
     }
 }

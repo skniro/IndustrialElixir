@@ -11,7 +11,9 @@ import com.skniro.growableoresir.block.GrowableICOresBlocks;
 import com.skniro.industrial_elixir.keybind.ModKeyMappings;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
+
 import java.util.concurrent.CompletableFuture;
 
 public class IndustrialElixirSimplifiedChineseLanguageProvider extends FabricLanguageProvider {

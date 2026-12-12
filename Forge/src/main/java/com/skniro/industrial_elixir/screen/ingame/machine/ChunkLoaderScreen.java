@@ -8,7 +8,7 @@ import com.skniro.industrial_elixir.util.MouseUtil;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -98,12 +98,12 @@ public class ChunkLoaderScreen extends AbstractContainerScreen<ChunkLoaderScreen
         int y = (height - imageHeight) / 2;
 
         // Background texture
-        graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, x, y, 0, 0, imageWidth, imageHeight, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, TEXTURE, x, y, 0, 0, imageWidth, imageHeight, 256, 256);
 
         // Energy bar
         int energyHeight = menu.getScaledEnergyHeight();
         if (energyHeight > 0) {
-            graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE,
+            graphics.blit(GuiPipeline.TEXTURED, TEXTURE,
                     x + ENERGY_BAR_X, y + ENERGY_BAR_Y + (ENERGY_BAR_H - energyHeight),
                     176, ENERGY_BAR_H - energyHeight, ENERGY_BAR_W, energyHeight, 256, 256);
         }

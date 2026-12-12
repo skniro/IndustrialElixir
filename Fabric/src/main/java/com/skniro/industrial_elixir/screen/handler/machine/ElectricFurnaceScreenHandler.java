@@ -33,7 +33,7 @@ public class ElectricFurnaceScreenHandler extends AbstractContainerMenu {
         inventory.startOpen(playerInventory.player);
         this.propertyDelegate = delegate;
         this.blockEntity = (AbstractMachineEntity) blockEntity;
-        this.addSlot(new Slot(inventory, 1, 52, 13));
+        this.addSlot(new Slot(inventory, 1, 52, 13, Slot.Section.INPUT));
         this.addSlot(new FurnaceResultSlot(playerInventory.player, inventory, 2, 100, 34));
         this.addSlot(new BatteryFuelSlot(inventory, 3, 52, 49, ((AbstractMachineEntity) blockEntity).getEnergyTier()));
 

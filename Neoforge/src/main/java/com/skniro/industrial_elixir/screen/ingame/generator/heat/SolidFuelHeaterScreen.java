@@ -4,7 +4,7 @@ import com.skniro.industrial_elixir.IndustrialElixir;
 import com.skniro.industrial_elixir.screen.handler.generator.heat.SolidFuelHeaterScreenHandler;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
@@ -48,7 +48,7 @@ public class SolidFuelHeaterScreen extends AbstractContainerScreen<SolidFuelHeat
         int x = (width - imageWidth) / 2;
         int y = (height - imageHeight) / 2;
 
-        graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, x, y, 0, 0, imageWidth, imageHeight, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, TEXTURE, x, y, 0, 0, imageWidth, imageHeight, 256, 256);
 
         // Burn progress flame icon
         renderBurnProgress(graphics, x, y);
@@ -56,7 +56,7 @@ public class SolidFuelHeaterScreen extends AbstractContainerScreen<SolidFuelHeat
         // Heat bar
         int heatHeight = menu.getScaledHeatHeight();
         if (heatHeight > 0) {
-            graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE,
+            graphics.blit(GuiPipeline.TEXTURED, TEXTURE,
                     x + 146, y + 62 - heatHeight, 176, 52 - heatHeight, 12, heatHeight, 256, 256);
         }
     }
@@ -64,7 +64,7 @@ public class SolidFuelHeaterScreen extends AbstractContainerScreen<SolidFuelHeat
     private void renderBurnProgress(GuiGraphicsExtractor context, int x, int y) {
         if(menu.isBurning()) {
             int l = Mth.ceil(this.menu.getFuelProgress() * 13.0f) + 1;
-            context.blitSprite(RenderPipelines.GUI_TEXTURED, LIT_PROGRESS_TEXTURE, 14, 14, 0, 14 - l, x + 80, y + 18 + 14 - l, 14, l);
+            context.blitSprite(GuiPipeline.TEXTURED, LIT_PROGRESS_TEXTURE, 14, 14, 0, 14 - l, x + 80, y + 18 + 14 - l, 14, l);
         }
     }
 }

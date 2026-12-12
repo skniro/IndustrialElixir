@@ -17,7 +17,7 @@ import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
 import net.fabricmc.fabric.api.transfer.v1.storage.base.SingleVariantStorage;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -69,7 +69,7 @@ public class BlastFurnaceCategory implements DisplayCategory<BlastFurnaceDisplay
         widgets.add(Widgets.createDrawableWidget((context, mouseX, mouseY, delta) -> {
             long tick = System.currentTimeMillis() / 50;
             int progress = (int) ((tick % 72) * 21 / 72);
-            context.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, startPoint.x + 73, startPoint.y + 34, 189, 0, progress, 16, 256, 256);
+            context.blit(GuiPipeline.TEXTURED, TEXTURE, startPoint.x + 73, startPoint.y + 34, 189, 0, progress, 16, 256, 256);
 
             var storage = getFluid(display);
             fluidRenderer.render(context, startPoint.x + 8, startPoint.y + 5, storage);

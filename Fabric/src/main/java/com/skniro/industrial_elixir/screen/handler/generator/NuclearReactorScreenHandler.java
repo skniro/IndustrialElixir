@@ -106,14 +106,14 @@ public class NuclearReactorScreenHandler extends AbstractContainerMenu {
     private void addPlayerInventory(Inventory playerInventory) {
         for (int i = 0; i < 3; ++i) {
             for (int l = 0; l < 9; ++l) {
-                this.addSlot(new Slot(playerInventory, l + i * 9 + 9, 26 + l * 18, 161 + i * 18));
+                this.addSlot(new Slot(playerInventory, l + i * 9 + 9, 26 + l * 18, 161 + i * 18, Slot.Section.INVENTORY));
             }
         }
     }
 
     private void addPlayerHotbar(Inventory playerInventory) {
         for (int i = 0; i < 9; ++i) {
-            this.addSlot(new Slot(playerInventory, i, 26 + i * 18, 219));
+            this.addSlot(new Slot(playerInventory, i, 26 + i * 18, 219, Slot.Section.HOTBAR));
         }
     }
 

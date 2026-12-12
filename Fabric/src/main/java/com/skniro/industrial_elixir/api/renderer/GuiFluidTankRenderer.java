@@ -6,7 +6,7 @@ import com.skniro.industrial_elixir.fluid.IndustrialElixirFluids;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
 import net.fabricmc.fabric.api.transfer.v1.storage.base.SingleVariantStorage;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -60,7 +60,7 @@ public class GuiFluidTankRenderer {
 
     public void render(GuiGraphicsExtractor guiGraphics, int x, int y, SingleVariantStorage<FluidVariant> fluidStorage) {
         int scaledAmount = getScaledAmount(fluidStorage);
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, STILL_FLUID_TEXTURE,
+        guiGraphics.blit(GuiPipeline.TEXTURED, STILL_FLUID_TEXTURE,
                 x, y + height - scaledAmount, 0f, 0f, width, scaledAmount, 16, 16, getColorTint(fluidStorage));
     }
 

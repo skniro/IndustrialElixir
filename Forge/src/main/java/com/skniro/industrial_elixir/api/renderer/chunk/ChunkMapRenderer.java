@@ -1,7 +1,7 @@
 package com.skniro.industrial_elixir.api.renderer.chunk;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
@@ -68,7 +68,7 @@ public class ChunkMapRenderer {
 
 
             graphics.blit(
-                    RenderPipelines.GUI_TEXTURED,
+                    GuiPipeline.TEXTURED,
                     texture,
                     drawX,
                     drawY,
