@@ -464,6 +464,6 @@ public class QuantumSuitItem extends Item implements SimpleEnergyItem, TieredEne
     }
 
     public static TooltipDisplay UNBREAKABLE_HIDE = new TooltipDisplay(
-            false, new LinkedHashSet<>(Set.of(DataComponents.UNBREAKABLE))
+            false, false, new LinkedHashSet<>(Set.of(DataComponents.UNBREAKABLE))
     );
 }

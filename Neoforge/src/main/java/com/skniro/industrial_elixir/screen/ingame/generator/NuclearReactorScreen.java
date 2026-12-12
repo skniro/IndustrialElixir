@@ -32,26 +32,36 @@ public class NuclearReactorScreen extends AbstractContainerScreen<NuclearReactor
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor graphics) {
+
+        int mouseX = graphics.mouseX();
+
+        int mouseY = graphics.mouseY();
         graphics.text(this.font, this.title, this.titleLabelX, this.titleLabelY, -12566464, false);
         graphics.text(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, -12566464, false);
 
         int localX = mouseX - leftPos;
         int localY = mouseY - topPos;
         if (MouseUtil.isMouseOver(mouseX, mouseY, leftPos + HEAT_BAR_X, topPos + STATUS_BAR_Y, 54, 8)) {
-            graphics.setTooltipForNextFrame(this.getFont(),
+            graphics.setTooltipForNextFrame(this.font,
                     List.of(Component.literal("Heat: " + menu.getHeat() + " / " + menu.getMaxHeat())),
                     Optional.empty(), localX, localY);
         }
         if (MouseUtil.isMouseOver(mouseX, mouseY, leftPos + OUTPUT_BAR_X, topPos + STATUS_BAR_Y, 106, 8)) {
-            graphics.setTooltipForNextFrame(this.getFont(),
+            graphics.setTooltipForNextFrame(this.font,
                     List.of(Component.literal("Output: " + menu.getGeneration() + " E/t")),
                     Optional.empty(), localX, localY);
         }
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+
+        int mouseX = graphics.mouseX();
+
+        int mouseY = graphics.mouseY();
+
+        float partialTicks = graphics.partialTicks();
         graphics.blit(GuiPipeline.TEXTURED, TEXTURE, leftPos, topPos, 0, 0, imageWidth, imageHeight, 256, 256);
 
         int heatWidth = menu.getScaledHeatWidth();

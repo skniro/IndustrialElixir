@@ -31,9 +31,9 @@ public class ReplicatorModeButton extends Button {
     }
 
     @Override
-    protected void extractContents(GuiGraphicsExtractor context, int mouseX, int mouseY, float partialTicks) {
+    protected void extractContents(GuiGraphicsExtractor context) {
         if (visible) {
-            context.blitSprite(GuiPipeline.TEXTURED, SPRITES.get(this.isActive(), this.isHoveredOrFocused()), this.getX(), this.getY(), this.getWidth(), this.getHeight(), ARGB.white(this.alpha));
+            context.blitSprite(GuiPipeline.TEXTURED, SPRITES.get(this.isActive(), this.isHovered() || this.isFocused()), this.getX(), this.getY(), this.getWidth(), this.getHeight(), ARGB.white(this.alpha));
 
             // Render icon in the center of the button
             if (!icon.isEmpty()) {

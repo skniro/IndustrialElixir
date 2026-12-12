@@ -7,6 +7,7 @@ import com.skniro.industrial_elixir.screen.handler.machine.VendorMachineScreenHa
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
@@ -651,5 +652,10 @@ public class VendorMachineBlockEntity extends BlockEntity implements Merchant, M
             );
         }
         return new VendorMachineScreenHandler(syncId, playerInventory, this, this);
+    }
+
+    @Override
+    public void writeClientSideData(AbstractContainerMenu menu, RegistryFriendlyByteBuf buffer) {
+        buffer.writeBlockPos(this.worldPosition);
     }
 }

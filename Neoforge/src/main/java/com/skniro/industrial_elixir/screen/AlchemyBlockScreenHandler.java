@@ -34,7 +34,7 @@ public class AlchemyBlockScreenHandler extends AbstractContainerMenu {
         inventory.startOpen(playerInventory.player);
         this.propertyDelegate = delegate;
         this.blockEntity = (Alchemyblockentity) blockEntity;
-        this.addSlot(new Slot(inventory, 1, 52, 34));
+        this.addSlot(new Slot(inventory, 1, 52, 34, Slot.Section.CONTAINER));
         this.addSlot(new FurnaceResultSlot(playerInventory.player, inventory, 2, 100, 34));
         this.addSlot(new BatteryFuelSlot(inventory, 3, 15, 52, ((Alchemyblockentity) blockEntity).getEnergyTier()));
 
@@ -106,14 +106,14 @@ public class AlchemyBlockScreenHandler extends AbstractContainerMenu {
     private void addPlayerInventory(Inventory playerInventory) {
         for (int i = 0; i < 3; ++i) {
             for (int l = 0; l < 9; ++l) {
-                this.addSlot(new Slot(playerInventory, l + i * 9 + 9, 8 + l * 18, 84 + i * 18));
+                this.addSlot(new Slot(playerInventory, l + i * 9 + 9, 8 + l * 18, 84 + i * 18, Slot.Section.INVENTORY));
             }
         }
     }
 
     private void addPlayerHotbar(Inventory playerInventory) {
         for (int i = 0; i < 9; ++i) {
-            this.addSlot(new Slot(playerInventory, i, 8 + i * 18, 142));
+            this.addSlot(new Slot(playerInventory, i, 8 + i * 18, 142, Slot.Section.HOTBAR));
         }
     }
 }

@@ -91,7 +91,7 @@ public class FluidTankBlock extends BaseEntityBlock {
         if (!world.isClientSide()) {
             BlockEntity entity = world.getBlockEntity(pos);
             if (entity instanceof FluidTankBlockEntity abstractMachineEntity) {
-                ((ServerPlayer) player).openMenu(new SimpleMenuProvider(abstractMachineEntity, abstractMachineEntity.getDisplayName()), pos);
+                player.openMenu(abstractMachineEntity);
             }
         }
 

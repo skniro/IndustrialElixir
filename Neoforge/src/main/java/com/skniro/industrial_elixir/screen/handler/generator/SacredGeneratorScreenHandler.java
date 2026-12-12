@@ -5,7 +5,7 @@ import com.skniro.industrial_elixir.block.init.machine.AbstractMachineblock;
 import com.skniro.industrial_elixir.item.init.ReactorComponentItem;
 import com.skniro.industrial_elixir.screen.AlchemyScreenHandlerType;
 import com.skniro.industrial_elixir.screen.slot.BatteryChargeSlot;
-import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -24,7 +24,7 @@ public class SacredGeneratorScreenHandler extends AbstractContainerMenu {
     private final ContainerData propertyDelegate;
     public final SacredGeneratorBlockEntity blockEntity;
 
-    public SacredGeneratorScreenHandler(int syncId, Inventory playerInventory, FriendlyByteBuf packetByteBuf) {
+    public SacredGeneratorScreenHandler(int syncId, Inventory playerInventory, RegistryFriendlyByteBuf packetByteBuf) {
         this(syncId, playerInventory, playerInventory.player.level().getBlockEntity(packetByteBuf.readBlockPos()), new SimpleContainerData(4));
     }
 
@@ -44,7 +44,7 @@ public class SacredGeneratorScreenHandler extends AbstractContainerMenu {
         for (int row = 0; row < SacredGeneratorBlockEntity.GRID_HEIGHT; row++) {
             for (int column = 0; column < SacredGeneratorBlockEntity.GRID_WIDTH; column++) {
                 int slot = row * SacredGeneratorBlockEntity.GRID_WIDTH + column;
-                this.addSlot(new Slot(inventory, slot, GRID_X + column * SLOT_SPACING, GRID_Y + row * SLOT_SPACING) {
+                this.addSlot(new Slot(inventory, slot, GRID_X + column * SLOT_SPACING, GRID_Y + row * SLOT_SPACING, Slot.Section.CONTAINER) {
                     @Override
                     public boolean mayPlace(ItemStack stack) {
                         return stack.getItem() instanceof ReactorComponentItem;
@@ -103,14 +103,14 @@ public class SacredGeneratorScreenHandler extends AbstractContainerMenu {
     private void addPlayerInventory(Inventory playerInventory) {
         for (int i = 0; i < 3; ++i) {
             for (int l = 0; l < 9; ++l) {
-                this.addSlot(new Slot(playerInventory, l + i * 9 + 9, 8 + l * 18, 84 + i * 18));
+                this.addSlot(new Slot(playerInventory, l + i * 9 + 9, 8 + l * 18, 84 + i * 18, Slot.Section.INVENTORY));
             }
         }
     }
 
     private void addPlayerHotbar(Inventory playerInventory) {
         for (int i = 0; i < 9; ++i) {
-            this.addSlot(new Slot(playerInventory, i, 8 + i * 18, 142));
+            this.addSlot(new Slot(playerInventory, i, 8 + i * 18, 142, Slot.Section.HOTBAR));
         }
     }
 }

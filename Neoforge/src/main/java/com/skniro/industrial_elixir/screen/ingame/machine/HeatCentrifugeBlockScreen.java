@@ -44,19 +44,29 @@ public class HeatCentrifugeBlockScreen extends AbstractContainerScreen<HeatCentr
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor context, int xm, int ym) {
-        super.extractLabels(context, xm, ym);
+    protected void extractLabels(GuiGraphicsExtractor context) {
+
+        int xm = context.mouseX();
+
+        int ym = context.mouseY();
+        super.extractLabels(context);
         int x = (width - imageWidth) / 2;
         int y = (height - imageHeight) / 2;
         renderHeatAreaTooltips(context);
         if (MouseUtil.isMouseOver(xm, ym, x + 131, y + 45, 13, 16)) {
-            context.setTooltipForNextFrame(this.getFont(), getTooltips(), Optional.empty(), xm, ym);
+            context.setTooltipForNextFrame(this.font, getTooltips(), Optional.empty(), xm, ym);
         }
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor context, int mouseX, int mouseY, float a) {
-        super.extractBackground(context, mouseX, mouseY, a);
+    public void extractBackground(GuiGraphicsExtractor context) {
+
+        int mouseX = context.mouseX();
+
+        int mouseY = context.mouseY();
+
+        float a = context.partialTicks();
+        super.extractBackground(context);
         int x = (width - imageWidth) / 2;
         int y = (height - imageHeight) / 2;
 
@@ -67,7 +77,7 @@ public class HeatCentrifugeBlockScreen extends AbstractContainerScreen<HeatCentr
 
     private void renderProgressArrow(GuiGraphicsExtractor context, int x, int y) {
         if (menu.isCrafting()) {
-            context.blit(GuiPipeline.TEXTURED, TEXTURE, x + 79, y + 32, 189, 0, menu.getScaledProgress(), 16, 256, 256);
+            context.blit(GuiPipeline.TEXTURED, TEXTURE, x + 70, y + 34, 189, 0, menu.getScaledProgress(), 16, 256, 256);
         }
     }
 }

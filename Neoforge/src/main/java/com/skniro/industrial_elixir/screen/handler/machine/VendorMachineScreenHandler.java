@@ -5,7 +5,7 @@ import com.skniro.industrial_elixir.block.entity.machine.ChunkLoaderEntity;
 import com.skniro.industrial_elixir.block.entity.machine.VendorMachineBlockEntity;
 import com.skniro.industrial_elixir.screen.AlchemyScreenHandlerType;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Prediction;
@@ -44,7 +44,7 @@ public class VendorMachineScreenHandler extends AbstractContainerMenu {
     private boolean showProgressBar;
     private boolean canRestock;
 
-    public VendorMachineScreenHandler(final int containerId, final Inventory playerInventory, FriendlyByteBuf packetByteBuf) {
+    public VendorMachineScreenHandler(final int containerId, final Inventory playerInventory, RegistryFriendlyByteBuf packetByteBuf) {
         this(containerId, playerInventory, playerInventory.player.level().getBlockEntity(packetByteBuf.readBlockPos()), new ClientSideMerchant(playerInventory.player));
     }
 
@@ -53,8 +53,8 @@ public class VendorMachineScreenHandler extends AbstractContainerMenu {
         this.trader = merchant;
         this.tradeContainer = new MerchantContainer(merchant);
         this.blockEntity = (VendorMachineBlockEntity) blockEntity;
-        this.addSlot(new Slot(this.tradeContainer, 0, 136, 37));
-        this.addSlot(new Slot(this.tradeContainer, 1, 162, 37));
+        this.addSlot(new Slot(this.tradeContainer, 0, 136, 37, Slot.Section.CONTAINER));
+        this.addSlot(new Slot(this.tradeContainer, 1, 162, 37, Slot.Section.CONTAINER));
         this.addSlot(new MerchantResultSlot(inventory.player, merchant, this.tradeContainer, 2, 220, 37));
         this.addStandardInventorySlots(inventory, 108, 84);
     }

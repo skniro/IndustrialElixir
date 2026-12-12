@@ -15,7 +15,6 @@ import com.skniro.industrial_elixir.entity.MapleEntityType;
 import com.skniro.industrial_elixir.fluid.IndustrialElixirFluidBlocks;
 import com.skniro.industrial_elixir.fluid.IndustrialElixirFluidItems;
 import com.skniro.industrial_elixir.fluid.IndustrialElixirFluids;
-import com.skniro.industrial_elixir.fluid.MapleFluidTypes;
 import com.skniro.industrial_elixir.item.*;
 import com.skniro.industrial_elixir.item.alchemy.IndustrialElixirPotions;
 import com.skniro.industrial_elixir.item.init.FluidCellItem;
@@ -58,7 +57,6 @@ public class  ModContent {
     }
 
     public static void registerFluids(IEventBus eventBus) {
-        MapleFluidTypes.register(eventBus);
         IndustrialElixirFluids.registerFluids(eventBus);
         IndustrialElixirFluidItems.registerFluidItems(eventBus);
         IndustrialElixirFluidBlocks.registerFluidBlocks(eventBus);

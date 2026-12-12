@@ -39,8 +39,12 @@ public class FluidTankScreen extends AbstractContainerScreen<FluidTankScreenHand
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor graphics, int xm, int ym) {
-        super.extractLabels(graphics, xm, ym);
+    protected void extractLabels(GuiGraphicsExtractor graphics) {
+
+        int xm = graphics.mouseX();
+
+        int ym = graphics.mouseY();
+        super.extractLabels(graphics);
         int x = (width - imageWidth) / 2;
         int y = (height - imageHeight) / 2;
 
@@ -48,8 +52,14 @@ public class FluidTankScreen extends AbstractContainerScreen<FluidTankScreenHand
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        super.extractBackground(graphics, mouseX, mouseY, a);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+
+        int mouseX = graphics.mouseX();
+
+        int mouseY = graphics.mouseY();
+
+        float a = graphics.partialTicks();
+        super.extractBackground(graphics);
         int x = (width - imageWidth) / 2;
         int y = (height - imageHeight) / 2;
 

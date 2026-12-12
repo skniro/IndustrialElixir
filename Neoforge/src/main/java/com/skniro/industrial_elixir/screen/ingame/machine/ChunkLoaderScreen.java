@@ -6,9 +6,9 @@ import com.skniro.industrial_elixir.api.renderer.chunk.ChunkMapRenderer;
 import com.skniro.industrial_elixir.screen.handler.machine.ChunkLoaderScreenHandler;
 import com.skniro.industrial_elixir.util.MouseUtil;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -17,7 +17,6 @@ import net.minecraft.world.level.ChunkPos;
 
 import java.util.List;
 import java.util.Optional;
-
 
 public class ChunkLoaderScreen extends AbstractContainerScreen<ChunkLoaderScreenHandler> {
     private static final Identifier TEXTURE =
@@ -48,7 +47,9 @@ public class ChunkLoaderScreen extends AbstractContainerScreen<ChunkLoaderScreen
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
         int x = (width - imageWidth) / 2;
         int y = (height - imageHeight) / 2;
 
@@ -64,7 +65,7 @@ public class ChunkLoaderScreen extends AbstractContainerScreen<ChunkLoaderScreen
 
         // Energy tooltip
         if (MouseUtil.isMouseOver(mouseX, mouseY, x + ENERGY_BAR_X, y + ENERGY_BAR_Y, ENERGY_BAR_W, ENERGY_BAR_H)) {
-            graphics.setTooltipForNextFrame(this.getFont(),
+            graphics.setTooltipForNextFrame(this.font,
                     List.of(Component.literal(menu.blockEntity.energyContainer.getSideStorage(null).getAmount()
                             + " / " + menu.blockEntity.energyContainer.getSideStorage(null).getCapacity() + " E")),
                     Optional.empty(), mouseX - x, mouseY - y);
@@ -78,22 +79,22 @@ public class ChunkLoaderScreen extends AbstractContainerScreen<ChunkLoaderScreen
             int cx = x + GRID_X + col * CELL_STRIDE;
             int cy = y + GRID_Y + row * CELL_STRIDE;
 
-            if (MouseUtil.isMouseOver(mouseX, mouseY, cx, cy, CELL_SIZE, CELL_SIZE)) {
+            if (MouseUtil.isMouseOver(graphics.mouseX(), graphics.mouseY(), cx, cy, CELL_SIZE, CELL_SIZE)) {
                 int chunkOffX = col - 2;
                 int chunkOffZ = row - 2;
                 boolean loaded = (mask & (1 << i)) != 0 || i == 12;
                 String status = loaded ? "\u00a7aForce Loaded" : "\u00a77Not Loaded";
                 if (i == 12) status = "\u00a7aAlways Loaded";
-                graphics.setTooltipForNextFrame(this.getFont(),
+                graphics.setTooltipForNextFrame(this.font,
                         List.of(Component.literal("Chunk (" + chunkOffX + ", " + chunkOffZ + ") " + status)),
-                        Optional.empty(), mouseX - x, mouseY - y);
+                        Optional.empty(), graphics.mouseX() - x, graphics.mouseY() - y);
                 break;
             }
         }
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+    public void extractBackground(GuiGraphicsExtractor graphics) {
         int x = (width - imageWidth) / 2;
         int y = (height - imageHeight) / 2;
 
@@ -120,8 +121,8 @@ public class ChunkLoaderScreen extends AbstractContainerScreen<ChunkLoaderScreen
                 x + GRID_X,
                 y + GRID_Y,
                 menu.blockEntity.getSelectedChunks(),
-                mouseX,
-                mouseY
+                graphics.mouseX(),
+                graphics.mouseY()
         );
     }
 

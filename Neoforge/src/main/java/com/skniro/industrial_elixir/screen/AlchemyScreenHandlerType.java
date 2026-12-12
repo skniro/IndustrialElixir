@@ -28,14 +28,14 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
-import net.neoforged.neoforge.network.IContainerFactory;
+import net.neoforged.neoforge.network.ExtendedMenuSupplier;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 import java.util.function.Supplier;
 
 public class AlchemyScreenHandlerType {
     public static final DeferredRegister<MenuType<?>> MENUS =
-            DeferredRegister.create(BuiltInRegistries.MENU, IndustrialElixir.MOD_ID);
+            DeferredRegister.create(BuiltInRegistries.MENU.key(), IndustrialElixir.MOD_ID);
 
     public static final Supplier<MenuType<AlchemyBlockScreenHandler>> ALCHEMY =
             registerBlockEntityMenu("cane_converter_screen_handler", AlchemyBlockScreenHandler::new);
@@ -134,12 +134,12 @@ public class AlchemyScreenHandlerType {
             registerMenuType("vendor_machine_screen_handler", VendorMachineScreenHandler::new);
 
     private static <T extends AbstractContainerMenu> Supplier<MenuType<T>> registerBlockEntityMenu(String name,
-                                                                                                    IContainerFactory<T> factory) {
+                                                                                                    ExtendedMenuSupplier<T> factory) {
         return MENUS.register(name, () -> IMenuTypeExtension.create(factory));
     }
 
     private static <T extends AbstractContainerMenu> Supplier<MenuType<T>> registerMenuType(String name,
-                                                                                            IContainerFactory<T> factory) {
+                                                                                            ExtendedMenuSupplier<T> factory) {
         return MENUS.register(name, () -> IMenuTypeExtension.create(factory));
     }
 

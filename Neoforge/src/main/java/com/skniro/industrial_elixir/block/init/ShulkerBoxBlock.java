@@ -59,7 +59,7 @@ public class ShulkerBoxBlock extends BaseEntityBlock {
             BlockEntity var8 = world.getBlockEntity(pos);
             if (var8 instanceof ShulkerBoxBlockEntity shulkerBoxBlockEntity) {
                 if (canOpen(state, world, pos, shulkerBoxBlockEntity)) {
-                    player.openMenu(shulkerBoxBlockEntity);
+                    ((net.minecraft.server.level.ServerPlayer) player).openMenu(shulkerBoxBlockEntity);
                     player.awardStat(Stats.OPEN_SHULKER_BOX);
                     PiglinAi.angerNearbyPiglins(serverWorld, player, true);
                 }

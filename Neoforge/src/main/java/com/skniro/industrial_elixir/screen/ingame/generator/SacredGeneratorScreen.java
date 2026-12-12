@@ -2,12 +2,16 @@ package com.skniro.industrial_elixir.screen.ingame.generator;
 
 import com.skniro.industrial_elixir.IndustrialElixir;
 import com.skniro.industrial_elixir.screen.handler.generator.SacredGeneratorScreenHandler;
+import com.skniro.industrial_elixir.util.MouseUtil;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
+
+import java.util.List;
+import java.util.Optional;
 
 public class SacredGeneratorScreen extends AbstractContainerScreen<SacredGeneratorScreenHandler> {
     private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(IndustrialElixir.MOD_ID, "textures/gui/container/generator/guinsacredgenerator.png");
@@ -42,7 +46,11 @@ public class SacredGeneratorScreen extends AbstractContainerScreen<SacredGenerat
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor context, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor context) {
+
+        int mouseX = context.mouseX();
+
+        int mouseY = context.mouseY();
         int x = (width - imageWidth) / 2;
         int y = (height - imageHeight) / 2;
         context.text(this.font, this.title, this.titleLabelX, this.titleLabelY, -12566464, false);
@@ -52,7 +60,13 @@ public class SacredGeneratorScreen extends AbstractContainerScreen<SacredGenerat
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor context, int mouseX, int mouseY, float partialTicks) {
+    public void extractBackground(GuiGraphicsExtractor context) {
+
+        int mouseX = context.mouseX();
+
+        int mouseY = context.mouseY();
+
+        float partialTicks = context.partialTicks();
         context.blit(GuiPipeline.TEXTURED, TEXTURE, leftPos, topPos, 0, 0, imageWidth, imageHeight, 256, 256);
     }
 }

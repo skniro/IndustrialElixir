@@ -82,7 +82,7 @@ public class NuclearReactorBlock extends BaseEntityBlock {
         if (!level.isClientSide()) {
             MenuProvider menuProvider = (NuclearReactorBlockEntity) level.getBlockEntity(pos);
             if (menuProvider != null) {
-                player.openMenu(menuProvider);
+                ((net.minecraft.server.level.ServerPlayer) player).openMenu(menuProvider);
             }
         }
         return InteractionResult.SUCCESS;

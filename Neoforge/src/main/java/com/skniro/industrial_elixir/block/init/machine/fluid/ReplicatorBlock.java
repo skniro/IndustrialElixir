@@ -47,7 +47,7 @@ public class ReplicatorBlock extends AbstractMachineblock {
         if (!level.isClientSide()) {
             BlockEntity entity = level.getBlockEntity(pos);
             if (entity instanceof ReplicatorBlockEntity be) {
-                player.openMenu(be);
+                ((net.minecraft.server.level.ServerPlayer) player).openMenu(be);
             }
         }
         return InteractionResult.SUCCESS;

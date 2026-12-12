@@ -15,7 +15,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 public class AdvancedItems {
-    public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(BuiltInRegistries.ITEM, IndustrialElixir.MOD_ID);
+    public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(BuiltInRegistries.ITEM.key(), IndustrialElixir.MOD_ID);
 
     public static final Supplier<Item> IRRADIANT_SACRED_INGOT = registerItem("irradiant_sacred", Item::new, new Item.Properties());
     public static final Supplier<Item> IRRADIANT_GLASS_PANE = registerItem("irradiant_glass_pane", Item::new, new Item.Properties());

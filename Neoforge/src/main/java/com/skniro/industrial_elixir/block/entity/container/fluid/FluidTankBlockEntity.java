@@ -10,9 +10,11 @@ import com.skniro.industrial_elixir.init.FurnitureStrings;
 import com.skniro.industrial_elixir.item.init.FluidCellItem;
 import com.skniro.industrial_elixir.screen.handler.container.fluid.FluidTankScreenHandler;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
@@ -160,7 +162,8 @@ public class FluidTankBlockEntity extends BlockEntity implements MenuProvider, I
 
         // Drain tank to empty bucket
         if (stack.is(Items.BUCKET) && fluidContainer.amount >= BUCKET_VOLUME_MB && !fluidContainer.variant.isEmpty()) {
-            ItemStack filled = new ItemStack(fluidContainer.variant.getFluid().getBucket());
+            ItemStack filled = BuiltInRegistries.ITEM.get(fluidContainer.variant.getFluid().getBucket())
+                    .map(holder -> new ItemStack(holder.value())).orElse(ItemStack.EMPTY);
             if (filled.isEmpty()) {
                 return InteractionResult.PASS;
             }
@@ -358,6 +361,11 @@ public class FluidTankBlockEntity extends BlockEntity implements MenuProvider, I
     @Override
     public AbstractContainerMenu createMenu(int syncId, Inventory playerInventory, Player player) {
         return new FluidTankScreenHandler(syncId, playerInventory, this, propertyDelegate);
+    }
+
+    @Override
+    public void writeClientSideData(AbstractContainerMenu menu, RegistryFriendlyByteBuf buffer) {
+        buffer.writeBlockPos(this.worldPosition);
     }
 
     @Override

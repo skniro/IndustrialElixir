@@ -47,7 +47,7 @@ public class CoffeeMachineBlock extends AbstractMachineblock {
         if (!level.isClientSide()) {
             BlockEntity entity = level.getBlockEntity(pos);
             if (entity instanceof CoffeeMachineBlockEntity machine) {
-                player.openMenu(machine);
+                ((net.minecraft.server.level.ServerPlayer) player).openMenu(machine);
             }
         }
         return InteractionResult.SUCCESS;

@@ -25,7 +25,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 public class MapleEntityType {
     public static final DeferredRegister<EntityType<?>> ENTITY_TYPES =
-            DeferredRegister.create(BuiltInRegistries.ENTITY_TYPE, IndustrialElixir.MOD_ID);
+            DeferredRegister.create(BuiltInRegistries.ENTITY_TYPE.key(), IndustrialElixir.MOD_ID);
 
     public static final Supplier<EntityType<Boat>> RUBBER_BOAT = ENTITY_TYPES.register("rubber_boat", ()-> EntityType.Builder.of(getBoatFactory(() -> {
         return GrowableOresItems.RUBBER_BOAT.get();

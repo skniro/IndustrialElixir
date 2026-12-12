@@ -38,7 +38,7 @@ public class IronFurnaceBlock extends AbstractFurnaceBlock {
     protected void openContainer(Level world, BlockPos pos, Player player) {
         BlockEntity blockEntity = world.getBlockEntity(pos);
         if (blockEntity instanceof IronFurnaceBlockEntity) {
-            player.openMenu((MenuProvider)blockEntity);
+            ((net.minecraft.server.level.ServerPlayer) player).openMenu((MenuProvider)blockEntity);
             player.awardStat(Stats.INTERACT_WITH_FURNACE);
         }
 

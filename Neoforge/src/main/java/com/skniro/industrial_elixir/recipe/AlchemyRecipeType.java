@@ -13,9 +13,9 @@ import java.util.function.Supplier;
 
 public interface AlchemyRecipeType<T extends Recipe<?>> {
     DeferredRegister<RecipeType<?>> TYPES =
-            DeferredRegister.create(BuiltInRegistries.RECIPE_TYPE, IndustrialElixir.MOD_ID);
+            DeferredRegister.create(BuiltInRegistries.RECIPE_TYPE.key(), IndustrialElixir.MOD_ID);
     DeferredRegister<RecipeSerializer<?>> SERIALIZERS =
-            DeferredRegister.create(BuiltInRegistries.RECIPE_SERIALIZER, IndustrialElixir.MOD_ID);
+            DeferredRegister.create(BuiltInRegistries.RECIPE_SERIALIZER.key(), IndustrialElixir.MOD_ID);
 
     RecipeRegistration<AlchemyCraftingRecipe> CANE_CONVERTER =
             register("cane_converter", AlchemyCraftingRecipe.SERIALIZER);

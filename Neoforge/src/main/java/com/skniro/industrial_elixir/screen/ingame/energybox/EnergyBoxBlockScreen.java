@@ -33,7 +33,7 @@ public class EnergyBoxBlockScreen extends AbstractContainerScreen<EnergyBoxScree
 
     private void renderEnergyAreaTooltips(GuiGraphicsExtractor context, int pMouseX, int pMouseY, int x, int y) {
         if(isMouseAboveArea(pMouseX, pMouseY, x, y, 72, 33, 31, 16)) {
-            context.setTooltipForNextFrame(this.getFont(), getTooltips(),
+            context.setTooltipForNextFrame(this.font, getTooltips(),
                     Optional.empty(), pMouseX, pMouseY);
         }
     }
@@ -51,14 +51,24 @@ public class EnergyBoxBlockScreen extends AbstractContainerScreen<EnergyBoxScree
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor context, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor context) {
+
+        int mouseX = context.mouseX();
+
+        int mouseY = context.mouseY();
         context.text(this.font, this.title, this.titleLabelX, this.titleLabelY, -12566464, false);
         context.text(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, -12566464, false);
         renderEnergyAreaTooltips(context, mouseX, mouseY, leftPos, topPos);
     }
 
     @Override
-    public void extractBackground(final GuiGraphicsExtractor context, final int mouseX, final int mouseY, final float a) {
+    public void extractBackground(GuiGraphicsExtractor context) {
+
+        int mouseX = context.mouseX();
+
+        int mouseY = context.mouseY();
+
+        float a = context.partialTicks();
         int x = (width - imageWidth) / 2;
         int y = (height - imageHeight) / 2;
 
@@ -68,9 +78,14 @@ public class EnergyBoxBlockScreen extends AbstractContainerScreen<EnergyBoxScree
     }
 
     @Override
-   public void extractRenderState(GuiGraphicsExtractor context , int mouseX, int mouseY, float delta) {
-        super.extractRenderState(context, mouseX, mouseY, delta);
-        extractTooltip(context, mouseX, mouseY);
+   public void extractRenderState(GuiGraphicsExtractor context) {
+
+       int mouseX = context.mouseX();
+
+       int mouseY = context.mouseY();
+
+       float delta = context.partialTicks();
+        super.extractRenderState(context);
     }
 
     private boolean isMouseAboveArea(int pMouseX, int pMouseY, int x, int y, int offsetX, int offsetY, int width, int height) {

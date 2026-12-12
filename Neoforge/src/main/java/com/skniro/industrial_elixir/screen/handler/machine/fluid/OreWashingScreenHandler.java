@@ -15,7 +15,7 @@ import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 
 public class OreWashingScreenHandler extends AbstractContainerMenu {
     private static final int MACHINE_MENU_SLOT_COUNT = 11;
@@ -23,7 +23,7 @@ public class OreWashingScreenHandler extends AbstractContainerMenu {
     public final OreWashingBlockEntity blockEntity;
     final ContainerData propertyDelegate;
 
-    public OreWashingScreenHandler(int containerId, Inventory playerInventory, FriendlyByteBuf packetByteBuf) {
+    public OreWashingScreenHandler(int containerId, Inventory playerInventory, RegistryFriendlyByteBuf packetByteBuf) {
         this(containerId, playerInventory, playerInventory.player.level().getBlockEntity(packetByteBuf.readBlockPos()), new SimpleContainerData(2));
     }
 
@@ -35,11 +35,11 @@ public class OreWashingScreenHandler extends AbstractContainerMenu {
         this.inventory = blockEntity;
         inventory.startOpen(playerInventory.player);
 
-        this.addSlot(new Slot(inventory, 0, 8, 58));
-        this.addSlot(new Slot(inventory, 1, 52, 34));
+        this.addSlot(new Slot(inventory, 0, 8, 58, Slot.Section.CONTAINER));
+        this.addSlot(new Slot(inventory, 1, 52, 34, Slot.Section.CONTAINER));
         this.addSlot(new FurnaceResultSlot(playerInventory.player, inventory, 2, 104, 16));
         this.addSlot(new BatteryFuelSlot(inventory, 3, 131, 63, blockEntity.getEnergyTier()));
-        this.addSlot(new Slot(inventory, 8, 26, 58));
+        this.addSlot(new Slot(inventory, 8, 26, 58, Slot.Section.CONTAINER));
         this.addSlot(new FurnaceResultSlot(playerInventory.player, inventory, 10, 104, 34));
         this.addSlot(new FurnaceResultSlot(playerInventory.player, inventory, 11, 104, 52));
 
@@ -110,14 +110,14 @@ public class OreWashingScreenHandler extends AbstractContainerMenu {
     private void addPlayerInventory(Inventory playerInventory) {
         for (int i = 0; i < 3; ++i) {
             for (int l = 0; l < 9; ++l) {
-                this.addSlot(new Slot(playerInventory, l + i * 9 + 9, 8 + l * 18, 84 + i * 18));
+                this.addSlot(new Slot(playerInventory, l + i * 9 + 9, 8 + l * 18, 84 + i * 18, Slot.Section.INVENTORY));
             }
         }
     }
 
     private void addPlayerHotbar(Inventory playerInventory) {
         for (int i = 0; i < 9; ++i) {
-            this.addSlot(new Slot(playerInventory, i, 8 + i * 18, 142));
+            this.addSlot(new Slot(playerInventory, i, 8 + i * 18, 142, Slot.Section.HOTBAR));
         }
     }
 }

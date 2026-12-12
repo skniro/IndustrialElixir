@@ -73,7 +73,7 @@ public class OreWashingBlock extends AbstractMachineblock {
         if(!level.isClientSide()) {
             BlockEntity entity = level.getBlockEntity(pos);
             if(entity instanceof OreWashingBlockEntity oreWashingBlockEntity) {
-                player.openMenu(oreWashingBlockEntity);
+                ((net.minecraft.server.level.ServerPlayer) player).openMenu(oreWashingBlockEntity);
             }
         }
         return InteractionResult.SUCCESS;

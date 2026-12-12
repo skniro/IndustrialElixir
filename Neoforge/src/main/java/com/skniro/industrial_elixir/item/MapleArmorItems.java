@@ -22,7 +22,7 @@ import java.util.function.Function;
 import java.util.function.Supplier;
 
 public class MapleArmorItems {
-    public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(BuiltInRegistries.ITEM, IndustrialElixir.MOD_ID);
+    public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(BuiltInRegistries.ITEM.key(), IndustrialElixir.MOD_ID);
 
     //Tool
     public static final Supplier<Item> BRONZE_HELMET = registerItem("bronze_helmet", (settings) -> new Item(settings.humanoidArmor(MapleArmorMaterials.BRONZE, ArmorType.HELMET)),new Item.Properties());

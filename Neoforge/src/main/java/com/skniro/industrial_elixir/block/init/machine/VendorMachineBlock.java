@@ -78,7 +78,7 @@ public class VendorMachineBlock extends BaseEntityBlock {
         if (!world.isClientSide()) {
             BlockEntity entity = world.getBlockEntity(pos);
             if (entity instanceof VendorMachineBlockEntity abstractMachineEntity) {
-                ((ServerPlayer) player).openMenu(new SimpleMenuProvider(abstractMachineEntity, abstractMachineEntity.getDisplayName()), pos);
+                player.openMenu(abstractMachineEntity);
             }
         }
         return InteractionResult.SUCCESS;

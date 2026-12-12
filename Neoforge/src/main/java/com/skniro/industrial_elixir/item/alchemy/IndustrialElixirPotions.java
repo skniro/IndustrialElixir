@@ -14,7 +14,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 
 public class IndustrialElixirPotions {
-    public static final DeferredRegister<Potion> POTIONS = DeferredRegister.create(BuiltInRegistries.POTION, IndustrialElixir.MOD_ID);
+    public static final DeferredRegister<Potion> POTIONS = DeferredRegister.create(BuiltInRegistries.POTION.key(), IndustrialElixir.MOD_ID);
 
     public static final DeferredHolder<Potion, Potion>  SUPER_LEAPING = POTIONS.register("super_leaping", () -> new Potion("leaping", new MobEffectInstance[]{new MobEffectInstance(MobEffects.JUMP_BOOST, 1800, 3)}));
     public static final DeferredHolder<Potion, Potion>  SUPER_SWIFTNESS = POTIONS.register("super_swiftness", () -> new Potion("swiftness", new MobEffectInstance[]{new MobEffectInstance(MobEffects.SPEED, 1800, 3)}));

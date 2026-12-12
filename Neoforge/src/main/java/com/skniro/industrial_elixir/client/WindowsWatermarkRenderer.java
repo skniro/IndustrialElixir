@@ -7,7 +7,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.RenderGuiEvent;
+import net.neoforged.neoforge.client.event.RenderHudEvent;
 import org.joml.Matrix3x2fStack;
 
 public class WindowsWatermarkRenderer {
@@ -49,7 +49,7 @@ public class WindowsWatermarkRenderer {
     @EventBusSubscriber(modid = IndustrialElixir.MOD_ID, value = Dist.CLIENT)
     public class ModHudEvents {
         @SubscribeEvent
-        public static void onRenderGui(RenderGuiEvent.Post event) {
+        public static void onRenderGui(RenderHudEvent.Post event) {
             GuiGraphicsExtractor guiGraphics = event.getGuiGraphics();
             //render(guiGraphics);
         }

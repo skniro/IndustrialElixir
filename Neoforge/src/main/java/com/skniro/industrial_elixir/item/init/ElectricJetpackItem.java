@@ -26,7 +26,7 @@ public class ElectricJetpackItem extends Item implements SimpleEnergyItem, Tiere
 
     private static final long CAPACITY = 300000;
     private static final TooltipDisplay UNBREAKABLE_HIDE = new TooltipDisplay(
-            false, new LinkedHashSet<>(Set.of(DataComponents.UNBREAKABLE))
+            false, false, new LinkedHashSet<>(Set.of(DataComponents.UNBREAKABLE))
     );
 
     private final EnergyTier energyTier;

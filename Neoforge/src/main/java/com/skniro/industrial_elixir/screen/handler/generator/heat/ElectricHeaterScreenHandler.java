@@ -14,14 +14,14 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
 import java.util.List;
-import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 
 public class ElectricHeaterScreenHandler extends AbstractContainerMenu {
     final Container inventory;
     final ContainerData propertyDelegate;
     public final ElectricHeaterBlockEntity blockEntity;;
 
-    public ElectricHeaterScreenHandler(int syncId, Inventory playerInventory, FriendlyByteBuf packetByteBuf){
+    public ElectricHeaterScreenHandler(int syncId, Inventory playerInventory, RegistryFriendlyByteBuf packetByteBuf){
         this(syncId,playerInventory, playerInventory.player.level().getBlockEntity(packetByteBuf.readBlockPos()),new SimpleContainerData(2));
     }
 
@@ -35,7 +35,7 @@ public class ElectricHeaterScreenHandler extends AbstractContainerMenu {
         this.blockEntity = (ElectricHeaterBlockEntity) blockEntity;
         for (int row = 0; row < 2; row++) {
             for (int col = 0; col < 5; col++) {
-                this.addSlot(new Slot(inventory, 11 + row * 5 + col, 44 + col * 18, 27 + row * 18){
+                this.addSlot(new Slot(inventory, 11 + row * 5 + col, 44 + col * 18, 27 + row * 18, Slot.Section.CONTAINER){
                     @Override
                     public int getMaxStackSize(ItemStack stack) {
                         return 1;
@@ -106,14 +106,14 @@ public class ElectricHeaterScreenHandler extends AbstractContainerMenu {
     private void addPlayerInventory(Inventory playerInventory) {
         for (int i = 0; i < 3; ++i) {
             for (int l = 0; l < 9; ++l) {
-                this.addSlot(new Slot(playerInventory, l + i * 9 + 9, 8 + l * 18, 84 + i * 18));
+                this.addSlot(new Slot(playerInventory, l + i * 9 + 9, 8 + l * 18, 84 + i * 18, Slot.Section.INVENTORY));
             }
         }
     }
 
     private void addPlayerHotbar(Inventory playerInventory) {
         for (int i = 0; i < 9; ++i) {
-            this.addSlot(new Slot(playerInventory, i, 8 + i * 18, 142));
+            this.addSlot(new Slot(playerInventory, i, 8 + i * 18, 142, Slot.Section.HOTBAR));
         }
     }
 }

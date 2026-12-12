@@ -74,7 +74,7 @@ public class ModBlastFurnaceBlock extends AbstractMachineblock {
         if (!world.isClientSide()) {
             BlockEntity entity = world.getBlockEntity(pos);
             if (entity instanceof ModBlastFurnaceBlockEntity abstractMachineEntity) {
-                ((ServerPlayer) player).openMenu(new SimpleMenuProvider(abstractMachineEntity, abstractMachineEntity.getDisplayName()), pos);
+                ((net.minecraft.server.level.ServerPlayer) player).openMenu(new SimpleMenuProvider(abstractMachineEntity, abstractMachineEntity.getDisplayName()));
             }
         }
         return InteractionResult.SUCCESS;

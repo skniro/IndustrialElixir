@@ -42,7 +42,7 @@ public class FluidGeneratorScreen extends AbstractContainerScreen<FluidGenerator
 
     private void renderEnergyAreaTooltips(GuiGraphicsExtractor context, int pMouseX, int pMouseY, int x, int y) {
         if(isMouseAboveArea(pMouseX, pMouseY, x, y, 76, 34, 31, 16)) {
-            context.setTooltipForNextFrame(this.getFont(), getTooltips(),
+            context.setTooltipForNextFrame(this.font, getTooltips(),
                     Optional.empty(), pMouseX, pMouseY);
         }
     }
@@ -60,8 +60,12 @@ public class FluidGeneratorScreen extends AbstractContainerScreen<FluidGenerator
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor context, int mouseX, int mouseY) {
-        super.extractLabels(context, mouseX, mouseY);
+    protected void extractLabels(GuiGraphicsExtractor context) {
+
+        int mouseX = context.mouseX();
+
+        int mouseY = context.mouseY();
+        super.extractLabels(context);
         int x = (width - imageWidth) / 2;
         int y = (height - imageHeight) / 2;
         renderEnergyAreaTooltips(context, mouseX, mouseY, leftPos, topPos);
@@ -72,8 +76,14 @@ public class FluidGeneratorScreen extends AbstractContainerScreen<FluidGenerator
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor context, int mouseX, int mouseY, float a) {
-        super.extractBackground(context, mouseX, mouseY, a);
+    public void extractBackground(GuiGraphicsExtractor context) {
+
+        int mouseX = context.mouseX();
+
+        int mouseY = context.mouseY();
+
+        float a = context.partialTicks();
+        super.extractBackground(context);
         int x = (width - imageWidth) / 2;
         int y = (height - imageHeight) / 2;
 

@@ -24,7 +24,7 @@ import java.util.function.Function;
 import java.util.function.Supplier;
 
 public class IndustrialElixirFluidItems {
-    public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(BuiltInRegistries.ITEM, IndustrialElixir.MOD_ID);
+    public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(BuiltInRegistries.ITEM.key(), IndustrialElixir.MOD_ID);
 
     public static final Supplier<Item> Fluid_UU_BUCKET = registerItem("fluid_uu_bucket",
             (settings)->  new BucketItem(IndustrialElixirFluids.STILL_Fluid_UU.get(), settings), new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1));

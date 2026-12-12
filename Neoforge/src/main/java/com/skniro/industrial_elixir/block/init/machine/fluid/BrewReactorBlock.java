@@ -73,7 +73,7 @@ public class BrewReactorBlock extends AbstractMachineblock {
         if(!level.isClientSide()) {
             BlockEntity entity = level.getBlockEntity(pos);
             if(entity instanceof BrewReactorBlockEntity crystallizerBlockEntity) {
-                player.openMenu(crystallizerBlockEntity);
+                ((net.minecraft.server.level.ServerPlayer) player).openMenu(crystallizerBlockEntity);
             }
         }
         return InteractionResult.SUCCESS;

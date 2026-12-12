@@ -11,7 +11,7 @@ import java.util.function.Supplier;
 
 
 public class MapleParticleTypes {
-    public static final DeferredRegister<ParticleType<?>> PARTICLE_TYPES = DeferredRegister.create(BuiltInRegistries.PARTICLE_TYPE, IndustrialElixir.MOD_ID);
+    public static final DeferredRegister<ParticleType<?>> PARTICLE_TYPES = DeferredRegister.create(BuiltInRegistries.PARTICLE_TYPE.key(), IndustrialElixir.MOD_ID);
 
     public static final Supplier<SimpleParticleType> HOT_SPRING = register("hot_spring", ()-> new SimpleParticleType(true));
 

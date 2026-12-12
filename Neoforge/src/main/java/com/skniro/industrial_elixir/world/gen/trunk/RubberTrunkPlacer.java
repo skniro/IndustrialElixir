@@ -35,7 +35,7 @@ public class RubberTrunkPlacer extends StraightTrunkPlacer {
     public static final TrunkPlacerType<RubberTrunkPlacer> TYPE = new TrunkPlacerType<>(CODEC);
 
     private static final DeferredRegister<TrunkPlacerType<?>> TRUNK_PLACER_TYPES =
-            DeferredRegister.create(BuiltInRegistries.TRUNK_PLACER_TYPE, IndustrialElixir.MOD_ID);
+            DeferredRegister.create(BuiltInRegistries.TRUNK_PLACER_TYPE.key(), IndustrialElixir.MOD_ID);
 
     private final BlockState blockState;
     private final float extraChance;

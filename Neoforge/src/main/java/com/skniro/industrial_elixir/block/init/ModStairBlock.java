@@ -98,9 +98,9 @@ public class ModStairBlock extends StairBlock implements SimpleHotsSpringLoggedB
     @Override
     public FluidState getFluidState(BlockState state) {
         if (state.getValue(ModBooleanPropertys.HOT_SPRING_LOGGED)) {
-            return IndustrialElixirFluids.STILL_Hot_Spring.get().getSource(false);
+            return IndustrialElixirFluids.STILL_Hot_Spring.get().getSource();
         }
-        return state.getValue(BlockStateProperties.WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+        return state.getValue(BlockStateProperties.WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
     }
 
     @Override

@@ -23,7 +23,7 @@ import java.util.List;
 @ApiStatus.Internal
 public class HeatImpl {
 	public static final DeferredRegister<DataComponentType<?>> DATA_COMPONENTS =
-			DeferredRegister.create(BuiltInRegistries.DATA_COMPONENT_TYPE, IndustrialElixir.MOD_ID);
+			DeferredRegister.create(BuiltInRegistries.DATA_COMPONENT_TYPE.key(), IndustrialElixir.MOD_ID);
 
 	public static final DataComponentType<Long> Heat_COMPONENT = DataComponentType.<Long>builder()
 			.persistent(nonNegativeLong())
