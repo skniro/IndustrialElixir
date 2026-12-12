@@ -12,6 +12,8 @@ public class GrowableOresBlockFamilies {
             .fenceGate(GeneralBlocks.Rubber_FENCE_GATE)
             .pressurePlate(GeneralBlocks.Rubber_PRESSURE_PLATE)
             .sign(MapleSignBlocks.Rubber_SIGN, MapleSignBlocks.Rubber_WALL_SIGN)
+            .hangingSign(MapleSignBlocks.Rubber_HANGING_SIGN, MapleSignBlocks.Rubber_WALL_HANGING_SIGN)
+            .strippedLog(GeneralBlocks.STRIPPED_Rubber_LOG)
             .slab(GeneralBlocks.Rubber_SLAB)
             .stairs(GeneralBlocks.Rubber_STAIRS)
             .door(GeneralBlocks.Rubber_DOOR)

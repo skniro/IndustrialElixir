@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_hanging_sign_rot_2",
+  "textures": {
+    "all": "industrial_elixir:block/rubber_hanging_sign",
+    "particle": "industrial_elixir:block/stripped_rubber_log"
+  }
+}
