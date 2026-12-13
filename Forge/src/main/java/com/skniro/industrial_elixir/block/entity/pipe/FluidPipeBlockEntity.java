@@ -16,12 +16,12 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.material.FluidState;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
-import net.neoforged.neoforge.transfer.transaction.SnapshotJournal;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import com.skniro.industrial_elixir.api.capabilities.Capabilities;
+import com.skniro.industrial_elixir.api.transfer.ResourceHandler;
+import com.skniro.industrial_elixir.api.transfer.fluid.FluidResource;
+import com.skniro.industrial_elixir.api.transfer.transaction.SnapshotJournal;
+import com.skniro.industrial_elixir.api.transfer.transaction.Transaction;
+import com.skniro.industrial_elixir.api.transfer.transaction.TransactionContext;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -49,7 +49,7 @@ public abstract class FluidPipeBlockEntity extends PipeBlockEntity {
         BlockPos target = worldPosition.relative(dir);
         BlockEntity be = level.getBlockEntity(target);
         if (be instanceof FluidPipeBlockEntity) return true;
-        var storage = level.getCapability(Capabilities.Fluid.BLOCK, target, dir.getOpposite());
+        var storage = Capabilities.Fluid.BLOCK.getCapability(level, target, dir.getOpposite());
         return storage != null;
     }
 
@@ -174,7 +174,7 @@ public abstract class FluidPipeBlockEntity extends PipeBlockEntity {
             if (!state.getValue(PipeBlock.PROPERTY_MAP.get(dir))) continue;
 
             BlockPos next = pos.relative(dir);
-            if (world.getCapability(Capabilities.Fluid.BLOCK, next, dir.getOpposite()) != null) return true;
+            if (Capabilities.Fluid.BLOCK.getCapability(world, next, dir.getOpposite()) != null) return true;
             BlockEntity nextBe = world.getBlockEntity(next);
             if (nextBe instanceof FluidPipeBlockEntity) {
                 if (searchOutputPath(world, next, dir.getOpposite(), visited)) return true;
@@ -254,7 +254,7 @@ public abstract class FluidPipeBlockEntity extends PipeBlockEntity {
 
     private boolean tryInsert(Level world, BlockPos pos, Direction insertDir, FluidPacket packet) {
         if (isBlocked(insertDir)) return false;
-        var storage = world.getCapability(Capabilities.Fluid.BLOCK, pos, insertDir.getOpposite());
+        var storage = Capabilities.Fluid.BLOCK.getCapability(world, pos, insertDir.getOpposite());
         if (storage == null) return false;
 
         BlockEntity be = world.getBlockEntity(pos);
@@ -282,7 +282,7 @@ public abstract class FluidPipeBlockEntity extends PipeBlockEntity {
     private boolean tryExtractFromSide(Level world, BlockPos pos, Direction dir) {
         if (isBlocked(dir)) return false;
         BlockPos targetPos = pos.relative(dir);
-        var storage = world.getCapability(Capabilities.Fluid.BLOCK, targetPos, dir.getOpposite());
+        var storage = Capabilities.Fluid.BLOCK.getCapability(world, targetPos, dir.getOpposite());
         if (storage != null) {
             FluidResource resource = storage.getResource(0);
             if (!resource.isEmpty()) {

@@ -34,9 +34,9 @@ public class FluidGeneratorScreenHandler extends AbstractContainerMenu {
         inventory.startOpen(playerInventory.player);
 
         // Fluid input slot (lava/water containers)
-        this.addSlot(new Slot(inventory,0, 8, 58));
+        this.addSlot(new Slot(inventory,0, 8, 58, Slot.Section.CONTAINER));
         // Empty fluid item output slot
-        this.addSlot(new Slot(inventory,8, 26, 58));
+        this.addSlot(new Slot(inventory,8, 26, 58, Slot.Section.CONTAINER));
         // Battery charge slot (generator charges batteries)
         this.addSlot(new BatteryChargeSlot(inventory, 3, 131, 63, blockEntity.getEnergyTier()));
 
@@ -104,14 +104,14 @@ public class FluidGeneratorScreenHandler extends AbstractContainerMenu {
     private void addPlayerInventory(Inventory playerInventory) {
         for (int i = 0; i < 3; ++i) {
             for (int l = 0; l < 9; ++l) {
-                this.addSlot(new Slot(playerInventory, l + i * 9 + 9, 8 + l * 18, 84 + i * 18));
+                this.addSlot(new Slot(playerInventory, l + i * 9 + 9, 8 + l * 18, 84 + i * 18, Slot.Section.INVENTORY));
             }
         }
     }
 
     private void addPlayerHotbar(Inventory playerInventory) {
         for (int i = 0; i < 9; ++i) {
-            this.addSlot(new Slot(playerInventory, i, 8 + i * 18, 142));
+            this.addSlot(new Slot(playerInventory, i, 8 + i * 18, 142, Slot.Section.HOTBAR));
         }
     }
 }

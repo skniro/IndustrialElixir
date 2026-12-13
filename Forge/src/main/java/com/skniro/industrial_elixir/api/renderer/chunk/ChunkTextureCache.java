@@ -2,8 +2,9 @@ package com.skniro.industrial_elixir.api.renderer.chunk;
 
 import com.mojang.blaze3d.platform.NativeImage;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.texture.DynamicTexture;
+import net.minecraft.client.renderer.texture.ExternalTextureProvider;
 import net.minecraft.client.renderer.texture.TextureManager;
+import net.minecraft.client.renderer.texture.TextureResources;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
@@ -13,12 +14,15 @@ import java.util.Map;
 
 public final class ChunkTextureCache {
 
-    private static final Map<ChunkPos, Identifier> CACHE = new HashMap<>();
+    private static final Map<ChunkPos, CachedTexture> CACHE = new HashMap<>();
 
     private static final String TEXTURE_PREFIX =
             "chunk_map/";
 
     private ChunkTextureCache() {
+    }
+
+    private record CachedTexture(Identifier id, TextureResources resources) {
     }
 
 
@@ -30,14 +34,14 @@ public final class ChunkTextureCache {
             ChunkPos chunkPos
     ) {
 
-        Identifier cached = CACHE.get(chunkPos);
+        CachedTexture cached = CACHE.get(chunkPos);
 
         if (cached != null) {
-            return cached;
+            return cached.id();
         }
 
 
-        Identifier textureId = createTexture(
+        CachedTexture created = createTexture(
                 level,
                 chunkPos
         );
@@ -45,11 +49,11 @@ public final class ChunkTextureCache {
 
         CACHE.put(
                 chunkPos,
-                textureId
+                created
         );
 
 
-        return textureId;
+        return created.id();
     }
 
 
@@ -57,7 +61,7 @@ public final class ChunkTextureCache {
     /**
      * 创建并上传 GPU 纹理
      */
-    private static Identifier createTexture(
+    private static CachedTexture createTexture(
             Level level,
             ChunkPos chunkPos
     ) {
@@ -68,15 +72,8 @@ public final class ChunkTextureCache {
                 minecraft.getTextureManager();
 
 
-        NativeImage image =
-                ChunkTextureGenerator.generate(
-                        level,
-                        chunkPos
-                );
-
-
         Identifier id = Identifier.fromNamespaceAndPath(
-                "industrialelixir",
+                "chunk_loader",
                 TEXTURE_PREFIX
                         + chunkPos.x()
                         + "_"
@@ -84,19 +81,18 @@ public final class ChunkTextureCache {
         );
 
 
-        DynamicTexture texture = new DynamicTexture(
-                () -> "chunk_map_" + chunkPos.x() + "_" + chunkPos.z(),
-                image
-        );
+        TextureResources texture;
+        try (NativeImage image = ChunkTextureGenerator.generate(level, chunkPos)) {
+            texture = TextureResources.from2dImage(
+                    () -> "chunk_map_" + chunkPos.x() + "_" + chunkPos.z(),
+                    image
+            );
+        }
 
 
-        textureManager.register(
-                id,
-                texture
-        );
+        textureManager.registerProvider(id, new ExternalTextureProvider(texture));
 
-
-        return id;
+        return new CachedTexture(id, texture);
     }
 
 
@@ -108,7 +104,12 @@ public final class ChunkTextureCache {
             ChunkPos pos
     ) {
 
-        CACHE.remove(pos);
+        CachedTexture removed = CACHE.remove(pos);
+
+        if (removed != null) {
+            Minecraft.getInstance().getTextureManager().release(removed.id());
+            removed.resources().close();
+        }
     }
 
 
@@ -120,6 +121,10 @@ public final class ChunkTextureCache {
      */
     public static void clear() {
 
+        if (CACHE.isEmpty()) {
+            return;
+        }
+
         Minecraft minecraft =
                 Minecraft.getInstance();
 
@@ -128,9 +133,10 @@ public final class ChunkTextureCache {
                 minecraft.getTextureManager();
 
 
-        for (Identifier id : CACHE.values()) {
+        for (CachedTexture entry : CACHE.values()) {
 
-            manager.release(id);
+            manager.release(entry.id());
+            entry.resources().close();
         }
 
 

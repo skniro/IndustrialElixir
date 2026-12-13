@@ -9,7 +9,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
+import com.skniro.industrial_elixir.api.transfer.transaction.Transaction;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.ChunkPos;
@@ -123,8 +123,6 @@ public class ChunkLoaderEntity extends AbstractMachineEntity {
         if (!(world instanceof ServerLevel serverLevel)) return;
         int chunkX = pos.getX() >> 4;
         int chunkZ = pos.getZ() >> 4;
-
-        // Not working: release every chunk this loader forced, including its own chunk.
         for (int i = 0; i < 25; i++) {
             if (i == 12 || (appliedChunks & (1 << i)) != 0) {
                 serverLevel.setChunkForced(chunkX + (i % 5) - 2, chunkZ + (i / 5) - 2, false);

@@ -3,6 +3,7 @@ package com.skniro.industrial_elixir.screen.ingame.machine;
 import com.mojang.blaze3d.platform.cursor.CursorTypes;
 import java.util.Objects;
 
+import com.skniro.industrial_elixir.IndustrialElixir;
 import com.skniro.industrial_elixir.screen.handler.machine.VendorMachineScreenHandler;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
@@ -11,7 +12,6 @@ import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.protocol.game.ServerboundSelectTradePacket;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.npc.villager.VillagerData;
@@ -19,7 +19,6 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.item.trading.MerchantOffers;
-
 
 public class VendorMachineScreen extends AbstractContainerScreen<VendorMachineScreenHandler> {
     private static final Identifier OUT_OF_STOCK_SPRITE = Identifier.withDefaultNamespace("container/villager/out_of_stock");
@@ -47,9 +46,7 @@ public class VendorMachineScreen extends AbstractContainerScreen<VendorMachineSc
     private void postButtonClick() {
         (this.menu).setSelectionHint(this.shopItem);
         (this.menu).tryMoveItems(this.shopItem);
-        this.minecraft.getConnection().send(
-                new ServerboundSelectTradePacket(this.shopItem)
-        );
+        this.minecraft.gameMode.handleInventoryButtonClick(this.menu.containerId, this.shopItem);
     }
 
     protected void init() {
@@ -71,7 +68,13 @@ public class VendorMachineScreen extends AbstractContainerScreen<VendorMachineSc
 
     }
 
-    protected void extractLabels(final GuiGraphicsExtractor graphics, final int xm, final int ym) {
+    protected void extractLabels(GuiGraphicsExtractor graphics) {
+
+
+        int xm = graphics.mouseX();
+
+
+        int ym = graphics.mouseY();
         int traderLevel = (this.menu).getTraderLevel();
         if (traderLevel > 0 && traderLevel <= 5 && (this.menu).showProgressBar()) {
             Component titleAndLevel = Component.translatable("merchant.title", new Object[]{this.title, Component.translatable("merchant.level." + traderLevel)});
@@ -87,8 +90,17 @@ public class VendorMachineScreen extends AbstractContainerScreen<VendorMachineSc
         graphics.text(this.font, TRADES_LABEL, 5 - textWidth / 2 + 48, 6, -12566464, false);
     }
 
-    public void extractBackground(final GuiGraphicsExtractor graphics, final int mouseX, final int mouseY, final float a) {
-        super.extractBackground(graphics, mouseX, mouseY, a);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+
+
+        int mouseX = graphics.mouseX();
+
+
+        int mouseY = graphics.mouseY();
+
+
+        float a = graphics.partialTicks();
+        super.extractBackground(graphics);
         int xo = (this.width - this.imageWidth) / 2;
         int yo = (this.height - this.imageHeight) / 2;
         graphics.blit(GuiPipeline.TEXTURED, VILLAGER_LOCATION, xo, yo, 0.0F, 0.0F, this.imageWidth, this.imageHeight, 512, 256);
@@ -151,8 +163,10 @@ public class VendorMachineScreen extends AbstractContainerScreen<VendorMachineSc
 
     }
 
-    public void extractContents(final GuiGraphicsExtractor graphics, final int mouseX, final int mouseY, final float a) {
-        super.extractContents(graphics, mouseX, mouseY, a);
+    public void extractContents(final GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
+        super.extractContents(graphics);
         MerchantOffers offers = this.menu.getOffers();
 /*        IndustrialElixir.LOGGER.info(
                 "CLIENT MERCHANT OFFERS = "
@@ -199,11 +213,11 @@ public class VendorMachineScreen extends AbstractContainerScreen<VendorMachineSc
             }
 
             for(TradeOfferButton button : this.tradeOfferButtons) {
-                if (button.isHoveredOrFocused()) {
+                if (button.isHovered() || button.isFocused()) {
                     button.extractToolTip(graphics, mouseX, mouseY);
                 }
 
-                button.visible = button.index < (this.menu).getOffers().size();
+                button.setVisible(button.index < (this.menu).getOffers().size());
             }
         }
 
@@ -241,7 +255,7 @@ public class VendorMachineScreen extends AbstractContainerScreen<VendorMachineSc
             int numberOfOffers = (this.menu).getOffers().size();
             if (this.canScroll(numberOfOffers)) {
                 int maxScrollOff = numberOfOffers - 7;
-                this.scrollOff = Mth.clamp((int)((double)this.scrollOff - scrollY), 0, maxScrollOff);
+                this.scrollOff = Math.clamp((int)((double)this.scrollOff - scrollY), 0, maxScrollOff);
             }
 
             return true;
@@ -256,7 +270,7 @@ public class VendorMachineScreen extends AbstractContainerScreen<VendorMachineSc
             int maxScrollOff = numberOfOffers - 7;
             float scrolling = ((float)event.y() - (float)fullScrollTopPos - 13.5F) / ((float)(fullScrollBottomPos - fullScrollTopPos) - 27.0F);
             scrolling = scrolling * (float)maxScrollOff + 0.5F;
-            this.scrollOff = Mth.clamp((int)scrolling, 0, maxScrollOff);
+            this.scrollOff = Math.clamp((int)scrolling, 0, maxScrollOff);
             return true;
         } else {
             return super.mouseDragged(event, dx, dy);
@@ -277,8 +291,6 @@ public class VendorMachineScreen extends AbstractContainerScreen<VendorMachineSc
         this.isDragging = false;
         return super.mouseReleased(event);
     }
-
-    
     private class TradeOfferButton extends Button.Plain {
         final int index;
 

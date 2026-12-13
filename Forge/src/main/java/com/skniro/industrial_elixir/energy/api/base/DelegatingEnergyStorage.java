@@ -1,8 +1,8 @@
 package com.skniro.industrial_elixir.energy.api.base;
 
 import com.skniro.industrial_elixir.energy.api.EnergyStorage;
-import net.neoforged.neoforge.transfer.TransferPreconditions;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import com.skniro.industrial_elixir.api.transfer.TransferPreconditions;
+import com.skniro.industrial_elixir.api.transfer.transaction.TransactionContext;
 import org.jetbrains.annotations.Nullable;
 
 

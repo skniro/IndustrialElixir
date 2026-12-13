@@ -2,11 +2,11 @@ package com.skniro.industrial_elixir.api.fluid;
 
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.TransferPreconditions;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
-import net.neoforged.neoforge.transfer.transaction.SnapshotJournal;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import com.skniro.industrial_elixir.api.transfer.ResourceHandler;
+import com.skniro.industrial_elixir.api.transfer.TransferPreconditions;
+import com.skniro.industrial_elixir.api.transfer.fluid.FluidResource;
+import com.skniro.industrial_elixir.api.transfer.transaction.SnapshotJournal;
+import com.skniro.industrial_elixir.api.transfer.transaction.TransactionContext;
 
 import java.util.Objects;
 

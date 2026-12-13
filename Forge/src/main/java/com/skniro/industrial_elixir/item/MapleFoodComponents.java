@@ -20,16 +20,16 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.Consumables;
 import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
 import net.minecraft.world.level.block.Block;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.registries.DeferredItem;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraftforge.eventbus.api.bus.BusGroup;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.RegistryObject;
 
 import java.util.List;
 import java.util.function.Function;
 import java.util.function.Supplier;
 
 public class MapleFoodComponents {
-    public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(IndustrialElixir.MOD_ID);
+    public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(BuiltInRegistries.ITEM.key(), IndustrialElixir.MOD_ID);
 
     public static final Supplier<Item> Coffee_Beans = registerItem("coffee_beans",
             createBlockItemWithUniqueName(GeneralBlocks.Coffee_Block),
@@ -152,9 +152,8 @@ public class MapleFoodComponents {
         });
     }
 
-    private static <T extends Item> DeferredItem<T> registerItem(String name, Function<Item.Properties, ? extends T> item, Item.Properties properties) {
-        DeferredItem<T> toReturn = ITEMS.registerItem(name, item, ()->  properties.setId(ResourceKey.create(Registries.ITEM, Helper.id(name))));
-        return toReturn;
+    private static <T extends Item> RegistryObject<T> registerItem(String name, Function<Item.Properties, ? extends T> item, Item.Properties properties) {
+        return ITEMS.register(name, () -> item.apply(properties.setId(ResourceKey.create(Registries.ITEM, Helper.id(name)))));
     }
 
     private static <T extends Item> Supplier<Item> registerItemDeferred(String name, Function<Item.Properties, ? extends T> item, Supplier<Item.Properties> propertiesSupplier) {
@@ -171,7 +170,7 @@ public class MapleFoodComponents {
     }
 
 
-    public static void registerMapleFoodItems(IEventBus eventBus) {
+    public static void registerMapleFoodItems(BusGroup eventBus) {
         IndustrialElixir.LOGGER.info("Registering Maple Food Items for " + IndustrialElixir.MOD_ID);
         ITEMS.register(eventBus);
     }

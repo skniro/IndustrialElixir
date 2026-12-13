@@ -1,9 +1,9 @@
 package com.skniro.industrial_elixir.energy.heat.api;
 
-import net.neoforged.neoforge.transfer.TransferPreconditions;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import com.skniro.industrial_elixir.api.transfer.TransferPreconditions;
+import com.skniro.industrial_elixir.api.transfer.access.ItemAccess;
+import com.skniro.industrial_elixir.api.transfer.transaction.Transaction;
+import com.skniro.industrial_elixir.api.transfer.transaction.TransactionContext;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
 
@@ -56,7 +56,7 @@ public class HeatStorageUtil {
 	 * This can typically be used for inventories or slots that want to accept Heat storages only.
 	 */
 	public static boolean isHeatStorage(ItemStack stack) {
-		return stack.getCapability(HeatStorage.ITEM, ItemAccess.forStack(stack)) != null;
+		return HeatStorage.ITEM.getCapability(stack, ItemAccess.forStack(stack)) != null;
 	}
 
 	private HeatStorageUtil() {

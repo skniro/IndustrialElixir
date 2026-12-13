@@ -19,7 +19,7 @@ import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
+import com.skniro.industrial_elixir.api.transfer.fluid.FluidResource;
 import org.jetbrains.annotations.Nullable;
 
 import java.lang.reflect.Method;
@@ -175,10 +175,10 @@ public class FluidTankRenderer implements BlockEntityRenderer<FluidTankBlockEnti
     private static int resolveColor(FluidResource variant) {
         Fluid fluid = variant.getFluid();
         // 回退到硬编码的颜色
-        if (fluid == Fluids.LAVA || fluid == Fluids.FLOWING_LAVA) {
+        if (fluid == Fluids.LAVA) {
             return 0xFFFFA000;
         }
-        if (fluid == Fluids.WATER || fluid == Fluids.FLOWING_WATER) {
+        if (fluid == Fluids.WATER) {
             return 0xFF3F76E4;
         }
         return 0xFFFFFFFF;

@@ -7,6 +7,7 @@ import java.util.Map;
 import com.skniro.industrial_elixir.block.entity.pipe.FluidPipeBlockEntity;
 import com.skniro.industrial_elixir.block.entity.pipe.PipeExtractDirectionController;
 
+import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
@@ -138,19 +139,19 @@ public abstract class PipeBlock extends BaseEntityBlock implements SimpleWaterlo
     }
 
     @Override
-    public boolean canPlaceLiquid(LivingEntity player, BlockGetter view, BlockPos pos, BlockState state, Fluid fluid) {
-        return !state.getValue(COVERED) && SimpleWaterloggedBlock.super.canPlaceLiquid(player, view, pos, state, fluid);
+    public boolean canPlaceLiquid(LivingEntity player, BlockGetter view, BlockPos pos, BlockState state, FluidState fluidState) {
+        return !state.getValue(COVERED) && SimpleWaterloggedBlock.super.canPlaceLiquid(player, view, pos, state, fluidState);
     }
 
     @Override
     public FluidState getFluidState(BlockState state) {
         return state.getValue(WATERLOGGED)
-                ? Fluids.WATER.getSource(false)
+                ? Fluids.WATER.getSource()
                 : super.getFluidState(state);
     }
 
     @Override
-    public BlockState getAppearance(BlockState state, BlockAndLightGetter view, BlockPos pos,
+    public BlockState getAppearance(BlockState state, BlockAndTintGetter view, BlockPos pos,
                                     Direction side, @Nullable BlockState sourceState, @Nullable BlockPos sourcePos) {
 
         if (state.getValue(COVERED)) {
@@ -167,11 +168,6 @@ public abstract class PipeBlock extends BaseEntityBlock implements SimpleWaterlo
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(EAST, WEST, NORTH, SOUTH, UP, DOWN, WATERLOGGED, COVERED);
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        throw new IllegalStateException("PipeBlock does not support getCodec!");
     }
 
     // =========================

@@ -6,7 +6,7 @@ import com.skniro.industrial_elixir.recipe.AlchemyRecipeType;
 import com.skniro.industrial_elixir.recipe.machine.AbstractMachineCraftingRecipe;
 import com.skniro.industrial_elixir.recipe.machine.MolecularTransformerCraftingRecipe;
 import com.skniro.industrial_elixir.screen.handler.machine.MolecularTransformerScreenHandler;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
+import com.skniro.industrial_elixir.api.transfer.transaction.Transaction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;

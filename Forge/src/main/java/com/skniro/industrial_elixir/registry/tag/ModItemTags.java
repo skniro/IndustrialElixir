@@ -17,6 +17,7 @@ public final class ModItemTags {
     public static final TagKey<Item> REPAIRS_BRONZE_ARMOR = of("repairs_bronze_armor");
     public static final TagKey<Item> BRONZE_TOOL_MATERIALS = of("bronze_tool_materials");
     public static final TagKey<Item> Diamond = of("diamond");
+    public static final TagKey<Item> NEVER_REPAIR = of("never_repair");
 
     private ModItemTags() {
     }

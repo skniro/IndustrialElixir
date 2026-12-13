@@ -36,7 +36,13 @@ public class GeneratorWindMillScreen extends AbstractContainerScreen<GeneratorWi
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor context, int mouseX, int mouseY, float partialTicks) {
+    public void extractBackground(GuiGraphicsExtractor context) {
+
+        int mouseX = context.mouseX();
+
+        int mouseY = context.mouseY();
+
+        float partialTicks = context.partialTicks();
         int x = (width - imageWidth) / 2;
         int y = (height - imageHeight) / 2;
 
@@ -46,9 +52,14 @@ public class GeneratorWindMillScreen extends AbstractContainerScreen<GeneratorWi
 
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor context , int mouseX, int mouseY, float delta) {
-        extractBackground(context, mouseX, mouseY, delta);
-        super.extractRenderState(context, mouseX, mouseY, delta);
-        extractTooltip(context, mouseX, mouseY);
+    public void extractRenderState(GuiGraphicsExtractor context) {
+
+        int mouseX = context.mouseX();
+
+        int mouseY = context.mouseY();
+
+        float delta = context.partialTicks();
+        extractBackground(context);
+        super.extractRenderState(context);
     }
 }

@@ -12,7 +12,7 @@ import com.skniro.industrial_elixir.item.init.ReactorComponentItem;
 import com.skniro.industrial_elixir.registry.tag.ModItemTags;
 import com.skniro.industrial_elixir.screen.handler.generator.NuclearReactorScreenHandler;
 import net.minecraft.world.MenuProvider;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
+import com.skniro.industrial_elixir.api.transfer.transaction.Transaction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderGetter;
@@ -438,6 +438,7 @@ public class NuclearReactorBlockEntity extends BlockEntity implements MenuProvid
     public Packet<ClientGamePacketListener> getUpdatePacket() {
         return ClientboundBlockEntityDataPacket.create(this);
     }
+
 
     @Override
     public CompoundTag getUpdateTag(HolderGetter.Provider registryLookup) {

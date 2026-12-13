@@ -38,10 +38,10 @@ public class ReplicatorScreenHandler extends AbstractContainerMenu {
         // Same layout as BrewReactor, but slot 1 = crystal, removing slot 9 second input
 
         // Slot 0: Fluid container input (bucket/cell with UU matter)
-        this.addSlot(new Slot(inventory, 0, 8, 58));
+        this.addSlot(new Slot(inventory, 0, 8, 58, Slot.Section.CONTAINER));
 
         // Slot 1: Pattern Storage Crystal (replaces BrewReactor's material input)
-        this.addSlot(new Slot(inventory, 1, 53, 21) {
+        this.addSlot(new Slot(inventory, 1, 53, 21, Slot.Section.CONTAINER) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return stack.is(GrowableOresItems.PATTERN_STORAGE_CRYSTAL.get());
@@ -59,7 +59,7 @@ public class ReplicatorScreenHandler extends AbstractContainerMenu {
         this.addSlot(new BatteryFuelSlot(inventory, 3, 131, 63, this.blockEntity.getEnergyTier()));
 
         // Slot 8: Empty fluid container return (like BrewReactor)
-        this.addSlot(new Slot(inventory, 8, 26, 58));
+        this.addSlot(new Slot(inventory, 8, 26, 58, Slot.Section.CONTAINER));
 
         addBasic(inventory, playerInventory, delegate);
     }
@@ -137,14 +137,14 @@ public class ReplicatorScreenHandler extends AbstractContainerMenu {
     private void addPlayerInventory(Inventory playerInventory) {
         for (int i = 0; i < 3; ++i) {
             for (int l = 0; l < 9; ++l) {
-                this.addSlot(new Slot(playerInventory, l + i * 9 + 9, 8 + l * 18, 84 + i * 18));
+                this.addSlot(new Slot(playerInventory, l + i * 9 + 9, 8 + l * 18, 84 + i * 18, Slot.Section.INVENTORY));
             }
         }
     }
 
     private void addPlayerHotbar(Inventory playerInventory) {
         for (int i = 0; i < 9; ++i) {
-            this.addSlot(new Slot(playerInventory, i, 8 + i * 18, 142));
+            this.addSlot(new Slot(playerInventory, i, 8 + i * 18, 142, Slot.Section.HOTBAR));
         }
     }
 }

@@ -11,14 +11,14 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraftforge.eventbus.api.bus.BusGroup;
+import net.minecraftforge.registries.DeferredRegister;
 
 import java.util.function.Function;
 import java.util.function.Supplier;
 
 public class IndustrialElixirFluidBlocks {
-    public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(BuiltInRegistries.BLOCK, IndustrialElixir.MOD_ID);
+    public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(BuiltInRegistries.BLOCK.key(), IndustrialElixir.MOD_ID);
 
     public static final Supplier<Block> Hot_Spring_BLOCK = registerBlockWithoutItem( "hot_spring_block",
                                                          (settings)-> new MapleHotSpringFluidBlock(IndustrialElixirFluids.STILL_Hot_Spring.get(), settings), BlockBehaviour.Properties.ofFullCopy(Blocks.WATER).lightLevel((state)->{return 7;}));
@@ -37,7 +37,7 @@ public class IndustrialElixirFluidBlocks {
         return register;
     }
 
-    public static void registerFluidBlocks(IEventBus eventBus) {
+    public static void registerFluidBlocks(BusGroup eventBus) {
         IndustrialElixir.LOGGER.info("Registering Industrial Elixir Fluid Blocks for " + IndustrialElixir.MOD_ID);
         BLOCKS.register(eventBus);
     }

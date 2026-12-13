@@ -15,8 +15,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.equipment.ArmorMaterial;
 import net.minecraft.world.item.equipment.ArmorType;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import com.skniro.industrial_elixir.api.capabilities.RegisterCapabilitiesEvent;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.LinkedHashSet;
@@ -26,7 +25,7 @@ public class ElectricJetpackItem extends Item implements SimpleEnergyItem, Tiere
 
     private static final long CAPACITY = 300000;
     private static final TooltipDisplay UNBREAKABLE_HIDE = new TooltipDisplay(
-            false, new LinkedHashSet<>(Set.of(DataComponents.UNBREAKABLE))
+            false, false, new LinkedHashSet<>(Set.of(DataComponents.UNBREAKABLE))
     );
 
     private final EnergyTier energyTier;

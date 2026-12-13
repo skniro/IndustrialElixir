@@ -10,7 +10,7 @@ import com.skniro.industrial_elixir.recipe.AlchemyRecipeType;
 import com.skniro.industrial_elixir.recipe.machine.AbstractMachineCraftingRecipe;
 import com.skniro.industrial_elixir.recipe.machine.HeatCentrifugeCraftingRecipe;
 import com.skniro.industrial_elixir.screen.handler.machine.HeatCentrifugeScreenHandler;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
+import com.skniro.industrial_elixir.api.transfer.transaction.Transaction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import com.skniro.industrial_elixir.init.FurnitureStrings;

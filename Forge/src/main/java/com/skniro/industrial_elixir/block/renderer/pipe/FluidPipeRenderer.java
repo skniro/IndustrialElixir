@@ -79,10 +79,10 @@ public class FluidPipeRenderer implements BlockEntityRenderer<FluidPipeBlockEnti
     }
 
     private static ItemStack getFluidDisplayStack(Fluid fluid) {
-        if (fluid.isSame(Fluids.WATER) || fluid.isSame(Fluids.FLOWING_WATER)) {
+        if (fluid == Fluids.WATER) {
             return new ItemStack(Items.STAINED_GLASS.lightBlue());
         }
-        if (fluid.isSame(Fluids.LAVA) || fluid.isSame(Fluids.FLOWING_LAVA)) {
+        if (fluid == Fluids.LAVA) {
             return new ItemStack(Items.STAINED_GLASS.orange());
         }
         return new ItemStack(Items.STAINED_GLASS.cyan());

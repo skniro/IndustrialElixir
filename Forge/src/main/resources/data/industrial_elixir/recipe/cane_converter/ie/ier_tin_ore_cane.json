@@ -1,7 +1,7 @@
 {
     "fabric:load_conditions": [],
     "forge:conditions": [],
-    "forge:conditions": [],
+    "neoforge:conditions": [],
     "type": "industrial_elixir:cane_converter",
     "ingredient": "industrial_elixir:ier_tin_ore_cane",
     "result": {

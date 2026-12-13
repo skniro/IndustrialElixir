@@ -17,9 +17,9 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
-import net.neoforged.neoforge.transfer.TransferPreconditions;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
+import com.skniro.industrial_elixir.api.transfer.TransferPreconditions;
+import com.skniro.industrial_elixir.api.transfer.access.ItemAccess;
+import com.skniro.industrial_elixir.api.transfer.fluid.FluidResource;
 
 public class FluidCellItem extends Item {
     public static final int CAPACITY_MB = 1000;

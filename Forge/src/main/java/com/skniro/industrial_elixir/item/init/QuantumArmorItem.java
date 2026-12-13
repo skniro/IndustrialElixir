@@ -6,8 +6,7 @@ import com.skniro.industrial_elixir.energy.api.EnergyStorage;
 import com.skniro.industrial_elixir.energy.api.base.SimpleEnergyItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import com.skniro.industrial_elixir.api.capabilities.RegisterCapabilitiesEvent;
 
 public class QuantumArmorItem extends Item implements SimpleEnergyItem, TieredEnergyItem {
     private EnergyTier energyTier;

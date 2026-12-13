@@ -15,12 +15,12 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration;
+import net.minecraft.world.level.levelgen.feature.TreeFeature;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacer;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.StraightTrunkPlacer;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacerType;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraftforge.eventbus.api.bus.BusGroup;
+import net.minecraftforge.registries.DeferredRegister;
 
 public class RubberTrunkPlacer extends StraightTrunkPlacer {
     public static final MapCodec<RubberTrunkPlacer> CODEC = RecordCodecBuilder.mapCodec(instance ->
@@ -35,7 +35,7 @@ public class RubberTrunkPlacer extends StraightTrunkPlacer {
     public static final TrunkPlacerType<RubberTrunkPlacer> TYPE = new TrunkPlacerType<>(CODEC);
 
     private static final DeferredRegister<TrunkPlacerType<?>> TRUNK_PLACER_TYPES =
-            DeferredRegister.create(BuiltInRegistries.TRUNK_PLACER_TYPE, IndustrialElixir.MOD_ID);
+            DeferredRegister.create(BuiltInRegistries.TRUNK_PLACER_TYPE.key(), IndustrialElixir.MOD_ID);
 
     private final BlockState blockState;
     private final float extraChance;
@@ -46,7 +46,7 @@ public class RubberTrunkPlacer extends StraightTrunkPlacer {
         this.extraChance = extraChance;
     }
 
-    public static void registerTrunkPlacerType(IEventBus eventBus) {
+    public static void registerTrunkPlacerType(BusGroup eventBus) {
         TRUNK_PLACER_TYPES.register("rubber_trunk_placer", () -> TYPE);
         TRUNK_PLACER_TYPES.register(eventBus);
     }
@@ -57,7 +57,7 @@ public class RubberTrunkPlacer extends StraightTrunkPlacer {
     }
 
     @Override
-    public List<FoliagePlacer.FoliageAttachment> placeTrunk(WorldGenLevel world, BiConsumer<BlockPos, BlockState> replacer, RandomSource random, int height, BlockPos startPos, TreeConfiguration config) {
+    public List<FoliagePlacer.FoliageAttachment> placeTrunk(WorldGenLevel world, BiConsumer<BlockPos, BlockState> replacer, RandomSource random, int height, BlockPos startPos, TreeFeature config) {
         BlockState rubberRubberState = blockState.setValue(RotatedPillarBlock.AXIS, Direction.Axis.Y).setValue(LogCropBlock.AGE, 2);
         BlockState normalLogState = GeneralBlocks.Rubber_LOG.get().defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.Y);
 

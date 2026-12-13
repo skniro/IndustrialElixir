@@ -9,11 +9,11 @@ import com.skniro.industrial_elixir.energy.heat.api.base.SimpleSidedHeatContaine
 import com.skniro.industrial_elixir.energy.heat.impl.EmptyHeatStorage;
 import com.skniro.industrial_elixir.energy.heat.impl.HeatImpl;
 import com.skniro.industrial_elixir.energy.heat.impl.SimpleItemHeatStorageImpl;
-import net.neoforged.neoforge.capabilities.BlockCapability;
-import net.neoforged.neoforge.capabilities.ItemCapability;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import com.skniro.industrial_elixir.api.capabilities.BlockCapability;
+import com.skniro.industrial_elixir.api.capabilities.ItemCapability;
+import com.skniro.industrial_elixir.api.transfer.access.ItemAccess;
+import com.skniro.industrial_elixir.api.transfer.transaction.Transaction;
+import com.skniro.industrial_elixir.api.transfer.transaction.TransactionContext;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.resources.Identifier;

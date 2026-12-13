@@ -100,7 +100,7 @@ public abstract class AbstractMachineblock extends BaseEntityBlock implements Ti
         if (!world.isClientSide()) {
             BlockEntity entity = world.getBlockEntity(pos);
             if (entity instanceof BasePowerBlockBlockEntity abstractMachineEntity) {
-                ((ServerPlayer) player).openMenu(new SimpleMenuProvider(abstractMachineEntity, abstractMachineEntity.getDisplayName()), pos);
+                ((net.minecraft.server.level.ServerPlayer) player).openMenu(abstractMachineEntity, pos);
             }
         }
         return InteractionResult.SUCCESS;

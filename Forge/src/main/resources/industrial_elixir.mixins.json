@@ -2,9 +2,8 @@
   "required": true,
   "minVersion": "0.8",
   "package": "com.skniro.industrial_elixir.mixin",
-  "compatibilityLevel": "JAVA_25",
+  "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "SignTypeAccessor",
     "BlockEntityTypeMixin",
     "FurnaceSpeedMixin",
     "ItemTooltipMixin"

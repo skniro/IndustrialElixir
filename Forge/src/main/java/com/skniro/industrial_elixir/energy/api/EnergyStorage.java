@@ -3,11 +3,15 @@ package com.skniro.industrial_elixir.energy.api;
 import com.skniro.industrial_elixir.IndustrialElixir;
 import com.skniro.industrial_elixir.energy.impl.EmptyEnergyStorage;
 import com.skniro.industrial_elixir.energy.impl.EnergyImpl;
-
+import com.skniro.industrial_elixir.api.capabilities.BlockCapability;
+import com.skniro.industrial_elixir.api.capabilities.ItemCapability;
+import com.skniro.industrial_elixir.api.transfer.access.ItemAccess;
+import com.skniro.industrial_elixir.api.transfer.transaction.Transaction;
+import com.skniro.industrial_elixir.api.transfer.transaction.TransactionContext;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.resources.Identifier;
-
+import com.skniro.industrial_elixir.api.transfer.energy.EnergyHandler;
 import org.jetbrains.annotations.Nullable;
 
 

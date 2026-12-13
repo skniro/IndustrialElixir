@@ -21,11 +21,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 
 public class IronFurnaceBlock extends AbstractFurnaceBlock {
-    public static final MapCodec<IronFurnaceBlock> CODEC = simpleCodec(IronFurnaceBlock::new);
-
-    public MapCodec<IronFurnaceBlock> codec() {
-        return CODEC;
-    }
 
     public IronFurnaceBlock(Properties settings) {
         super(settings);
@@ -43,7 +38,7 @@ public class IronFurnaceBlock extends AbstractFurnaceBlock {
     protected void openContainer(Level world, BlockPos pos, Player player) {
         BlockEntity blockEntity = world.getBlockEntity(pos);
         if (blockEntity instanceof IronFurnaceBlockEntity) {
-            player.openMenu((MenuProvider)blockEntity);
+            ((net.minecraft.server.level.ServerPlayer) player).openMenu((MenuProvider)blockEntity);
             player.awardStat(Stats.INTERACT_WITH_FURNACE);
         }
 

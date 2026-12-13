@@ -18,15 +18,15 @@ import net.minecraft.world.level.block.WallSignBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraftforge.eventbus.api.bus.BusGroup;
+import net.minecraftforge.registries.DeferredRegister;
 
 import java.util.function.Function;
 import java.util.function.Supplier;
 
 public class MapleSignBlocks {
-    public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(BuiltInRegistries.BLOCK, IndustrialElixir.MOD_ID);
-    public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(BuiltInRegistries.ITEM, IndustrialElixir.MOD_ID);
+    public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(BuiltInRegistries.BLOCK.key(), IndustrialElixir.MOD_ID);
+    public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(BuiltInRegistries.ITEM.key(), IndustrialElixir.MOD_ID);
 
     public static final Supplier<Block> Rubber_SIGN = registerBlockWithoutItemDeferred("rubber_sign",(settings)-> new StandingSignBlock(MapleSignTypes.Rubber, settings),() -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).forceSolidOn().instrument(NoteBlockInstrument.BASS).noCollision().strength(1.0F).ignitedByLava());
     public static final Supplier<Block> Rubber_WALL_SIGN = registerBlockWithoutItemDeferred("rubber_wall_sign",(settings)-> new WallSignBlock(MapleSignTypes.Rubber, settings),() -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).forceSolidOn().instrument(NoteBlockInstrument.BASS).noCollision().strength(1.0F).ignitedByLava().overrideLootTable((Rubber_SIGN.get().getLootTable())));
@@ -64,7 +64,7 @@ public class MapleSignBlocks {
         return bSupplier;
     }
 
-    public static void registerMapleSignBlocks(IEventBus eventBus) {
+    public static void registerMapleSignBlocks(BusGroup eventBus) {
         IndustrialElixir.LOGGER.debug("Registering MapleSignBlocks for " + IndustrialElixir.MOD_ID);
         ITEMS.register(eventBus);
         BLOCKS.register(eventBus);

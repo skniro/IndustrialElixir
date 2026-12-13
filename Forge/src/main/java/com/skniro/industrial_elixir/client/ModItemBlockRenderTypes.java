@@ -9,7 +9,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FlowingFluid;
-import net.neoforged.neoforge.client.loading.ClientModLoader;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -61,7 +60,6 @@ public class ModItemBlockRenderTypes {
 
 
     private static void checkClientLoading() {
-        Preconditions.checkState(ClientModLoader.areRegistriesLoaded(), "Render layers can only be set during client loading! This should ideally be done from `FMLClientSetupEvent`.");
     }
 
     public static void setRenderLayer(FlowingFluid flowingFluid, ChunkSectionLayer renderLayer4) {

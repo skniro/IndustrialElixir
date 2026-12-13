@@ -26,10 +26,9 @@ import com.skniro.industrial_elixir.world.gamerules.MapleGameRules;
 import com.skniro.industrial_elixir.world.gen.trunk.RubberTrunkPlacer;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.Item;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import net.minecraftforge.eventbus.api.bus.BusGroup;
+import com.skniro.industrial_elixir.api.capabilities.Capabilities;
+import com.skniro.industrial_elixir.api.capabilities.RegisterCapabilitiesEvent;
 
 import java.util.List;
 import java.util.Locale;
@@ -38,7 +37,7 @@ import java.util.Locale;
 public class  ModContent {
 
 
-    public static void registerItem(IEventBus eventBus) {
+    public static void registerItem(BusGroup eventBus) {
         GrowableOresItems.shield_item(eventBus);
         AdvancedItems.registerAdvancedItem(eventBus);
         MapleArmorItems.registerMapleArmorItems(eventBus);
@@ -47,7 +46,7 @@ public class  ModContent {
         IndustrialElixirPotions.registerPotions(eventBus);
     }
 
-    public static void registerBlock(IEventBus eventBus) {
+    public static void registerBlock(BusGroup eventBus) {
         GrowableICOresBlocks.registerModBlocks(eventBus);
         GrowableOresBlocks.registerGrowableOresBlocks(eventBus);
         AlchemyRecipeType.registerRecipes(eventBus);
@@ -57,30 +56,30 @@ public class  ModContent {
         MapleSignBlocks.registerMapleSignBlocks(eventBus);
     }
 
-    public static void registerFluids(IEventBus eventBus) {
+    public static void registerFluids(BusGroup eventBus) {
         MapleFluidTypes.register(eventBus);
         IndustrialElixirFluids.registerFluids(eventBus);
         IndustrialElixirFluidItems.registerFluidItems(eventBus);
         IndustrialElixirFluidBlocks.registerFluidBlocks(eventBus);
     }
 
-    public static void CreativeTab(IEventBus eventBus) {
+    public static void CreativeTab(BusGroup eventBus) {
         ModCreativeTab.register(eventBus);
     }
 
-    public static void registerEntity(IEventBus eventBus) {
+    public static void registerEntity(BusGroup eventBus) {
         MapleEntityType.registerMapleEntityType(eventBus);
     }
 
-    public static void WorldGen(IEventBus eventBus) {
+    public static void WorldGen(BusGroup eventBus) {
         RubberTrunkPlacer.registerTrunkPlacerType(eventBus);
     }
 
-    public static void registerCommand(IEventBus eventBus) {
+    public static void registerCommand(BusGroup eventBus) {
         MapleGameRules.maplegamerule(eventBus);
     }
 
-    public static void registerOthers(IEventBus eventBus) {
+    public static void registerOthers(BusGroup eventBus) {
         MapleParticleTypes.registerParticleTypes(eventBus);
     }
 
@@ -102,7 +101,6 @@ public class  ModContent {
         );
     }
 
-    @SubscribeEvent
     public static void FluidCellinit(RegisterCapabilitiesEvent event) {
         List<Item> items = BuiltInRegistries.ITEM.stream().filter(item -> item instanceof FluidCellItem).toList();
         event.registerItem(Capabilities.Fluid.ITEM, (stack, ctx) -> {

@@ -26,16 +26,16 @@ import com.skniro.industrial_elixir.screen.handler.machine.heat.ModBlastFurnaceS
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
-import net.neoforged.neoforge.network.IContainerFactory;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraftforge.common.extensions.IForgeMenuType;
+import net.minecraftforge.eventbus.api.bus.BusGroup;
+import net.minecraftforge.network.IContainerFactory;
+import net.minecraftforge.registries.DeferredRegister;
 
 import java.util.function.Supplier;
 
 public class AlchemyScreenHandlerType {
     public static final DeferredRegister<MenuType<?>> MENUS =
-            DeferredRegister.create(BuiltInRegistries.MENU, IndustrialElixir.MOD_ID);
+            DeferredRegister.create(BuiltInRegistries.MENU.key(), IndustrialElixir.MOD_ID);
 
     public static final Supplier<MenuType<AlchemyBlockScreenHandler>> ALCHEMY =
             registerBlockEntityMenu("cane_converter_screen_handler", AlchemyBlockScreenHandler::new);
@@ -135,15 +135,15 @@ public class AlchemyScreenHandlerType {
 
     private static <T extends AbstractContainerMenu> Supplier<MenuType<T>> registerBlockEntityMenu(String name,
                                                                                                     IContainerFactory<T> factory) {
-        return MENUS.register(name, () -> IMenuTypeExtension.create(factory));
+        return MENUS.register(name, () -> IForgeMenuType.create(factory));
     }
 
     private static <T extends AbstractContainerMenu> Supplier<MenuType<T>> registerMenuType(String name,
                                                                                             IContainerFactory<T> factory) {
-        return MENUS.register(name, () -> IMenuTypeExtension.create(factory));
+        return MENUS.register(name, () -> IForgeMenuType.create(factory));
     }
 
-    public static void registeralchemyscreenhandlertype(IEventBus eventBus) {
+    public static void registeralchemyscreenhandlertype(BusGroup eventBus) {
         IndustrialElixir.LOGGER.info("Registering ScreenHandlerType for " + IndustrialElixir.MOD_ID);
         MENUS.register(eventBus);
     }

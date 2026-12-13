@@ -1,9 +1,9 @@
 package com.skniro.industrial_elixir.energy.heat.api.base;
 
 import com.skniro.industrial_elixir.energy.heat.api.HeatStorage;
-import net.neoforged.neoforge.transfer.TransferPreconditions;
-import net.neoforged.neoforge.transfer.transaction.SnapshotJournal;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import com.skniro.industrial_elixir.api.transfer.TransferPreconditions;
+import com.skniro.industrial_elixir.api.transfer.transaction.SnapshotJournal;
+import com.skniro.industrial_elixir.api.transfer.transaction.TransactionContext;
 import net.minecraft.core.Direction;
 import org.jetbrains.annotations.Nullable;
 // CREDIT: https://github.com/TechReborn/energy

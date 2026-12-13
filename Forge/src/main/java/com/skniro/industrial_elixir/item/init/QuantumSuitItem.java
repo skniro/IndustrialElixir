@@ -27,8 +27,7 @@ import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import com.skniro.industrial_elixir.api.capabilities.RegisterCapabilitiesEvent;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.LinkedHashSet;
@@ -459,11 +458,11 @@ public class QuantumSuitItem extends Item implements SimpleEnergyItem, TieredEne
 
         if (storage.tryUseEnergy(boots, BOOST_JUMP_COST)) {
             player.setDeltaMovement(player.getDeltaMovement().x(), BOOST_JUMP_VELOCITY, player.getDeltaMovement().z());
-            player.hurtMarked = true;
+            player.syncVelocity = true;
         }
     }
 
     public static TooltipDisplay UNBREAKABLE_HIDE = new TooltipDisplay(
-            false, new LinkedHashSet<>(Set.of(DataComponents.UNBREAKABLE))
+            false, false, new LinkedHashSet<>(Set.of(DataComponents.UNBREAKABLE))
     );
 }

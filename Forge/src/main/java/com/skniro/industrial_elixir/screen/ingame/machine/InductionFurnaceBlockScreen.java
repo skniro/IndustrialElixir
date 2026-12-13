@@ -13,7 +13,6 @@ import net.minecraft.world.entity.player.Inventory;
 import java.util.List;
 import java.util.Optional;
 
-
 public class InductionFurnaceBlockScreen extends AbstractContainerScreen<InductionFurnaceScreenHandler> {
     private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(IndustrialElixir.MOD_ID, "textures/gui/container/machine/inductionfurnace.png");
 
@@ -33,7 +32,7 @@ public class InductionFurnaceBlockScreen extends AbstractContainerScreen<Inducti
 
     private void renderEnergyAreaTooltips(GuiGraphicsExtractor context, int pMouseX, int pMouseY, int x, int y) {
         if (isMouseAboveArea(pMouseX, pMouseY, x, y, 15, 32, 13, 13)) {
-            context.setTooltipForNextFrame(this.getFont(),
+            context.setTooltipForNextFrame(this.font,
                     List.of(Component.literal(menu.blockEntity.energyContainer.getSideStorage(null).getAmount() + " / " + menu.blockEntity.energyContainer.getSideStorage(null).getCapacity() + " E")),
                     Optional.empty(), pMouseX, pMouseY);
         }
@@ -44,7 +43,11 @@ public class InductionFurnaceBlockScreen extends AbstractContainerScreen<Inducti
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor context, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor context) {
+
+        int mouseX = context.mouseX();
+
+        int mouseY = context.mouseY();
         int x = (width - imageWidth) / 2;
         int y = (height - imageHeight) / 2;
 
@@ -55,7 +58,13 @@ public class InductionFurnaceBlockScreen extends AbstractContainerScreen<Inducti
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor context, int mouseX, int mouseY, float partialTicks) {
+    public void extractBackground(GuiGraphicsExtractor context) {
+
+        int mouseX = context.mouseX();
+
+        int mouseY = context.mouseY();
+
+        float partialTicks = context.partialTicks();
         int x = (width - imageWidth) / 2;
         int y = (height - imageHeight) / 2;
         context.blit(GuiPipeline.TEXTURED, TEXTURE, x, y, 0, 0, imageWidth, imageHeight, 256, 256);

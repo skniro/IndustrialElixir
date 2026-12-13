@@ -20,11 +20,11 @@ import net.minecraft.world.item.BoatItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.material.Fluids;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraftforge.eventbus.api.bus.BusGroup;
+import net.minecraftforge.registries.DeferredRegister;
 
 public class GrowableOresItems {
-    public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(BuiltInRegistries.ITEM, IndustrialElixir.MOD_ID);
+    public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(BuiltInRegistries.ITEM.key(), IndustrialElixir.MOD_ID);
 
 
     public static final Supplier<Item> RE_BATTERY = registerItem("re_battery",       s -> new BatteryItem(s, EnergyTier.TIER1, 10000), new Item.Properties().stacksTo(1));
@@ -35,9 +35,9 @@ public class GrowableOresItems {
     public static final Supplier<Item> Rubber = registerItem("rubber", Item::new, new Item.Properties());
 
 
-    public static final Supplier<Item> RUBBER_BOAT = registerItem("rubber_boat", (settings) -> new BoatItem(MapleEntityType.RUBBER_BOAT.get(), settings), new Item.Properties().stacksTo(1));
+    public static final Supplier<Item> RUBBER_BOAT = registerItem("rubber_boat", settings -> new BoatItem(settings.spawns(MapleEntityType.RUBBER_BOAT.get())), new Item.Properties().stacksTo(1));
 
-    public static final Supplier<Item> RUBBER_CHEST_BOAT = registerItem("rubber_chest_boat", (settings) -> new BoatItem(MapleEntityType.RUBBER_CHEST_BOAT.get(), settings), new Item.Properties().stacksTo(1));
+    public static final Supplier<Item> RUBBER_CHEST_BOAT = registerItem("rubber_chest_boat", settings -> new BoatItem(settings.spawns(MapleEntityType.RUBBER_CHEST_BOAT.get())), new Item.Properties().stacksTo(1));
 
     public static final Supplier<Item> OVERCLOCKER = registerItem("overclocker", (settings) -> new ItemUpgradeModule(settings, ItemUpgradeModule.UpgradeType.OVERCLOCKER), new Item.Properties());
     public static final Supplier<Item> ENERGY_STORAGE = registerItem("energy_storage", (settings) -> new ItemUpgradeModule(settings, ItemUpgradeModule.UpgradeType.ENERGY_STORAGE), new Item.Properties());
@@ -188,7 +188,7 @@ public class GrowableOresItems {
         return toReturn;
     }
 
-    public static void shield_item(IEventBus eventBus){
+    public static void shield_item(BusGroup eventBus){
       IndustrialElixir.LOGGER.debug("register shield item.");
       ITEMS.register(eventBus);
     }

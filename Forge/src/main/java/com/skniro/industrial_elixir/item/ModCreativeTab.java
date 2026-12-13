@@ -11,8 +11,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraftforge.eventbus.api.bus.BusGroup;
+import net.minecraftforge.registries.DeferredRegister;
 
 import java.util.function.Supplier;
 
@@ -108,7 +108,6 @@ public class ModCreativeTab {
                         content.accept(GrowableOresBlocks.CESU.get());
                         content.accept(GrowableOresBlocks.MFE.get());
                         content.accept(GrowableOresBlocks.MFSU.get());
-                        content.accept(GrowableOresBlocks.ChargePad.get());
                         content.accept(GrowableOresBlocks.CESU_CHARGE_PAD.get());
                         content.accept(GrowableOresBlocks.MFE_CHARGE_PAD.get());
                         content.accept(GrowableOresBlocks.MFSU_CHARGE_PAD.get());
@@ -394,7 +393,7 @@ public class ModCreativeTab {
                     })
                     .build());
 
-    public static void register(IEventBus eventBus) {
+    public static void register(BusGroup eventBus) {
         CREATIVE_MODE_TABS.register(eventBus);
     }
 

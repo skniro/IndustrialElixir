@@ -8,10 +8,7 @@ import com.skniro.industrial_elixir.energy.api.EnergyStorage;
 import com.skniro.industrial_elixir.energy.api.EnergyStorageUtil;
 import com.skniro.industrial_elixir.energy.api.base.SimpleSidedEnergyContainer;
 import com.skniro.industrial_elixir.item.init.ItemUpgradeModule;
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
-import net.minecraft.core.HolderGetter;
-import net.minecraft.core.NonNullList;
+import net.minecraft.core.*;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
@@ -19,12 +16,14 @@ import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.Container;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.ItemOwner;
+import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
+import com.skniro.industrial_elixir.api.transfer.access.ItemAccess;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Optional;
@@ -142,7 +141,7 @@ public abstract class BasePowerBlockBlockEntity extends BlockEntity implements M
                         Container inventory = this.getOptionalInventory().get();
                         ItemStack stack = inventory.getItem(slot);
                         if(!stack.isEmpty()) {
-                            EnergyStorage itemEnergyStorage = stack.getCapability(EnergyStorage.ITEM, ItemAccess.forStack(stack));
+                            EnergyStorage itemEnergyStorage = EnergyStorage.ITEM.getCapability(stack, ItemAccess.forStack(stack));
                             EnergyStorageUtil.move(itemEnergyStorage, this.getSideEnergyStorage(null), Long.MAX_VALUE, null);
                         }
                     }
@@ -158,7 +157,7 @@ public abstract class BasePowerBlockBlockEntity extends BlockEntity implements M
                     Container inventory = this.getOptionalInventory().get();
                     ItemStack stack = inventory.getItem(slot);
                     if(!stack.isEmpty()) {
-                        EnergyStorage itemEnergyStorage = stack.getCapability(EnergyStorage.ITEM, ItemAccess.forStack(stack));
+                        EnergyStorage itemEnergyStorage = EnergyStorage.ITEM.getCapability(stack, ItemAccess.forStack(stack));
                         EnergyStorageUtil.move(this.getSideEnergyStorage(null), itemEnergyStorage, Long.MAX_VALUE, null);
                     }
                 }
@@ -239,6 +238,7 @@ public abstract class BasePowerBlockBlockEntity extends BlockEntity implements M
         }
         return 0;
     };
+
 
     public long getCraftEnergyCost(){
         return 0;

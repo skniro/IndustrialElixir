@@ -4,12 +4,13 @@ import com.skniro.industrial_elixir.ModContent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
-import net.neoforged.bus.api.Event;
-import net.neoforged.neoforge.common.NeoForge;
+import net.minecraftforge.eventbus.api.bus.EventBus;
+import net.minecraftforge.eventbus.api.event.MutableEvent;
 
 // CREDIT: https://github.com/techreborn/techreborn
 // Under MIT-License: https://github.com/TechReborn/TechReborn/blob/26.1/LICENSE.md
-public class CableElectrocutionEvent extends Event {
+public class CableElectrocutionEvent extends MutableEvent {
+    public static final EventBus<CableElectrocutionEvent> BUS = EventBus.create(CableElectrocutionEvent.class);
     private final LivingEntity livingEntity;
     private final ModContent.Cables cableType;
     private final BlockPos blockPos;
@@ -27,12 +28,8 @@ public class CableElectrocutionEvent extends Event {
 
     public static boolean electrocute(LivingEntity livingEntity, ModContent.Cables cableType, BlockPos blockPos, Level level, CableBlockEntity cableBlockEntity) {
         CableElectrocutionEvent event = new CableElectrocutionEvent(livingEntity, cableType, blockPos, level, cableBlockEntity);
-        NeoForge.EVENT_BUS.post(event);
+        BUS.post(event);
         return event.allowed;
-    }
-
-    public void register(Object listener) {
-        NeoForge.EVENT_BUS.register(listener);
     }
 
     public LivingEntity getLivingEntity() {

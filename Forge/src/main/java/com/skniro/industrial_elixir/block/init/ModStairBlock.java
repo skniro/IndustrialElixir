@@ -4,6 +4,7 @@ import com.skniro.industrial_elixir.api.block.SimpleHotsSpringLoggedBlock;
 import com.skniro.industrial_elixir.fluid.IndustrialElixirFluidItems;
 import com.skniro.industrial_elixir.fluid.IndustrialElixirFluids;
 import com.skniro.industrial_elixir.util.ModBooleanPropertys;
+import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundEvent;
@@ -98,19 +99,19 @@ public class ModStairBlock extends StairBlock implements SimpleHotsSpringLoggedB
     @Override
     public FluidState getFluidState(BlockState state) {
         if (state.getValue(ModBooleanPropertys.HOT_SPRING_LOGGED)) {
-            return IndustrialElixirFluids.STILL_Hot_Spring.get().getSource(false);
+            return IndustrialElixirFluids.STILL_Hot_Spring.get().getSource();
         }
-        return state.getValue(BlockStateProperties.WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+        return state.getValue(BlockStateProperties.WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
     }
 
     @Override
-    public BlockState getAppearance(BlockState state, BlockAndLightGetter blockAndLightGetter, BlockPos pos, Direction side, @Nullable BlockState sourceState, @Nullable BlockPos sourcePos) {
+    public BlockState getAppearance(BlockState state, BlockAndTintGetter blockAndLightGetter, BlockPos pos, Direction side, @Nullable BlockState sourceState, @Nullable BlockPos sourcePos) {
         return super.getAppearance(state, blockAndLightGetter, pos, side, sourceState, sourcePos);
     }
 
     @Override
     public boolean canPlaceLiquid(@Nullable LivingEntity user, BlockGetter level, BlockPos pos, BlockState state, Fluid type) {
-        if (type == Fluids.WATER || type == IndustrialElixirFluids.STILL_Hot_Spring) {
+        if (type == Fluids.WATER || type == IndustrialElixirFluids.STILL_Hot_Spring.get()) {
             return !state.getValue(BlockStateProperties.WATERLOGGED) && !state.getValue(ModBooleanPropertys.HOT_SPRING_LOGGED);
         }
         return false;

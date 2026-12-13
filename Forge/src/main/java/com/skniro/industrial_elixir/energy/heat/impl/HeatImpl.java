@@ -10,10 +10,9 @@ import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.world.item.Item;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraftforge.eventbus.api.bus.BusGroup;
+import com.skniro.industrial_elixir.api.capabilities.RegisterCapabilitiesEvent;
+import net.minecraftforge.registries.DeferredRegister;
 import org.jetbrains.annotations.ApiStatus;
 
 import java.util.List;
@@ -23,7 +22,7 @@ import java.util.List;
 @ApiStatus.Internal
 public class HeatImpl {
 	public static final DeferredRegister<DataComponentType<?>> DATA_COMPONENTS =
-			DeferredRegister.create(BuiltInRegistries.DATA_COMPONENT_TYPE, IndustrialElixir.MOD_ID);
+			DeferredRegister.create(BuiltInRegistries.DATA_COMPONENT_TYPE.key(), IndustrialElixir.MOD_ID);
 
 	public static final DataComponentType<Long> Heat_COMPONENT = DataComponentType.<Long>builder()
 			.persistent(nonNegativeLong())
@@ -34,7 +33,6 @@ public class HeatImpl {
 		DATA_COMPONENTS.register("heat", () -> Heat_COMPONENT);
 	}
 
-	@SubscribeEvent
 	public static void init(RegisterCapabilitiesEvent event) {
 		List<Item> items = BuiltInRegistries.ITEM.stream().filter(item -> item instanceof SimpleHeatItem).toList();
 		event.registerItem(HeatStorage.ITEM, (stack, ctx) -> {
@@ -48,7 +46,7 @@ public class HeatImpl {
 		);
 	}
 
-	public static void register(IEventBus eventBus) {
+	public static void register(BusGroup eventBus) {
 		DATA_COMPONENTS.register(eventBus);
 	}
 

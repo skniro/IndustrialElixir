@@ -11,11 +11,11 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraftforge.eventbus.api.bus.BusGroup;
+import net.minecraftforge.registries.DeferredRegister;
 
 public class AdvancedItems {
-    public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(BuiltInRegistries.ITEM, IndustrialElixir.MOD_ID);
+    public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(BuiltInRegistries.ITEM.key(), IndustrialElixir.MOD_ID);
 
     public static final Supplier<Item> IRRADIANT_SACRED_INGOT = registerItem("irradiant_sacred", Item::new, new Item.Properties());
     public static final Supplier<Item> IRRADIANT_GLASS_PANE = registerItem("irradiant_glass_pane", Item::new, new Item.Properties());
@@ -44,7 +44,7 @@ public class AdvancedItems {
         return toReturn;
     }
 
-    public static void registerAdvancedItem(IEventBus eventBus){
+    public static void registerAdvancedItem(BusGroup eventBus){
         IndustrialElixir.LOGGER.debug("register Advanced Item.");
         ITEMS.register(eventBus);
     }

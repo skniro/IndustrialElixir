@@ -13,8 +13,8 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.transfer.item.ItemResource;
+import com.skniro.industrial_elixir.api.capabilities.Capabilities;
+import com.skniro.industrial_elixir.api.transfer.item.ItemResource;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -279,7 +279,7 @@ public class PipeBlockEntity extends BlockEntity implements ItemOwner, PipeExtra
                 continue;
             }
             BlockPos target = pos.relative(dir);
-            if (world.getCapability(Capabilities.Fluid.BLOCK, target, dir.getOpposite()) != null) {
+            if (Capabilities.Fluid.BLOCK.getCapability(world, target, dir.getOpposite()) != null) {
                 return dir;
             }
             if (world.getFluidState(target).isSource()) {

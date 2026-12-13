@@ -8,6 +8,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.npc.ClientSideMerchant;
@@ -52,8 +53,8 @@ public class VendorMachineScreenHandler extends AbstractContainerMenu {
         this.trader = merchant;
         this.tradeContainer = new MerchantContainer(merchant);
         this.blockEntity = (VendorMachineBlockEntity) blockEntity;
-        this.addSlot(new Slot(this.tradeContainer, 0, 136, 37));
-        this.addSlot(new Slot(this.tradeContainer, 1, 162, 37));
+        this.addSlot(new Slot(this.tradeContainer, 0, 136, 37, Slot.Section.CONTAINER));
+        this.addSlot(new Slot(this.tradeContainer, 1, 162, 37, Slot.Section.CONTAINER));
         this.addSlot(new MerchantResultSlot(inventory.player, merchant, this.tradeContainer, 2, 220, 37));
         this.addStandardInventorySlots(inventory, 108, 84);
     }
@@ -69,6 +70,23 @@ public class VendorMachineScreenHandler extends AbstractContainerMenu {
 
     public void setSelectionHint(final int hint) {
         this.tradeContainer.setSelectionHint(hint);
+    }
+
+    /**
+     * Handles the trade button click sent from the screen.
+     * The vanilla {@code ServerboundSelectTradePacket} is only processed when the open menu is a
+     * {@link net.minecraft.world.inventory.MerchantMenu}, so this custom menu must use the generic
+     * container button channel instead; otherwise the selection never reaches the server and
+     * {@link MerchantContainer#updateSellItem()} keeps falling back to the first matching offer.
+     */
+    @Override
+    public boolean clickMenuButton(final Player player, final int id) {
+        if (id >= 0 && id < this.getOffers().size()) {
+            this.setSelectionHint(id);
+            this.tryMoveItems(id);
+            return true;
+        }
+        return false;
     }
 
     public boolean stillValid(final Player player) {
@@ -163,16 +181,16 @@ public class VendorMachineScreenHandler extends AbstractContainerMenu {
             if (!player.isAlive() || player instanceof ServerPlayer && ((ServerPlayer)player).hasDisconnected()) {
                 ItemStack itemStack = this.tradeContainer.removeItemNoUpdate(0);
                 if (!itemStack.isEmpty()) {
-                    player.drop(itemStack, false);
+                    player.drop(itemStack, false, Prediction.SERVER_ONLY);
                 }
 
                 itemStack = this.tradeContainer.removeItemNoUpdate(1);
                 if (!itemStack.isEmpty()) {
-                    player.drop(itemStack, false);
+                    player.drop(itemStack, false, Prediction.SERVER_ONLY);
                 }
             } else if (player instanceof ServerPlayer) {
-                player.getInventory().placeItemBackInInventory(this.tradeContainer.removeItemNoUpdate(0));
-                player.getInventory().placeItemBackInInventory(this.tradeContainer.removeItemNoUpdate(1));
+                player.getInventory().placeItemBackInInventory(this.tradeContainer.removeItemNoUpdate(0), Prediction.SERVER_ONLY);
+                player.getInventory().placeItemBackInInventory(this.tradeContainer.removeItemNoUpdate(1), Prediction.SERVER_ONLY);
             }
 
         }

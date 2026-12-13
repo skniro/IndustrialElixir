@@ -19,13 +19,12 @@ import net.minecraft.world.entity.vehicle.boat.Boat;
 import net.minecraft.world.entity.vehicle.boat.ChestBoat;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.material.Fluid;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraftforge.eventbus.api.bus.BusGroup;
+import net.minecraftforge.registries.DeferredRegister;
 
 public class MapleEntityType {
     public static final DeferredRegister<EntityType<?>> ENTITY_TYPES =
-            DeferredRegister.create(BuiltInRegistries.ENTITY_TYPE, IndustrialElixir.MOD_ID);
+            DeferredRegister.create(BuiltInRegistries.ENTITY_TYPE.key(), IndustrialElixir.MOD_ID);
 
     public static final Supplier<EntityType<Boat>> RUBBER_BOAT = ENTITY_TYPES.register("rubber_boat", ()-> EntityType.Builder.of(getBoatFactory(() -> {
         return GrowableOresItems.RUBBER_BOAT.get();
@@ -51,7 +50,7 @@ public class MapleEntityType {
             return new ChestBoat(type, world, itemSupplier);
         };
     }
-    public static void registerMapleEntityType(IEventBus eventBus) {
+    public static void registerMapleEntityType(BusGroup eventBus) {
         IndustrialElixir.LOGGER.debug("Registering MapleEntityType for " + IndustrialElixir.MOD_ID);
         ENTITY_TYPES.register(eventBus);
     }

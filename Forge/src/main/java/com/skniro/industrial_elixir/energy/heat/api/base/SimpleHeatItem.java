@@ -6,8 +6,8 @@ import com.skniro.industrial_elixir.energy.heat.api.HeatStorage;
 import com.skniro.industrial_elixir.energy.heat.impl.SimpleItemHeatStorageImpl;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.item.ItemResource;
+import com.skniro.industrial_elixir.api.transfer.access.ItemAccess;
+import com.skniro.industrial_elixir.api.transfer.item.ItemResource;
 // CREDIT: https://github.com/TechReborn/energy
 // Under MIT-License: https://github.com/TechReborn/Energy/blob/master/LICENSE
 /**

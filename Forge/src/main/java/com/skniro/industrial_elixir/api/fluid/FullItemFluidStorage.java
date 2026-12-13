@@ -2,7 +2,11 @@ package com.skniro.industrial_elixir.api.fluid;
 
 import java.util.function.Function;
 
-
+import com.skniro.industrial_elixir.api.transfer.TransferPreconditions;
+import com.skniro.industrial_elixir.api.transfer.access.ItemAccess;
+import com.skniro.industrial_elixir.api.transfer.fluid.FluidResource;
+import com.skniro.industrial_elixir.api.transfer.item.ItemResource;
+import com.skniro.industrial_elixir.api.transfer.transaction.TransactionContext;
 
 public final class FullItemFluidStorage extends SingleFluidStorage {
 	private final ItemAccess context;

@@ -7,27 +7,29 @@ config="industrial_elixir.mixins.json"
 
 [[mods]]
 modId="industrial_elixir"
-version="${project.neoforge_mod_version}"
-displayName="${project.mod_name}"
-authors="${project.mod_authors}"
-description='''${project.mod_description}'''
+version="${forge_mod_version}"
+displayName="${mod_name}"
+authors="${mod_authors}"
+description='''${mod_description}'''
 logoFile="icon.png"
-
+updateJSONURL="https://raw.githubusercontent.com/skniro/maven3/main/com/skniro/IndustrialElixir/update/forge.json"
+displayURL="https://www.skniro.org"
+issueTrackerURL="https://github.com/skniro/IndustrialElixir/issues"
 # The [[accessTransformers]] block allows you to declare where your AT file is.
 # If this block is omitted, a fallback attempt will be made to load an AT from META-INF/accesstransformer.cfg
-#[[accessTransformers]]
-#file="META-INF/accesstransformer.cfg"
+[[accessTransformers]]
+file="META-INF/accesstransformer.cfg"
 
 [[dependencies.industrial_elixir]]
 modId="forge"
-type="required"
+mandatory = true
 versionRange="${forge_version_range}"
 ordering="NONE"
 side="BOTH"
 
 [[dependencies.industrial_elixir]]
 modId="minecraft"
-type="required"
+mandatory = true
 versionRange="${minecraft_version_range}"
 ordering="NONE"
 side="BOTH"

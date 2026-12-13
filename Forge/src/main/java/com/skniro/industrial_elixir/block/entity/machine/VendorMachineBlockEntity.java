@@ -27,7 +27,6 @@ import net.minecraft.world.item.trading.ItemCost;
 import net.minecraft.world.item.trading.Merchant;
 import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.item.trading.MerchantOffers;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
@@ -653,4 +652,5 @@ public class VendorMachineBlockEntity extends BlockEntity implements Merchant, M
         }
         return new VendorMachineScreenHandler(syncId, playerInventory, this, this);
     }
+
 }

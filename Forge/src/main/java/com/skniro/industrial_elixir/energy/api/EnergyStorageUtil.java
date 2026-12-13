@@ -1,9 +1,9 @@
 package com.skniro.industrial_elixir.energy.api;
 
-import net.neoforged.neoforge.transfer.TransferPreconditions;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import com.skniro.industrial_elixir.api.transfer.TransferPreconditions;
+import com.skniro.industrial_elixir.api.transfer.access.ItemAccess;
+import com.skniro.industrial_elixir.api.transfer.transaction.Transaction;
+import com.skniro.industrial_elixir.api.transfer.transaction.TransactionContext;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
 // CREDIT: https://github.com/TechReborn/energy
@@ -55,7 +55,7 @@ public class EnergyStorageUtil {
 	 * This can typically be used for inventories or slots that want to accept energy storages only.
 	 */
 	public static boolean isEnergyStorage(ItemStack stack) {
-		return stack.getCapability(EnergyStorage.ITEM, ItemAccess.forStack(stack)) != null;
+		return EnergyStorage.ITEM.getCapability(stack, ItemAccess.forStack(stack)) != null;
 	}
 
 	private EnergyStorageUtil() {

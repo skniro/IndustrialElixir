@@ -8,8 +8,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomModelData;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import com.skniro.industrial_elixir.api.capabilities.RegisterCapabilitiesEvent;
 
 import java.util.List;
 
@@ -24,7 +23,6 @@ public class BatteryItem extends Item implements SimpleEnergyItem, TieredEnergyI
         this.capacity = capacity;
     }
 
-    @SubscribeEvent
     public void registerCapabilities(RegisterCapabilitiesEvent event) {
         event.registerItem(EnergyStorage.ITEM, (stack, context) -> SimpleEnergyItem.createStorage(context, this.getEnergyCapacity(stack), this.getEnergyMaxInput(stack), this.getEnergyMaxOutput(stack)), this);
     }

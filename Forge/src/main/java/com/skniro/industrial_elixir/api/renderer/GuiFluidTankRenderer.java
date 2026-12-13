@@ -13,7 +13,7 @@ import net.minecraft.network.chat.Style;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.CommonColors;
 import net.minecraft.world.level.material.Fluids;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
+import com.skniro.industrial_elixir.api.transfer.fluid.FluidResource;
 
 import java.text.NumberFormat;
 import java.util.ArrayList;

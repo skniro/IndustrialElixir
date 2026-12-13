@@ -10,6 +10,7 @@ import com.skniro.industrial_elixir.init.FurnitureStrings;
 import com.skniro.industrial_elixir.item.init.FluidCellItem;
 import com.skniro.industrial_elixir.screen.handler.container.fluid.FluidTankScreenHandler;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
@@ -18,6 +19,7 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.MenuProvider;
@@ -35,10 +37,10 @@ import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
+import com.skniro.industrial_elixir.api.capabilities.Capabilities;
+import com.skniro.industrial_elixir.api.transfer.access.ItemAccess;
+import com.skniro.industrial_elixir.api.transfer.fluid.FluidResource;
+import com.skniro.industrial_elixir.api.transfer.transaction.Transaction;
 import org.jetbrains.annotations.Nullable;
 
 
@@ -159,7 +161,8 @@ public class FluidTankBlockEntity extends BlockEntity implements MenuProvider, I
 
         // Drain tank to empty bucket
         if (stack.is(Items.BUCKET) && fluidContainer.amount >= BUCKET_VOLUME_MB && !fluidContainer.variant.isEmpty()) {
-            ItemStack filled = new ItemStack(fluidContainer.variant.getFluid().getBucket());
+            ItemStack filled = BuiltInRegistries.ITEM.get(fluidContainer.variant.getFluid().getBucket())
+                    .map(holder -> new ItemStack(holder.value())).orElse(ItemStack.EMPTY);
             if (filled.isEmpty()) {
                 return InteractionResult.PASS;
             }
@@ -176,7 +179,7 @@ public class FluidTankBlockEntity extends BlockEntity implements MenuProvider, I
                     if (stack.isEmpty()) {
                         player.setItemInHand(hand, filled);
                     } else if (!player.getInventory().add(filled)) {
-                        player.drop(filled, false);
+                        player.drop(filled, false, Prediction.PREDICTED);
                     }
                 }
                 return InteractionResult.SUCCESS;
@@ -358,6 +361,7 @@ public class FluidTankBlockEntity extends BlockEntity implements MenuProvider, I
     public AbstractContainerMenu createMenu(int syncId, Inventory playerInventory, Player player) {
         return new FluidTankScreenHandler(syncId, playerInventory, this, propertyDelegate);
     }
+
 
     @Override
     public NonNullList<ItemStack> getItems() {

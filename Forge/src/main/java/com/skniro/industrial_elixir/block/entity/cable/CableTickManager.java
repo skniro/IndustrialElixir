@@ -2,10 +2,10 @@ package com.skniro.industrial_elixir.block.entity.cable;
 
 import com.skniro.industrial_elixir.IndustrialElixir;
 import com.skniro.industrial_elixir.energy.api.EnergyStorage;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.tick.ServerTickEvent;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.eventbus.api.listener.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import com.skniro.industrial_elixir.api.transfer.transaction.Transaction;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
@@ -14,8 +14,8 @@ import java.util.*;
 
 // CREDIT: https://github.com/techreborn/techreborn
 // Under MIT-License: https://github.com/TechReborn/TechReborn/blob/26.1/LICENSE.md
-@EventBusSubscriber(modid = IndustrialElixir.MOD_ID)
-class CableTickManager {
+@Mod.EventBusSubscriber(modid = IndustrialElixir.MOD_ID)
+public class CableTickManager {
     private static final List<CableBlockEntity> cableList = new ArrayList();
     private static final List<OfferedEnergyStorage> targetStorages = new ArrayList();
     private static final Deque<CableBlockEntity> bfsQueue = new ArrayDeque();
@@ -142,7 +142,7 @@ class CableTickManager {
     }
 
     @SubscribeEvent
-    public static void onServerTick(ServerTickEvent.Pre event) {
+    public static void onServerTick(TickEvent.ServerTickEvent.Pre event) {
         ++tickCounter;
     }
 

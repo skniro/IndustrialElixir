@@ -25,10 +25,10 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
+import com.skniro.industrial_elixir.api.capabilities.Capabilities;
+import com.skniro.industrial_elixir.api.transfer.access.ItemAccess;
+import com.skniro.industrial_elixir.api.transfer.fluid.FluidResource;
+import com.skniro.industrial_elixir.api.transfer.transaction.Transaction;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
@@ -120,7 +120,7 @@ public abstract class AbstractFluidMachineEntity extends AbstractMachineEntity {
 
         for (Direction dir : Direction.values()) {
             BlockPos targetPos = pos.relative(dir);
-            var storage = level.getCapability(Capabilities.Fluid.BLOCK, targetPos, dir.getOpposite());
+            var storage = Capabilities.Fluid.BLOCK.getCapability(level, targetPos, dir.getOpposite());
             if (storage == null) continue;
 
             FluidResource resource = storage.getResource(0);

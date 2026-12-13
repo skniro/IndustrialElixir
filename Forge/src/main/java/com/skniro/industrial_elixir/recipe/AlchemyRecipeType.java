@@ -6,16 +6,16 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraftforge.eventbus.api.bus.BusGroup;
+import net.minecraftforge.registries.DeferredRegister;
 
 import java.util.function.Supplier;
 
 public interface AlchemyRecipeType<T extends Recipe<?>> {
     DeferredRegister<RecipeType<?>> TYPES =
-            DeferredRegister.create(BuiltInRegistries.RECIPE_TYPE, IndustrialElixir.MOD_ID);
+            DeferredRegister.create(BuiltInRegistries.RECIPE_TYPE.key(), IndustrialElixir.MOD_ID);
     DeferredRegister<RecipeSerializer<?>> SERIALIZERS =
-            DeferredRegister.create(BuiltInRegistries.RECIPE_SERIALIZER, IndustrialElixir.MOD_ID);
+            DeferredRegister.create(BuiltInRegistries.RECIPE_SERIALIZER.key(), IndustrialElixir.MOD_ID);
 
     RecipeRegistration<AlchemyCraftingRecipe> CANE_CONVERTER =
             register("cane_converter", AlchemyCraftingRecipe.SERIALIZER);
@@ -73,7 +73,7 @@ public interface AlchemyRecipeType<T extends Recipe<?>> {
         }
     }
 
-    static void registerRecipes(IEventBus eventBus) {
+    static void registerRecipes(BusGroup eventBus) {
         IndustrialElixir.LOGGER.info("Registering Custom Recipes for " + IndustrialElixir.MOD_ID);
         TYPES.register(eventBus);
         SERIALIZERS.register(eventBus);

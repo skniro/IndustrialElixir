@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "cookingtime": 300,
+  "experience": 0.45,
+  "group": "sacred_ingot",
+  "ingredient": "industrial_elixir:raw_sacred",
+  "result": {
+    "id": "industrial_elixir:sacred_ingot"
+  }
+}

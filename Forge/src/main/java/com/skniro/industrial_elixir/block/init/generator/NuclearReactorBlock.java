@@ -35,18 +35,12 @@ import net.minecraft.world.phys.BlockHitResult;
 import org.jetbrains.annotations.Nullable;
 
 public class NuclearReactorBlock extends BaseEntityBlock {
-    public static final MapCodec<NuclearReactorBlock> CODEC = simpleCodec(NuclearReactorBlock::new);
     public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
 
     public NuclearReactorBlock(Properties properties) {
         super(properties);
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(LIT, false));
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
     }
 
     @Override
@@ -88,7 +82,7 @@ public class NuclearReactorBlock extends BaseEntityBlock {
         if (!level.isClientSide()) {
             MenuProvider menuProvider = (NuclearReactorBlockEntity) level.getBlockEntity(pos);
             if (menuProvider != null) {
-                player.openMenu(menuProvider);
+                ((net.minecraft.server.level.ServerPlayer) player).openMenu(menuProvider, pos);
             }
         }
         return InteractionResult.SUCCESS;

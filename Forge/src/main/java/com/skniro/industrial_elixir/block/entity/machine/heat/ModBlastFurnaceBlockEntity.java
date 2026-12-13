@@ -14,10 +14,10 @@ import com.skniro.industrial_elixir.recipe.AlchemyRecipeType;
 import com.skniro.industrial_elixir.recipe.machine.AbstractMachineCraftingRecipe;
 import com.skniro.industrial_elixir.recipe.machine.ModBlastFurnaceCraftingRecipe;
 import com.skniro.industrial_elixir.screen.handler.machine.heat.ModBlastFurnaceScreenHandler;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
+import com.skniro.industrial_elixir.api.capabilities.Capabilities;
+import com.skniro.industrial_elixir.api.transfer.access.ItemAccess;
+import com.skniro.industrial_elixir.api.transfer.fluid.FluidResource;
+import com.skniro.industrial_elixir.api.transfer.transaction.Transaction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderGetter;
@@ -346,7 +346,7 @@ public class ModBlastFurnaceBlockEntity extends AbstractHeatMachineEntity {
         Fluid currentFluid = this.fluidContainer.getResource(0).getFluid();
         Optional<Fluid> requiredFluid = BuiltInRegistries.FLUID.getOptional(washingRecipe.requiredFluid());
         return requiredFluid.isPresent()
-                && requiredFluid.get().isSame(currentFluid)
+                && requiredFluid.get() == currentFluid
                 && this.fluidContainer.getAmount() >= washingRecipe.requiredFluidAmount();
     }
 
