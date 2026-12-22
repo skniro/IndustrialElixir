@@ -17,8 +17,8 @@ displayURL="https://www.skniro.org"
 issueTrackerURL="https://github.com/skniro/IndustrialElixir/issues"
 # The [[accessTransformers]] block allows you to declare where your AT file is.
 # If this block is omitted, a fallback attempt will be made to load an AT from META-INF/accesstransformer.cfg
-[[accessTransformers]]
-file="META-INF/accesstransformer.cfg"
+#[[accessTransformers]]
+#file="META-INF/accesstransformer.cfg"
 
 [[dependencies.industrial_elixir]]
 modId="forge"

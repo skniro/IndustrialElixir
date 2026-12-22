@@ -8,7 +8,7 @@ import net.minecraft.world.item.ItemStack;
 public class UpgradeSlot extends Slot {
 
     public UpgradeSlot(Container inventory, int index, int x, int y) {
-        super(inventory, index, x, y, Slot.Section.CONTAINER);
+        super(inventory, index, x, y, Slot.Section.EQUIPMENT);
     }
 
     public boolean mayPlace(ItemStack stack) {

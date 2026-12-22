@@ -10,6 +10,7 @@ import com.skniro.industrial_elixir.screen.handler.machine.MetalFormerScreenHand
 import com.skniro.industrial_elixir.util.MouseUtil;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
@@ -23,6 +24,8 @@ import java.util.Optional;
 public class MetalFormerBlockScreen extends AbstractContainerScreen<MetalFormerScreenHandler> {
     private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(IndustrialElixir.MOD_ID, "textures/gui/container/machine/metal_former.png");
     MetalFormerBlockEntity.MetalFormerState state = menu.blockEntity.getState();
+    private MetalFormerBlockEntity.MetalFormerState lastSyncedState = state;
+    private StateButtonWidget stateButton;
 
     public MetalFormerBlockScreen(MetalFormerScreenHandler handler, Inventory inventory, Component title) {
         super(handler, inventory, title);
@@ -32,8 +35,10 @@ public class MetalFormerBlockScreen extends AbstractContainerScreen<MetalFormerS
     protected void init() {
         super.init();
         titleLabelX = (imageWidth - font.width(title)) / 2;
+        this.state = menu.blockEntity.getState();
+        this.lastSyncedState = this.state;
 
-        this.addRenderableWidget(new StateButtonWidget(this, leftPos + 71, topPos + 53, font) {
+        this.stateButton = this.addRenderableWidget(new StateButtonWidget(this, leftPos + 71, topPos + 53, font) {
             ItemStack buttonIcon;
 
 
@@ -64,7 +69,8 @@ public class MetalFormerBlockScreen extends AbstractContainerScreen<MetalFormerS
 
             @Override
             protected void nextState() {
-                MetalFormerBlockScreen.this.state = MetalFormerBlockEntity.MetalFormerState.values()[(state.ordinal() + 1) % MetalFormerBlockEntity.MetalFormerState.values().length];
+                MetalFormerBlockEntity.MetalFormerState[] values = MetalFormerBlockEntity.MetalFormerState.values();
+                MetalFormerBlockScreen.this.state = values[(state.ordinal() + 1) % values.length];
                 ClientPacketDistributor.sendToServer(new MetalFormerStateC2SPayload(menu.blockEntity.getBlockPos(), state.ordinal()));
                 this.initialize();
             }
@@ -74,6 +80,27 @@ public class MetalFormerBlockScreen extends AbstractContainerScreen<MetalFormerS
                 return buttonIcon;
             }
         });
+    }
+
+    @Override
+    protected void containerTick() {
+        super.containerTick();
+        MetalFormerBlockEntity.MetalFormerState blockState = menu.blockEntity.getState();
+        if (blockState != this.lastSyncedState) {
+            this.lastSyncedState = blockState;
+            this.state = blockState;
+            if (this.stateButton != null) {
+                this.stateButton.refresh();
+            }
+        }
+    }
+
+    @Override
+    public Optional<GuiEventListener> getChildAt(double mouseX, double mouseY) {
+        if (this.stateButton != null && this.stateButton.isMouseOver(mouseX, mouseY)) {
+            return Optional.of(this.stateButton);
+        }
+        return super.getChildAt(mouseX, mouseY);
     }
 
     public List<Component> getTooltips() {

@@ -101,11 +101,11 @@ public class MetalFormerBlockEntity extends AbstractMachineEntity {
     }
 
     public void setState(MetalFormerState state) {
-        this.recipe_state = state;
-        setChanged();
-        if (level != null) {
-            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
+        if (this.recipe_state != state) {
+            this.recipe_state = state;
+            this.resetProgress();
         }
+        setChanged();
     }
 
     public enum MetalFormerState{

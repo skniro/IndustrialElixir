@@ -42,10 +42,16 @@ public class NetworkUtilsImpl {
                     ServerPlayer player = context.player();
                     ServerLevel world = player.level();
                     context.server().execute(() -> {
+                        if (!world.isLoaded(payload.pos())) {
+                            return;
+                        }
                         BlockEntity be = world.getBlockEntity(payload.pos());
                         if (be instanceof MetalFormerBlockEntity machine) {
-                            machine.setState(MetalFormerBlockEntity.MetalFormerState.values()[payload.state()]);
-                            machine.setChanged();
+                            MetalFormerBlockEntity.MetalFormerState[] states = MetalFormerBlockEntity.MetalFormerState.values();
+                            int stateIndex = payload.state();
+                            if (stateIndex >= 0 && stateIndex < states.length) {
+                                machine.setState(states[stateIndex]);
+                            }
                         }
                     });
                 }

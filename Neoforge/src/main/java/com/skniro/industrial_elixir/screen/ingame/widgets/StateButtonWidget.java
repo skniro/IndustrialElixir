@@ -32,6 +32,10 @@ public abstract class StateButtonWidget extends Button {
         return this.font;
     }
 
+    public void refresh() {
+        this.initialize();
+    }
+
     protected abstract void initialize();
 
     protected abstract void nextState();

@@ -10,7 +10,7 @@ import net.minecraft.world.item.Items;
 public class BatteryFuelSlot extends Slot {
     private final EnergyTier energyTier;
     public BatteryFuelSlot(Container inventory, int index, int x, int y, EnergyTier energyTier) {
-        super(inventory, index, x, y, Slot.Section.CONTAINER);
+        super(inventory, index, x, y, Slot.Section.FUEL);
         this.energyTier = energyTier;
     }
 
